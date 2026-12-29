@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Health for Claude</title>
+<link rel="stylesheet" href="/setup/page.css">
+<script src="/setup/page.js" defer></script>
+</head>
+<body data-shortcut="{{.Shortcut}}">
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 4H7a3 3 0 0 0-3 3v5.5A2.5 2.5 0 0 0 5.5 15"/></symbol>
+  <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9.5 7H17v7.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M12 20V9m-4.5 4.5L12 9l4.5 4.5M5 4h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></symbol>
+  <symbol id="i-bang" viewBox="0 0 24 24"><path d="M12 6v7.5M12 18v.01"/></symbol>
+</svg>
+
+<div class="edge" id="edge" aria-hidden="true"></div>
+<header id="top">
+  <div class="sky" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i></div>
+  <div class="in">
+    <p class="name">Health for Claude</p>
+    <h1 id="headline">Connect Health to Claude</h1>
+    <p id="intro">Five steps, about 15 minutes. Leave and come back when you like: your place is kept.</p>
+    <div class="dots" id="dots" role="img" aria-label="0 of 5 steps done"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="last"><span>Last sync</span> <b id="last-sync">None yet</b></p>
+  </div>
+</header>
+
+<main>
+  <div class="in">
+
+  <!-- 1 -->
+  <section class="step" id="step-1">
+    <h2><button type="button" aria-expanded="true" aria-controls="body-1">
+      <span class="num"><b>1</b><svg><use href="#i-tick"/></svg></span>
+      <span class="t">Add your Health history<small id="history-line">Optional: all the years before today</small></span>
+      <svg class="more"><use href="#i-down"/></svg>
+    </button></h2>
+    <div class="body" id="body-1">
+      <p class="note warn only-missing"><svg><use href="#i-bang"/></svg><span><b>The Shortcut is not there yet.</b> It still has to be put on your server. Then load this page again.</span></p>
+      <p class="note no-history"><svg><use href="#i-file"/></svg><span><b>You can skip this step:</b> tap Next at its end. If you do it, you do it once and never again.</span></p>
+      <ol>
+        <li>
+          <label><input type="checkbox" id="export"><i class="tick"></i><span>In <b>Health</b>, tap your picture at the top, then <b>Export All Health Data</b> at the end of the page.</span></label>
+          <a class="btn" href="x-apple-health://"><svg><use href="#i-out"/></svg><span>Open Health</span></a>
+        </li>
+        <li>
+          <label><input type="checkbox" id="save"><i class="tick"></i><span>Tap <b>Export</b> and wait. Then tap <b>Save to Files</b> and <b>Save</b>.</span></label>
+          <p class="hint">With many years of data this takes some minutes.</p>
+        </li>
+        <li>
+          <label><input type="checkbox" id="send"><i class="tick"></i><span>Come back here and choose the file, <b>export.zip</b>.</span></label>
+          <!-- data-state: none, sending, waiting, stopped, toolarge, resume, signin, reading, done, failed -->
+          <div class="send" id="history" data-state="none">
+            <div class="box" id="history-box" hidden>
+              <p class="head"><i class="tick"></i><b id="history-head"></b><span id="history-share"></span></p>
+              <progress id="history-bar" max="1" value="0" aria-labelledby="history-head"></progress>
+              <p class="say" id="history-say" role="status"></p>
+            </div>
+            <button class="btn" type="button" id="again" hidden><span>Try again</span></button>
+            <button class="btn" type="button" id="reload" hidden><span>Load the page again</span></button>
+            <label class="btn pick" id="pick"><input type="file" id="file" accept=".zip,application/zip"><svg><use href="#i-file"/></svg><span id="pick-words">Choose export.zip</span></label>
+          </div>
+          <p class="hint">This also tells your server which kinds of data your iPhone has. If you skip it, you tell Claude instead.</p>
+        </li>
+      </ol>
+      <button class="btn wide next" type="button">Next: get the Shortcut</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="step-2">
+    <h2><button type="button" aria-expanded="false" aria-controls="body-2">
+      <span class="num"><b>2</b><svg><use href="#i-tick"/></svg></span>
+      <span class="t">Get the Shortcut<small>It links Health and Claude</small></span>
+      <svg class="more"><use href="#i-down"/></svg>
+    </button></h2>
+    <div class="body" id="body-2" hidden>
+      <p class="note warn only-missing"><svg><use href="#i-bang"/></svg><span><b>The Shortcut is not there yet.</b> It still has to be put on your server. Then load this page again.</span></p>
+      <ol>
+        <li>
+          <label><input type="checkbox" id="code"><i class="tick"></i><span>Copy the set-up code. The Shortcut asks for it.</span></label>
+          <button class="btn" type="button" id="copy-code" data-ticks="code"><svg><use href="#i-copy"/></svg><span>Copy set-up code</span></button>
+          <p class="wrong" id="code-wrong" role="alert" hidden>The code could not be copied. Load this page again, then tap once more.</p>
+        </li>
+        <li>
+          <label><input type="checkbox" id="get"><i class="tick"></i><span>Get the Shortcut, and tap <b>Download</b> when Safari asks.</span></label>
+          <a class="btn" id="get-shortcut" href="/setup/shortcut" download data-ticks="get"><svg><use href="#i-get"/></svg><span>Get the Shortcut</span></a>
+        </li>
+        <li>
+          <label><input type="checkbox" id="open"><i class="tick"></i><span>Tap the button left of Safari’s address, then <b>Downloads</b>, then <b>Health Sync</b>.</span></label>
+        </li>
+        <li>
+          <label><input type="checkbox" id="paste"><i class="tick"></i><span>Tap <b>Set Up Shortcut</b>, paste the code, close the keyboard with the <b>✕</b>, then tap <b>Add Shortcut</b>.</span></label>
+        </li>
+      </ol>
+      <p class="note"><svg><use href="#i-key"/></svg><span><b>Do not share this Shortcut.</b> It holds your key.</span></p>
+      <button class="btn wide next" type="button">Next: allow Health access</button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="step-3">
+    <h2><button type="button" aria-expanded="false" aria-controls="body-3">
+      <span class="num"><b>3</b><svg><use href="#i-tick"/></svg></span>
+      <span class="t">Allow Health access<small>So it can read your data and add to it</small></span>
+      <svg class="more"><use href="#i-down"/></svg>
+    </button></h2>
+    <div class="body" id="body-3" hidden>
+      <p class="note" id="steps-first" hidden><svg><use href="#i-file"/></svg><span><b>No history sent? That is fine.</b> The first sync brings your steps, and step 5 says how to get more.</span></p>
+      <p class="note warn" id="history-coming" hidden><svg><use href="#i-bang"/></svg><span><b>Your history is not in yet.</b> Step 1 shows how far it is. Wait until it is in, then start the first sync.</span></p>
+      <ol>
+        <li>
+          <label><input type="checkbox" id="large"><i class="tick"></i><span>In <b>Settings</b>, open <span class="path"><b>Apps</b><b>Shortcuts</b><b>Advanced</b></span> and turn on <b>Allow Sharing Large Amounts of Data</b>.</span></label>
+        </li>
+        <li>
+          <label><input type="checkbox" id="run"><i class="tick"></i><span>In <b>Shortcuts</b>, tap the play button on <b>Health Sync</b>.</span></label>
+          <a class="btn" href="shortcuts://"><svg><use href="#i-out"/></svg><span>Open Shortcuts</span></a>
+        </li>
+        <li>
+          <label><input type="checkbox" id="allow"><i class="tick"></i><span>Say yes to all it asks:</span></label>
+          <dl>
+            <div><dt>Health</dt><dd><b>Select All</b>, then <b>Allow</b></dd></div>
+            <div><dt>How much data</dt><dd><b>All Recorded Data and Future Data</b></dd></div>
+            <div><dt>Sending to <span class="site">{{.Host}}</span></dt><dd><b>Always Allow</b></dd></div>
+          </dl>
+          <p class="hint">This first run is slow because of the questions. Keep your iPhone unlocked until they stop.</p>
+          <p class="hint">Does an alert say “No Samples Found”? Tap OK and play it again, until it finishes without the alert.</p>
+        </li>
+      </ol>
+      <p class="arrived" id="arrived" role="status"><i class="tick"></i><span>Waiting for the first sync. It shows here when it is in.</span></p>
+      <button class="btn wide next" type="button">Next: make it sync by itself</button>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="step-4">
+    <h2><button type="button" aria-expanded="false" aria-controls="body-4">
+      <span class="num"><b>4</b><svg><use href="#i-tick"/></svg></span>
+      <span class="t">Make it sync by itself<small>With Claude, and every two hours from 08:00 to 22:00</small></span>
+      <svg class="more"><use href="#i-down"/></svg>
+    </button></h2>
+    <div class="body" id="body-4" hidden>
+      <ol>
+        <li>
+          <label><input type="checkbox" id="rows"><i class="tick"></i><span>In <b>Shortcuts</b>, tap <b>Health Sync</b>, then <b>Edit</b>. It starts with nine rows, all switched off.</span></label>
+          <a class="btn" href="shortcuts://"><svg><use href="#i-out"/></svg><span>Open Shortcuts</span></a>
+          <p class="hint">No Claude Duet in the first row, or a blank icon beside it? Tap the name there and choose the app. You can add the Claude app with <b>+</b>.</p>
+        </li>
+        <li>
+          <label><input type="checkbox" id="on"><i class="tick"></i><span>In each row, tap the round arrow at its end and turn on <b>Enabled</b>.</span></label>
+          <div class="chips" role="group" aria-label="Tick each row you have switched on">
+            <label class="whole"><input type="checkbox" id="duet"><span>Claude Duet</span></label>
+            <label><input type="checkbox" id="t08"><span>08:00</span></label>
+            <label><input type="checkbox" id="t10"><span>10:00</span></label>
+            <label><input type="checkbox" id="t12"><span>12:00</span></label>
+            <label><input type="checkbox" id="t14"><span>14:00</span></label>
+            <label><input type="checkbox" id="t16"><span>16:00</span></label>
+            <label><input type="checkbox" id="t18"><span>18:00</span></label>
+            <label><input type="checkbox" id="t20"><span>20:00</span></label>
+            <label><input type="checkbox" id="t22"><span>22:00</span></label>
+          </div>
+        </li>
+      </ol>
+      <figure>
+        <figcaption>Health Sync then starts like this</figcaption>
+        <p>When <b>Claude Duet</b> is <b>Opened or Closed</b></p>
+        <i>or</i>
+        <p>At <b>08:00</b></p>
+        <i>or</i>
+        <p>At <b>10:00</b> <span>and so on</span></p>
+      </figure>
+      <button class="btn wide next" type="button">Next: connect Claude</button>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="step-5">
+    <h2><button type="button" aria-expanded="false" aria-controls="body-5">
+      <span class="num"><b>5</b><svg><use href="#i-tick"/></svg></span>
+      <span class="t">Connect Claude<small>So you can ask, and add by talking</small></span>
+      <svg class="more"><use href="#i-down"/></svg>
+    </button></h2>
+    <div class="body" id="body-5" hidden>
+      <ol>
+        <li>
+          <label><input type="checkbox" id="address"><i class="tick"></i><span>Copy the connector’s address.</span></label>
+          <p class="address" id="mcp">{{.Connector}}</p>
+          <button class="btn" type="button" id="copy-address" data-ticks="address"><svg><use href="#i-copy"/></svg><span>Copy address</span></button>
+          <p class="wrong" id="address-wrong" role="alert" hidden>It could not be copied. Hold the address above and tap Copy.</p>
+        </li>
+        <li>
+          <label><input type="checkbox" id="add"><i class="tick"></i><span>In Claude’s connectors, tap <b>Add</b>, then <b>Add custom connector</b>.</span></label>
+          <a class="btn" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer"><svg><use href="#i-out"/></svg><span>Open Claude’s connectors</span></a>
+        </li>
+        <li>
+          <label><input type="checkbox" id="connect"><i class="tick"></i><span>Paste the address, tap <b>Continue</b>, then <b>Add</b>. Tap <b>Connect</b> and sign in as you did here.</span></label>
+        </li>
+        <li>
+          <label><input type="checkbox" id="always"><i class="tick"></i><span>Tap the connector. Under <b>Tool permissions</b>, set all to <b>Always allow</b>.</span></label>
+          <p class="hint">Then Claude does not ask each time it looks something up or adds it.</p>
+        </li>
+      </ol>
+      <p class="note no-history" hidden><svg><use href="#i-file"/></svg><span><b>No history sent?</b> Syncs read only steps until you tell Claude what else your Health holds, such as sleep, weight and heart rate. Then play <b>Health Sync</b> once more by hand and allow what it asks.</span></p>
+      <button class="btn wide next" type="button">Finish</button>
+    </div>
+  </section>
+
+  </div>
+</main>
+</body>
+</html>

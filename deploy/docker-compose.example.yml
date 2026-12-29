@@ -1,0 +1,33 @@
+# Put your own values in place of the examples. The service serves plain HTTP: it belongs behind Cloudflare Access.
+services:
+  health-mcp:
+    image: ghcr.io/rossetv/health-mcp:latest
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+    environment:
+      HEALTH_SITE: https://health.example.com
+      HEALTH_ACCESS_TEAM: example.cloudflareaccess.com
+      # The audience tags of the three Access applications, which must differ.
+      HEALTH_AUDIENCE_SITE: replace-with-the-site-audience
+      HEALTH_AUDIENCE_MCP: replace-with-the-mcp-audience
+      HEALTH_AUDIENCE_SYNC: replace-with-the-sync-audience
+      HEALTH_OWNER: person@example.com
+      HEALTH_TIME_ZONE: Europe/London
+    ports:
+      - "127.0.0.1:8080:8080" # plain HTTP: put the tunnel or proxy in front
+    volumes:
+      - health-data:/data
+      # phone-key and person.json. A folder, so that a file put there later needs no restart.
+      # Both must be readable by user 65532.
+      - ./secrets:/run/secrets:ro
+    # The image's own health check applies: /health-mcp health.
+
+volumes:
+  health-data:
