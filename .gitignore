@@ -1,0 +1,17 @@
+/bin/
+/dist/
+/data/
+/.claude/
+*.db
+*.db-*
+*.key
+*.pem
+.env
+.DS_Store
+
+# Health data and anything that may hold a key to it.
+export.zip
+export.xml
+export_cda.xml
+*.smart-health-card
+*.shortcut
