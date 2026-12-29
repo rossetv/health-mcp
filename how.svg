@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="840" viewBox="0 0 830 840" role="img" aria-label="On the iPhone, Claude asks the server and adds through it, past Cloudflare Access, which lets only you in. The Shortcut Health Sync takes waiting entries from the server into Apple Health and sends new data back. The server answers Claude from its copy. When a sync breaks off, the next one catches up, and Claude tells you of an entry in doubt."><style>:root{--page:#ffffff;--edge:#d1d9e0;--ink:#1f2328;--quiet:#59636e;--line:#6e7781;--shade:#1f23280f;--grey-tint:#f6f8fa;--grey-edge:#d1d9e0;--grey-ink:#59636e;--grey-solid:#6e7781;--blue-tint:#ddf4ff;--blue-edge:#a5d8ff;--blue-ink:#0969da;--blue-solid:#0969da;--orange-tint:#fff1e5;--orange-edge:#ffcfa3;--orange-ink:#bc4c00;--orange-solid:#d4622a;--purple-tint:#fbefff;--purple-edge:#e2c5ff;--purple-ink:#8250df;--purple-solid:#8250df;--green-tint:#e6fbeb;--green-edge:#9fe3b0;--green-ink:#1a7f37;--green-solid:#1f883d;--yellow-tint:#fff8d6;--yellow-edge:#ecd47e;--yellow-ink:#7d4e00;--yellow-solid:#bf8700;--pink-tint:#ffeff7;--pink-edge:#ffadda;--pink-ink:#a8388c;--pink-solid:#bf3989;--teal-tint:#d9f5f1;--teal-edge:#8bd6cc;--teal-ink:#0b6660;--teal-solid:#0d857c;--red-tint:#ffebe9;--red-edge:#ffc1bc;--red-ink:#cf222e;--red-solid:#cf222e}@media (prefers-color-scheme:dark){:root{--page:#0d1117;--edge:#3d444d;--ink:#f0f6fc;--quiet:#9198a1;--line:#7d8590;--shade:#00000000;--grey-tint:#151b23;--grey-edge:#3d444d;--grey-ink:#9198a1;--grey-solid:#656c76;--blue-tint:#121d2f;--blue-edge:#25487a;--blue-ink:#79c0ff;--blue-solid:#1f6feb;--orange-tint:#241810;--orange-edge:#70401d;--orange-ink:#ffa657;--orange-solid:#bd561d;--purple-tint:#1d1530;--purple-edge:#4b3480;--purple-ink:#d2a8ff;--purple-solid:#8957e5;--green-tint:#11231a;--green-edge:#245c35;--green-ink:#56d364;--green-solid:#238636;--yellow-tint:#211b0c;--yellow-edge:#5f4a14;--yellow-ink:#e3b341;--yellow-solid:#9e6a03;--pink-tint:#2a1322;--pink-edge:#6e2d53;--pink-ink:#f778ba;--pink-solid:#bf4b8a;--teal-tint:#0b2321;--teal-edge:#1d5a54;--teal-ink:#5fd6c9;--teal-solid:#127a71;--red-tint:#2a1517;--red-edge:#6e2b2e;--red-ink:#f85149;--red-solid:#da3633}}
+.f-title{font:700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-sub{font:500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-head{font:650 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-bold{font:600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-text{font:400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-small{font:400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-label{font:600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-code{font:600 13px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}.f-file{font:500 12px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}
+.c-ink{fill:var(--ink)}.c-quiet{fill:var(--quiet)}.c-white{fill:#fff}.s-ink{stroke:var(--ink)}.s-quiet{stroke:var(--quiet)}.s-white{stroke:#fff}.page,.card{fill:var(--page);stroke:var(--edge)}.shade{fill:var(--shade)}.on-page{fill:var(--page)}
+.tint-grey{fill:var(--grey-tint);stroke:var(--grey-edge)}.c-grey{fill:var(--grey-ink)}.s-grey{stroke:var(--grey-ink)}.solid-grey{fill:var(--grey-solid)}.l-grey{stroke:var(--grey-solid)}.tint-blue{fill:var(--blue-tint);stroke:var(--blue-edge)}.c-blue{fill:var(--blue-ink)}.s-blue{stroke:var(--blue-ink)}.solid-blue{fill:var(--blue-solid)}.l-blue{stroke:var(--blue-solid)}.tint-orange{fill:var(--orange-tint);stroke:var(--orange-edge)}.c-orange{fill:var(--orange-ink)}.s-orange{stroke:var(--orange-ink)}.solid-orange{fill:var(--orange-solid)}.l-orange{stroke:var(--orange-solid)}.tint-purple{fill:var(--purple-tint);stroke:var(--purple-edge)}.c-purple{fill:var(--purple-ink)}.s-purple{stroke:var(--purple-ink)}.solid-purple{fill:var(--purple-solid)}.l-purple{stroke:var(--purple-solid)}.tint-green{fill:var(--green-tint);stroke:var(--green-edge)}.c-green{fill:var(--green-ink)}.s-green{stroke:var(--green-ink)}.solid-green{fill:var(--green-solid)}.l-green{stroke:var(--green-solid)}.tint-yellow{fill:var(--yellow-tint);stroke:var(--yellow-edge)}.c-yellow{fill:var(--yellow-ink)}.s-yellow{stroke:var(--yellow-ink)}.solid-yellow{fill:var(--yellow-solid)}.l-yellow{stroke:var(--yellow-solid)}.tint-pink{fill:var(--pink-tint);stroke:var(--pink-edge)}.c-pink{fill:var(--pink-ink)}.s-pink{stroke:var(--pink-ink)}.solid-pink{fill:var(--pink-solid)}.l-pink{stroke:var(--pink-solid)}.tint-teal{fill:var(--teal-tint);stroke:var(--teal-edge)}.c-teal{fill:var(--teal-ink)}.s-teal{stroke:var(--teal-ink)}.solid-teal{fill:var(--teal-solid)}.l-teal{stroke:var(--teal-solid)}.tint-red{fill:var(--red-tint);stroke:var(--red-edge)}.c-red{fill:var(--red-ink)}.s-red{stroke:var(--red-ink)}.solid-red{fill:var(--red-solid)}.l-red{stroke:var(--red-solid)}
+.marked{stroke:var(--blue-solid);stroke-width:1.5}.icon{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:5 4}.hot{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ring{fill:none;stroke-width:2.2}.halo{opacity:.2}.play{opacity:0;animation:9.5s linear infinite}
+@keyframes k0{0%,5.27%{opacity:0}7.38%,9.49%{opacity:1}11.6%,100%{opacity:0}}@keyframes k1{0%,8.44%{opacity:0;stroke-dashoffset:98}8.65%{opacity:1;stroke-dashoffset:98}10.97%,14.14%{opacity:1;stroke-dashoffset:0}17.3%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%,8.44%{transform:translate(300px,144px);opacity:0}8.76%{transform:translate(300px,144px);opacity:1}10.97%{transform:translate(398px,144px);opacity:1}13.08%,100%{transform:translate(398px,144px);opacity:0}}@keyframes k3{0%,10.97%{opacity:0;stroke-dashoffset:84}11.18%{opacity:1;stroke-dashoffset:84}13.5%,16.67%{opacity:1;stroke-dashoffset:0}19.83%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k4{0%,10.97%{transform:translate(516px,144px);opacity:0}11.29%{transform:translate(516px,144px);opacity:1}13.5%{transform:translate(600px,144px);opacity:1}15.61%,100%{transform:translate(600px,144px);opacity:0}}@keyframes k5{0%,13.5%{opacity:0}15.61%,18.25%{opacity:1}20.36%,100%{opacity:0}}@keyframes k6{0%,17.19%{opacity:0;stroke-dashoffset:84}17.41%{opacity:1;stroke-dashoffset:84}19.73%,22.89%{opacity:1;stroke-dashoffset:0}26.05%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k7{0%,17.19%{transform:translate(600px,166px);opacity:0}17.51%{transform:translate(600px,166px);opacity:1}19.73%{transform:translate(516px,166px);opacity:1}21.84%,100%{transform:translate(516px,166px);opacity:0}}@keyframes k8{0%,19.73%{opacity:0;stroke-dashoffset:98}19.94%{opacity:1;stroke-dashoffset:98}22.26%,25.42%{opacity:1;stroke-dashoffset:0}28.59%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k9{0%,19.73%{transform:translate(398px,166px);opacity:0}20.04%{transform:translate(398px,166px);opacity:1}22.26%{transform:translate(300px,166px);opacity:1}24.37%,100%{transform:translate(300px,166px);opacity:0}}@keyframes k10{0%,22.26%{opacity:0}24.37%,27%{opacity:1}29.11%,100%{opacity:0}}@keyframes k11{0%,30.17%{opacity:0}32.28%,34.39%{opacity:1}36.5%,100%{opacity:0}}@keyframes k12{0%,33.33%{opacity:0;stroke-dashoffset:98}33.54%{opacity:1;stroke-dashoffset:98}35.86%,39.03%{opacity:1;stroke-dashoffset:0}42.19%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k13{0%,33.33%{transform:translate(300px,144px);opacity:0}33.65%{transform:translate(300px,144px);opacity:1}35.86%{transform:translate(398px,144px);opacity:1}37.97%,100%{transform:translate(398px,144px);opacity:0}}@keyframes k14{0%,35.86%{opacity:0;stroke-dashoffset:84}36.08%{opacity:1;stroke-dashoffset:84}38.4%,41.56%{opacity:1;stroke-dashoffset:0}44.73%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k15{0%,35.86%{transform:translate(516px,144px);opacity:0}36.18%{transform:translate(516px,144px);opacity:1}38.4%{transform:translate(600px,144px);opacity:1}40.51%,100%{transform:translate(600px,144px);opacity:0}}@keyframes k16{0%,38.4%{opacity:0}40.51%,42.62%{opacity:1}44.73%,100%{opacity:0}}@keyframes k17{0%,41.56%{opacity:0;stroke-dashoffset:46}41.77%{opacity:1;stroke-dashoffset:46}44.09%,47.26%{opacity:1;stroke-dashoffset:0}50.42%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k18{0%,41.56%{transform:translate(70px,188px);opacity:0}41.88%{transform:translate(70px,188px);opacity:1}44.09%{transform:translate(70px,234px);opacity:1}46.2%,100%{transform:translate(70px,234px);opacity:0}}@keyframes k19{0%,44.09%{opacity:0}46.2%,48.31%{opacity:1}50.42%,100%{opacity:0}}@keyframes k20{0%,47.26%{opacity:0;stroke-dashoffset:84}47.47%{opacity:1;stroke-dashoffset:84}49.79%,52.95%{opacity:1;stroke-dashoffset:0}56.12%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k21{0%,47.26%{transform:translate(600px,306px);opacity:0}47.57%{transform:translate(600px,306px);opacity:1}49.79%{transform:translate(516px,306px);opacity:1}51.9%,100%{transform:translate(516px,306px);opacity:0}}@keyframes k22{0%,49.79%{opacity:0;stroke-dashoffset:98}50%{opacity:1;stroke-dashoffset:98}52.32%,55.49%{opacity:1;stroke-dashoffset:0}58.65%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k23{0%,49.79%{transform:translate(398px,306px);opacity:0}50.11%{transform:translate(398px,306px);opacity:1}52.32%{transform:translate(300px,306px);opacity:1}54.43%,100%{transform:translate(300px,306px);opacity:0}}@keyframes k24{0%,52.32%{opacity:0;stroke-dashoffset:48}52.53%{opacity:1;stroke-dashoffset:48}54.85%,58.02%{opacity:1;stroke-dashoffset:0}61.18%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k25{0%,52.32%{transform:translate(70px,350px);opacity:0}52.64%{transform:translate(70px,350px);opacity:1}54.85%{transform:translate(70px,398px);opacity:1}56.96%,100%{transform:translate(70px,398px);opacity:0}}@keyframes k26{0%,54.85%{opacity:0}56.96%,59.6%{opacity:1}61.71%,100%{opacity:0}}@keyframes k27{0%,58.54%{opacity:0;stroke-dashoffset:98}58.76%{opacity:1;stroke-dashoffset:98}61.08%,64.24%{opacity:1;stroke-dashoffset:0}67.41%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k28{0%,58.54%{transform:translate(300px,278px);opacity:0}58.86%{transform:translate(300px,278px);opacity:1}61.08%{transform:translate(398px,278px);opacity:1}63.19%,100%{transform:translate(398px,278px);opacity:0}}@keyframes k29{0%,61.08%{opacity:0;stroke-dashoffset:84}61.29%{opacity:1;stroke-dashoffset:84}63.61%,66.77%{opacity:1;stroke-dashoffset:0}69.94%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k30{0%,61.08%{transform:translate(516px,278px);opacity:0}61.39%{transform:translate(516px,278px);opacity:1}63.61%{transform:translate(600px,278px);opacity:1}65.72%,100%{transform:translate(600px,278px);opacity:0}}@keyframes k31{0%,63.61%{opacity:0}65.72%,67.83%{opacity:1}69.94%,100%{opacity:0}}@keyframes k32{0%,70.99%{opacity:0}73.1%,76.27%{opacity:1}78.38%,100%{opacity:0}}@keyframes k33{0%,75.21%{opacity:0;stroke-dashoffset:68}75.42%{opacity:1;stroke-dashoffset:68}78.38%,81.54%{opacity:1;stroke-dashoffset:0}84.7%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k34{0%,75.21%{transform:translate(242px,707px);opacity:0}75.53%{transform:translate(242px,707px);opacity:1}78.38%{transform:translate(310px,707px);opacity:1}80.49%,100%{transform:translate(310px,707px);opacity:0}}@keyframes k35{0%,78.38%{opacity:0}80.49%,84.18%{opacity:1}86.29%,100%{opacity:0}}@keyframes k36{0%,83.12%{opacity:0;stroke-dashoffset:68}83.33%{opacity:1;stroke-dashoffset:68}86.29%,89.45%{opacity:1;stroke-dashoffset:0}92.62%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k37{0%,83.12%{transform:translate(520px,707px);opacity:0}83.44%{transform:translate(520px,707px);opacity:1}86.29%{transform:translate(588px,707px);opacity:1}88.4%,100%{transform:translate(588px,707px);opacity:0}}@keyframes k38{0%,86.29%{opacity:0}88.4%,92.62%{opacity:1}94.73%,100%{opacity:0}}@keyframes k39{0%,5.27%{opacity:0}7.38%,27%{opacity:1}29.11%,100%{opacity:0}}@keyframes k40{0%,30.17%{opacity:0}32.28%,67.83%{opacity:1}69.94%,100%{opacity:0}}@keyframes k41{0%,70.99%{opacity:0}73.1%,92.62%{opacity:1}94.73%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.play{animation:none}}</style>
+<rect x=".5" y=".5" width="829" height="839" rx="14" class="page"/>
+<text x="24" y="40" textLength="639.3" class="f-title c-ink">A Shortcut carries your health data between iPhone and server</text>
+<text x="24" y="63" textLength="578.8" class="f-sub c-quiet">Claude talks only to your server. The Shortcut moves the data to and from Apple Health.</text>
+<circle cx="29" cy="85.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k39">
+<circle cx="29" cy="85.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="43" y="90" textLength="234.4" class="f-label c-grey">You ask: Claude answers from the copy.</text>
+<circle cx="308.4" cy="85.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k40">
+<circle cx="308.4" cy="85.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="322.4" y="90" textLength="349.3" class="f-label c-grey">You add: the next sync puts it into Health and reports back.</text>
+<circle cx="29" cy="105.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k41">
+<circle cx="29" cy="105.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="43" y="110" textLength="503.7" class="f-label c-grey">A sync breaks off: the next catches up, and an entry in doubt is told, not added again.</text>
+<g transform="translate(0 48)">
+<rect x="24" y="100" width="290" height="504" rx="14" class="tint-grey"/>
+<rect x="38" y="121.5" width="262" height="68" rx="10" class="shade"/>
+<rect x="38" y="120" width="262" height="68" rx="10" class="card"/>
+<rect x="50" y="139" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(55.4 144.4) scale(0.8)" class="icon s-white"><path d="M12 3.2v5M12 15.8v5M3.2 12h5M15.8 12h5M5.8 5.8l3.5 3.5M14.7 14.7l3.5 3.5M18.2 5.8l-3.5 3.5M9.3 14.7l-3.5 3.5"/></g>
+<text x="90" y="142" textLength="44.2" class="f-bold c-ink">Claude</text>
+<text x="90" y="158.5" textLength="158.7" class="f-small c-quiet">You ask, or say what to add,</text>
+<text x="90" y="175" textLength="124.7" class="f-small c-quiet">through its connector.</text>
+<rect x="38" y="235.5" width="262" height="116" rx="10" class="shade"/>
+<rect x="38" y="234" width="262" height="116" rx="10" class="tint-blue marked"/>
+<rect x="50" y="277" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(55.4 282.4) scale(0.8)" class="icon s-white"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="90" y="255.3" textLength="162.2" class="f-bold c-ink">The Shortcut Health Sync</text>
+<text x="90" y="271.8" textLength="165.5" class="f-small c-quiet">Runs when you open or close</text>
+<text x="90" y="288.3" textLength="160.9" class="f-small c-quiet">Claude, and every two hours</text>
+<text x="90" y="304.8" textLength="150" class="f-small c-quiet">from 08:00 to 22:00. Adds</text>
+<text x="90" y="321.3" textLength="162.1" class="f-small c-quiet">what is waiting, reports each</text>
+<text x="90" y="337.8" textLength="141.8" class="f-small c-quiet">entry, sends what is new.</text>
+<rect x="38" y="399.5" width="262" height="68" rx="10" class="shade"/>
+<rect x="38" y="398" width="262" height="68" rx="10" class="card"/>
+<rect x="50" y="417" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(55.4 422.4) scale(0.8)" class="icon s-white"><path d="M12 20C5.6 15.6 3.4 12.4 3.4 9.1A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.6 2.1C20.6 12.4 18.4 15.6 12 20z"/></g>
+<text x="90" y="420" textLength="81.7" class="f-bold c-ink">Apple Health</text>
+<text x="90" y="436.5" textLength="122" class="f-small c-quiet">Keeps your data, as it</text>
+<text x="90" y="453" textLength="62.4" class="f-small c-quiet">always did.</text>
+<rect x="38" y="508" width="262" height="82" rx="10" class="tint-blue marked dash"/>
+<rect x="50" y="534" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(55.4 539.4) scale(0.8)" class="icon s-white"><path d="M3.4 6h6l2 2.4h9.2v10.8H3.4z"/></g>
+<text x="90" y="528.8" textLength="115" class="f-bold c-ink">One Health export</text>
+<text x="90" y="545.3" textLength="175.1" class="f-small c-quiet">Optional, at set-up: past years,</text>
+<text x="90" y="561.8" textLength="134.1" class="f-small c-quiet">and which kinds of data</text>
+<text x="90" y="578.3" textLength="53.9" class="f-small c-quiet">you have.</text>
+<rect x="398" y="101.5" width="118" height="504" rx="10" class="shade"/>
+<rect x="398" y="100" width="118" height="504" rx="10" class="card"/>
+<rect x="440" y="276" width="34" height="34" rx="9.5" class="solid-grey"/>
+<g transform="translate(446.1 282.1) scale(0.907)" class="icon s-white"><path d="M12 3l7.6 2.8v5.6c0 4.5-3.1 7.8-7.6 9.6-4.5-1.8-7.6-5.1-7.6-9.6V5.8zM8.6 12l2.5 2.5 4.4-4.7"/></g>
+<text x="457" y="331" text-anchor="middle" textLength="65.8" class="f-bold c-ink">Cloudflare</text>
+<text x="457" y="347" text-anchor="middle" textLength="45.4" class="f-bold c-ink">Access</text>
+<text x="457" y="367" text-anchor="middle" textLength="74.7" class="f-small c-quiet">Lets only you</text>
+<text x="457" y="383.5" text-anchor="middle" textLength="65.4" class="f-small c-quiet">sign in. The</text>
+<text x="457" y="400" text-anchor="middle" textLength="82.2" class="f-small c-quiet">Shortcut has a</text>
+<text x="457" y="416.5" text-anchor="middle" textLength="81.2" class="f-small c-quiet">key of its own,</text>
+<text x="457" y="433" text-anchor="middle" textLength="56.8" class="f-small c-quiet">which can</text>
+<text x="457" y="449.5" text-anchor="middle" textLength="56.9" class="f-small c-quiet">only sync.</text>
+<rect x="600" y="101.5" width="206" height="504" rx="10" class="shade"/>
+<rect x="600" y="100" width="206" height="504" rx="10" class="tint-blue marked"/>
+<rect x="614" y="122" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(619.4 127.4) scale(0.8)" class="icon s-white"><rect x="3.2" y="4.8" width="17.6" height="14.4" rx="2.2"/><path d="M7 9.4l3 2.8-3 2.8M12.6 15h4.4"/></g>
+<text x="654" y="134" textLength="77.2" class="f-head c-ink">The server</text>
+<text x="654" y="151" textLength="136.2" class="f-small c-quiet">a small program you run</text>
+<g transform="translate(615 208) scale(0.917)" class="icon s-blue"><ellipse cx="12" cy="6.4" rx="7.6" ry="2.9"/><path d="M4.4 6.4v11.2c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9V6.4M4.4 12c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9"/></g>
+<text x="648" y="222" textLength="122.6" class="f-bold c-ink">A copy of your data</text>
+<text x="648" y="240" textLength="109.7" class="f-small c-quiet">Claude is answered</text>
+<text x="648" y="256.5" textLength="105.3" class="f-small c-quiet">from this, not from</text>
+<text x="648" y="273" textLength="60.5" class="f-small c-quiet">the phone.</text>
+<g transform="translate(615 338) scale(0.917)" class="icon s-blue"><path d="M9.6 6.2H20M9.6 12H20M9.6 17.8H20M4 6.2l1.2 1.2L7.4 5M4 12l1.2 1.2 2.2-2.4M4 17.8L5.2 19l2.2-2.4"/></g>
+<text x="648" y="352" textLength="93.7" class="f-bold c-ink">Entries waiting</text>
+<text x="648" y="370" textLength="125" class="f-small c-quiet">What you told Claude,</text>
+<text x="648" y="386.5" textLength="112.9" class="f-small c-quiet">kept until the phone</text>
+<text x="648" y="403" textLength="58.3" class="f-small c-quiet">collects it.</text>
+<g transform="translate(615 468) scale(0.917)" class="icon s-blue"><path d="M6 3.4h8l4.4 4.4v12.8H6zM13.8 3.6V8h4.4M9 12.4h6.2M9 16h4.2"/></g>
+<text x="648" y="482" textLength="103.1" class="f-bold c-ink">Your blood tests</text>
+<text x="648" y="500" textLength="115.4" class="f-small c-quiet">It makes the file that</text>
+<text x="648" y="516.5" textLength="134.8" class="f-small c-quiet">adds one to Health, and</text>
+<text x="648" y="533" textLength="44.1" class="f-small c-quiet">signs it.</text>
+<path d="M300 144L398 144" class="line"/>
+<path d="M393.2 140.4L398 144L393.2 147.6" class="line"/>
+<text x="356" y="135" text-anchor="middle" textLength="60" class="f-small c-quiet">asks, adds</text>
+<path d="M516 144L600 144" class="line"/>
+<path d="M595.2 140.4L600 144L595.2 147.6" class="line"/>
+<text x="558" y="135" text-anchor="middle" textLength="60" class="f-small c-quiet">asks, adds</text>
+<path d="M600 166L516 166" class="line"/>
+<path d="M520.8 162.4L516 166L520.8 169.6" class="line"/>
+<text x="558" y="184" text-anchor="middle" textLength="61.9" class="f-small c-quiet">the answer</text>
+<path d="M398 166L300 166" class="line"/>
+<path d="M304.8 162.4L300 166L304.8 169.6" class="line"/>
+<text x="356" y="184" text-anchor="middle" textLength="61.9" class="f-small c-quiet">the answer</text>
+<path d="M300 278L398 278" class="line"/>
+<path d="M393.2 274.4L398 278L393.2 281.6" class="line"/>
+<text x="356" y="254" text-anchor="middle" textLength="55.1" class="f-small c-quiet">new data,</text>
+<text x="356" y="269" text-anchor="middle" textLength="40.9" class="f-small c-quiet">reports</text>
+<path d="M516 278L600 278" class="line"/>
+<path d="M595.2 274.4L600 278L595.2 281.6" class="line"/>
+<text x="558" y="254" text-anchor="middle" textLength="55.1" class="f-small c-quiet">new data,</text>
+<text x="558" y="269" text-anchor="middle" textLength="40.9" class="f-small c-quiet">reports</text>
+<path d="M600 306L516 306" class="line"/>
+<path d="M520.8 302.4L516 306L520.8 309.6" class="line"/>
+<text x="558" y="324" text-anchor="middle" textLength="38.9" class="f-small c-quiet">entries</text>
+<text x="558" y="339" text-anchor="middle" textLength="40.3" class="f-small c-quiet">waiting</text>
+<path d="M398 306L300 306" class="line"/>
+<path d="M304.8 302.4L300 306L304.8 309.6" class="line"/>
+<text x="356" y="324" text-anchor="middle" textLength="38.9" class="f-small c-quiet">entries</text>
+<text x="356" y="339" text-anchor="middle" textLength="40.3" class="f-small c-quiet">waiting</text>
+<path d="M600 432L516 432" class="line"/>
+<path d="M520.8 428.4L516 432L520.8 435.6" class="line"/>
+<text x="558" y="423" text-anchor="middle" textLength="57" class="f-small c-quiet">blood test</text>
+<text x="558" y="450" text-anchor="middle" textLength="68.4" class="f-small c-quiet">a signed file</text>
+<path d="M398 432L300 432" class="line"/>
+<path d="M304.8 428.4L300 432L304.8 435.6" class="line"/>
+<text x="356" y="423" text-anchor="middle" textLength="57" class="f-small c-quiet">blood test</text>
+<text x="356" y="450" text-anchor="middle" textLength="66.3" class="f-small c-quiet">you open it,</text>
+<text x="356" y="465" text-anchor="middle" textLength="44.2" class="f-small c-quiet">tap Add</text>
+<path d="M300 549L398 549" class="line"/>
+<path d="M393.2 545.4L398 549L393.2 552.6" class="line"/>
+<text x="356" y="540" text-anchor="middle" textLength="58.4" class="f-small c-quiet">past years</text>
+<text x="356" y="567" text-anchor="middle" textLength="62" class="f-small c-quiet">you send it</text>
+<path d="M516 549L600 549" class="line"/>
+<path d="M595.2 545.4L600 549L595.2 552.6" class="line"/>
+<text x="558" y="540" text-anchor="middle" textLength="58.4" class="f-small c-quiet">past years</text>
+<text x="558" y="567" text-anchor="middle" textLength="27.7" class="f-small c-quiet">once</text>
+<path d="M70 188L70 234" class="line"/>
+<path d="M66.4 229.2L70 234L73.6 229.2" class="line"/>
+<text x="82" y="215" textLength="190.6" class="f-small c-quiet">opening or closing it starts a sync</text>
+<path d="M70 350L70 398" class="line"/>
+<path d="M66.4 393.2L70 398L73.6 393.2" class="line"/>
+<text x="82" y="378" textLength="82.6" class="f-small c-quiet">waiting entries</text>
+<path d="M190 398L190 350" class="line"/>
+<path d="M186.4 354.8L190 350L193.6 354.8" class="line"/>
+<text x="202" y="378" textLength="66.5" class="f-small c-quiet">what is new</text>
+<path d="M70 466L70 508" class="line"/>
+<path d="M66.4 503.2L70 508L73.6 503.2" class="line"/>
+<text x="82" y="491" textLength="80" class="f-small c-quiet">the past years</text>
+<rect x="24" y="636" width="782" height="134" rx="14" class="tint-grey"/>
+<rect x="38" y="659.5" width="204" height="98" rx="10" class="shade"/>
+<rect x="38" y="658" width="204" height="98" rx="10" class="card"/>
+<rect x="50" y="692" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(55.4 697.4) scale(0.8)" class="icon s-white"><rect x="5" y="10.8" width="14" height="9.6" rx="2.2"/><path d="M8.2 10.8V7.7a3.8 3.8 0 0 1 7.6 0v3.1M12 14.6v2.2"/></g>
+<text x="90" y="686.8" textLength="111.4" class="f-bold c-ink">Locked, or cut off</text>
+<text x="90" y="703.3" textLength="99.1" class="f-small c-quiet">While it is locked,</text>
+<text x="90" y="719.8" textLength="125.5" class="f-small c-quiet">entries wait. A cut can</text>
+<text x="90" y="736.3" textLength="107.2" class="f-small c-quiet">leave one in doubt.</text>
+<rect x="310" y="659.5" width="210" height="98" rx="10" class="shade"/>
+<rect x="310" y="658" width="210" height="98" rx="10" class="card"/>
+<rect x="322" y="692" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(327.4 697.4) scale(0.8)" class="icon s-white"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/></g>
+<text x="362" y="678.5" textLength="87.9" class="f-bold c-ink">The next sync</text>
+<text x="362" y="695" textLength="119.7" class="f-small c-quiet">Reads on from where</text>
+<text x="362" y="711.5" textLength="106.6" class="f-small c-quiet">the last got to, and</text>
+<text x="362" y="728" textLength="103.3" class="f-small c-quiet">looks for the entry</text>
+<text x="362" y="744.5" textLength="40.1" class="f-small c-quiet">cut off.</text>
+<rect x="588" y="659.5" width="204" height="98" rx="10" class="shade"/>
+<rect x="588" y="658" width="204" height="98" rx="10" class="card"/>
+<rect x="600" y="692" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(605.4 697.4) scale(0.8)" class="icon s-white"><path d="M8.6 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.6 1.2-1.6 2.5M12 18.4h.01"/></g>
+<text x="640" y="686.8" textLength="86.6" class="f-bold c-ink">Still in doubt?</text>
+<text x="640" y="703.3" textLength="117.2" class="f-small c-quiet">Claude tells you. It is</text>
+<text x="640" y="719.8" textLength="107.2" class="f-small c-quiet">added again only if</text>
+<text x="640" y="736.3" textLength="63.1" class="f-small c-quiet">you say so.</text>
+<path d="M242 707L310 707" class="line"/>
+<path d="M305.2 703.4L310 707L305.2 710.6" class="line"/>
+<text x="276" y="698" text-anchor="middle" textLength="53.1" class="f-small c-quiet">data kept</text>
+<path d="M520 707L588 707" class="line"/>
+<path d="M583.2 703.4L588 707L583.2 710.6" class="line"/>
+<text x="554" y="698" text-anchor="middle" textLength="54.4" class="f-small c-quiet">not found</text>
+<g class="play" style="animation-name:k0">
+<rect x="37" y="119" width="264" height="70" rx="11" class="ring l-grey"/>
+</g>
+<path d="M300 144L398 144" stroke-dasharray="98" class="play hot l-blue" style="animation-name:k1"/>
+<g class="play" style="animation-name:k2"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M516 144L600 144" stroke-dasharray="84" class="play hot l-blue" style="animation-name:k3"/>
+<g class="play" style="animation-name:k4"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k5">
+<rect x="599" y="99" width="208" height="506" rx="11" class="ring l-blue"/>
+</g>
+<path d="M600 166L516 166" stroke-dasharray="84" class="play hot l-blue" style="animation-name:k6"/>
+<g class="play" style="animation-name:k7"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M398 166L300 166" stroke-dasharray="98" class="play hot l-blue" style="animation-name:k8"/>
+<g class="play" style="animation-name:k9"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k10">
+<rect x="37" y="119" width="264" height="70" rx="11" class="ring l-grey"/>
+</g>
+<g class="play" style="animation-name:k11">
+<rect x="37" y="119" width="264" height="70" rx="11" class="ring l-grey"/>
+</g>
+<path d="M300 144L398 144" stroke-dasharray="98" class="play hot l-blue" style="animation-name:k12"/>
+<g class="play" style="animation-name:k13"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M516 144L600 144" stroke-dasharray="84" class="play hot l-blue" style="animation-name:k14"/>
+<g class="play" style="animation-name:k15"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k16">
+<rect x="599" y="99" width="208" height="506" rx="11" class="ring l-blue"/>
+</g>
+<path d="M70 188L70 234" stroke-dasharray="46" class="play hot l-blue" style="animation-name:k17"/>
+<g class="play" style="animation-name:k18"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k19">
+<rect x="37" y="233" width="264" height="118" rx="11" class="ring l-blue"/>
+</g>
+<path d="M600 306L516 306" stroke-dasharray="84" class="play hot l-blue" style="animation-name:k20"/>
+<g class="play" style="animation-name:k21"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M398 306L300 306" stroke-dasharray="98" class="play hot l-blue" style="animation-name:k22"/>
+<g class="play" style="animation-name:k23"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M70 350L70 398" stroke-dasharray="48" class="play hot l-blue" style="animation-name:k24"/>
+<g class="play" style="animation-name:k25"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k26">
+<rect x="37" y="397" width="264" height="70" rx="11" class="ring l-grey"/>
+</g>
+<path d="M300 278L398 278" stroke-dasharray="98" class="play hot l-blue" style="animation-name:k27"/>
+<g class="play" style="animation-name:k28"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<path d="M516 278L600 278" stroke-dasharray="84" class="play hot l-blue" style="animation-name:k29"/>
+<g class="play" style="animation-name:k30"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k31">
+<rect x="599" y="99" width="208" height="506" rx="11" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k32">
+<rect x="37" y="657" width="206" height="100" rx="11" class="ring l-grey"/>
+</g>
+<path d="M242 707L310 707" stroke-dasharray="68" class="play hot l-blue" style="animation-name:k33"/>
+<g class="play" style="animation-name:k34"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k35">
+<rect x="309" y="657" width="212" height="100" rx="11" class="ring l-blue"/>
+</g>
+<path d="M520 707L588 707" stroke-dasharray="68" class="play hot l-blue" style="animation-name:k36"/>
+<g class="play" style="animation-name:k37"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k38">
+<rect x="587" y="657" width="206" height="100" rx="11" class="ring l-blue"/>
+</g>
+<rect x="40" y="89" width="98.9" height="22" rx="11" class="on-page"/>
+<text x="50" y="104.2" textLength="70.4" class="f-label c-grey">Your iPhone</text>
+<rect x="238.9" y="223" width="47.1" height="22" rx="11" class="on-page"/>
+<text x="248.9" y="238.2" textLength="24.2" class="f-label c-blue">new</text>
+<rect x="238.9" y="497" width="47.1" height="22" rx="11" class="on-page"/>
+<text x="248.9" y="512.2" textLength="24.2" class="f-label c-blue">new</text>
+<rect x="744.9" y="89" width="47.1" height="22" rx="11" class="on-page"/>
+<text x="754.9" y="104.2" textLength="24.2" class="f-label c-blue">new</text>
+<rect x="40" y="625" width="193" height="22" rx="11" class="on-page"/>
+<text x="50" y="640.2" textLength="154.5" class="f-label c-grey">When a sync cannot finish</text>
+<rect x="744.9" y="625" width="47.1" height="22" rx="11" class="on-page"/>
+<text x="754.9" y="640.2" textLength="24.2" class="f-label c-blue">new</text>
+</g>
+</svg>
