@@ -1,0 +1,721 @@
+/* The set-up page. Every colour is in :root. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #12141a);
+  --ink: light-dark(#14161c, #f1f3f8);
+  --mute: light-dark(#5a6070, #a0a7b8);
+  --line: light-dark(#e9ebf1, #242833);
+  --edge: light-dark(#a9b0c0, #5a6172);
+  --blue: light-dark(#1d3fd1, #93aaff);
+  --tint: light-dark(#eff2fd, #1a2036);
+  --press: light-dark(#dfe6fc, #252e4e);
+  --track: light-dark(rgb(20 22 28 / 0.12), rgb(255 255 255 / 0.16));
+  --well: light-dark(#f3f4f8, #1b1f29);
+  --good: light-dark(#17693c, #7fd6a4);
+  --good-tint: light-dark(#e3f4ea, #15301f);
+  --warn: light-dark(#8a5a00, #ffd166);
+  --warn-tint: light-dark(#fff3d6, #352a10);
+  --bad: light-dark(#b3260b, #ff9c85);
+  --bad-tint: light-dark(#fdeae8, #3a1a15);
+  /* the same by day and by night, under white letters */
+  --main: #1d3fd1;
+  --deep: #132c9e;
+  --glow: #4f73ff;
+  --sun: #ffd166;
+  --head: system-ui, sans-serif;
+  --text: system-ui, sans-serif;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --side: 24px;
+  --left: max(var(--side), env(safe-area-inset-left));
+  --right: max(var(--side), env(safe-area-inset-right));
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  min-height: 100lvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.4 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+/* Safari paints the strip behind the clock in the colour of what is fixed at the top edge. Gone once the
+   blue is scrolled away. */
+.edge {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 12px;
+  background: var(--main);
+  pointer-events: none;
+}
+h1,
+h2,
+p,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol {
+  list-style: none;
+}
+b {
+  font-weight: 600;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+label,
+a {
+  touch-action: manipulation;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.in {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* the blue top: what this is, how far you are, and the last sync */
+header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(22px + env(safe-area-inset-top)) var(--right) 54px var(--left);
+  background: var(--main);
+  color: #fff;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(168deg, var(--main) 25%, var(--deep));
+}
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 90px;
+  background: linear-gradient(var(--main) 12px, transparent);
+}
+.glow {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.glow.a {
+  right: -190px;
+  top: -250px;
+  opacity: 0.75;
+}
+.glow.b {
+  left: -260px;
+  top: 150px;
+  opacity: 0.5;
+}
+.name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #dbe3ff;
+}
+h1 {
+  margin-top: 6px;
+  font: 700 32px/1.12 var(--head);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+#intro {
+  margin-top: 8px;
+  color: #dbe3ff;
+  text-wrap: pretty;
+}
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 22px;
+}
+.dots i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.26);
+  transition: background 0.3s;
+}
+.dots .y {
+  background: #fff;
+}
+.dots .now {
+  background: var(--sun);
+}
+.last {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  color: #dbe3ff;
+}
+.last b {
+  color: #fff;
+  text-align: right;
+}
+
+/* the sheet the steps are on */
+main {
+  position: relative;
+  flex: 1;
+  margin-top: -28px;
+  padding: 10px var(--right) calc(48px + env(safe-area-inset-bottom)) var(--left);
+  border-radius: 28px 28px 0 0;
+  background: var(--paper);
+}
+.step {
+  scroll-margin-top: 8px;
+}
+.step + .step {
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font: inherit;
+}
+h2 button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% + 20px);
+  min-height: 78px;
+  margin: 0 -10px;
+  padding: 14px 10px;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+h2 button:active {
+  background: var(--tint);
+}
+.num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--blue);
+  font: 700 18px/1 var(--head);
+}
+.num > * {
+  grid-area: 1/1;
+}
+.num b {
+  font-weight: inherit;
+}
+.num svg,
+.done .num b {
+  display: none;
+}
+.done .num svg {
+  display: block;
+  stroke-width: 2.6;
+}
+.now .num {
+  background: var(--main);
+  color: #fff;
+}
+.done .num {
+  background: var(--good-tint);
+  color: var(--good);
+}
+.t {
+  flex: 1;
+  font: 600 20px/1.25 var(--head);
+}
+.t small {
+  display: block;
+  margin-top: 2px;
+  font: 400 15px/1.35 var(--text);
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.more {
+  color: var(--edge);
+  transition: rotate 0.3s var(--ease);
+}
+[aria-expanded='true'] .more {
+  rotate: 180deg;
+}
+.body {
+  padding: 2px 0 26px;
+}
+
+/* a line of a step: tap it when it is done */
+li {
+  position: relative;
+  padding-bottom: 6px;
+}
+li > label {
+  display: flex;
+  gap: 14px;
+  margin: 0 -10px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+li > label:active {
+  background: var(--tint);
+}
+li > label > span {
+  flex: 1;
+  text-wrap: pretty;
+}
+li > :not(label:first-child) {
+  margin-left: 42px;
+}
+li input[type='checkbox'],
+.pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+li label:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: -1px;
+}
+.tick {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--edge);
+}
+/* the tick itself, two sides of a box, turned */
+.tick::after {
+  content: '';
+  position: absolute;
+  left: 10.5px;
+  top: 6.5px;
+  width: 7px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2.6px 2.6px 0;
+  border-radius: 1px;
+  rotate: 42deg;
+  opacity: 0;
+}
+/* the line to do next */
+li.here .tick {
+  box-shadow:
+    inset 0 0 0 2px var(--blue),
+    0 0 0 4px var(--press);
+  background: var(--paper);
+}
+li > label > :checked + .tick {
+  background: var(--main);
+  box-shadow: none;
+}
+li > label > :checked + .tick::after {
+  opacity: 1;
+}
+li > label > :checked ~ span {
+  color: var(--mute);
+}
+.path b + b::before {
+  content: '›';
+  margin: 0 6px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.nb {
+  white-space: nowrap;
+}
+.hint {
+  padding-bottom: 6px;
+  font-size: 15px;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.wrong {
+  padding: 8px 0 2px;
+  font-size: 15px;
+  color: var(--bad);
+}
+
+/* buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin: 2px 0 6px;
+  padding: 10px 18px 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--blue);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    scale 0.35s var(--ease),
+    background 0.2s;
+}
+.btn:active {
+  scale: 0.97;
+  background: var(--press);
+}
+.btn.said {
+  background: var(--good-tint);
+  color: var(--good);
+}
+.btn.wide {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  margin: 18px 0 0;
+  padding: 12px 18px;
+  border-radius: 17px;
+}
+/* it takes the full blue once every line of its step is ticked */
+.btn.wide.full {
+  background: var(--main);
+  color: #fff;
+}
+.btn.wide.full:active {
+  background: var(--deep);
+}
+.btn[aria-disabled='true'],
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* notes */
+.note {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--well);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+.note + ol {
+  margin-top: 14px;
+}
+/* step 1, once the history is sent: how to make an export is no longer of use */
+.sent li:not(:last-child),
+.sent li > label,
+.sent .hint {
+  display: none;
+}
+.sent li > .send {
+  margin-left: 0;
+}
+.note svg {
+  color: var(--mute);
+}
+.note.warn {
+  margin: 0 0 14px;
+  background: var(--warn-tint);
+}
+.note.warn svg {
+  color: var(--warn);
+}
+.only-missing {
+  display: none;
+}
+[data-shortcut='missing'] .only-missing {
+  display: flex;
+}
+
+/* step 3: what to answer, and the first sync */
+dl {
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: var(--well);
+  font-size: 15px;
+}
+dl div {
+  padding: 10px 14px;
+}
+dl div + div {
+  border-top: 1px solid var(--line);
+}
+dt {
+  color: var(--mute);
+}
+.site {
+  overflow-wrap: anywhere;
+}
+.arrived {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--well);
+  text-wrap: pretty;
+}
+.arrived .tick {
+  box-shadow: none;
+  border: 3px solid var(--edge);
+  border-top-color: transparent;
+  animation: turn 1.6s linear infinite;
+}
+.arrived.in-now {
+  background: var(--good-tint);
+  color: var(--good);
+  font-weight: 600;
+}
+.arrived.in-now .tick {
+  border: 0;
+  background: light-dark(#17693c, #2c8a56);
+  animation: none;
+}
+.arrived.in-now .tick::after {
+  opacity: 1;
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* step 4: the rows to switch on, and how Shortcuts draws them */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+.chips label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+/* the app's row on a line of its own, the eight times in two rows of four under it */
+.chips .whole {
+  grid-column: 1 / -1;
+}
+.chips span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+  font-weight: 600;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.chips :checked + span {
+  background: var(--main);
+  box-shadow: none;
+  color: #fff;
+}
+.chips label:active span {
+  scale: 0.96;
+}
+figure {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--well);
+  font-size: 15px;
+}
+figcaption {
+  margin-bottom: 10px;
+  color: var(--mute);
+}
+figure p {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#fff, #2a2f3c);
+}
+figure p b {
+  color: var(--blue);
+}
+figure p span {
+  margin-left: 4px;
+  color: var(--mute);
+}
+figure i {
+  display: block;
+  padding: 3px 0;
+  font-style: normal;
+  font-size: 13px;
+  text-align: center;
+  color: var(--mute);
+}
+
+/* step 1: the file on its way */
+.box {
+  margin: 2px 0 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--well);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.head b {
+  flex: 1;
+}
+.head span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.head .tick {
+  display: none;
+  margin: 0;
+}
+.say {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--track);
+}
+progress::-webkit-progress-bar {
+  background: var(--track);
+}
+progress::-webkit-progress-value {
+  border-radius: 4px;
+  background: var(--blue);
+  transition: width 0.4s linear;
+}
+progress::-moz-progress-bar {
+  border-radius: 4px;
+  background: var(--blue);
+}
+[data-state='waiting'] .box,
+[data-state='stopped'] .box,
+[data-state='resume'] .box,
+[data-state='signin'] .box {
+  background: var(--warn-tint);
+}
+[data-state='waiting'] progress::-webkit-progress-value,
+[data-state='resume'] progress::-webkit-progress-value,
+[data-state='signin'] progress::-webkit-progress-value {
+  background: var(--warn);
+}
+.send:not([data-state='sending'], [data-state='reading']) .say {
+  color: var(--ink);
+}
+:is([data-state='failed'], [data-state='toolarge']) .box {
+  background: var(--bad-tint);
+}
+:is([data-state='failed'], [data-state='toolarge']) .head {
+  color: var(--bad);
+}
+[data-state='done'] .box {
+  background: var(--good-tint);
+}
+[data-state='done'] .head {
+  color: var(--good);
+}
+[data-state='done'] .head .tick {
+  display: block;
+  box-shadow: none;
+  background: light-dark(#17693c, #2c8a56);
+}
+[data-state='done'] .head .tick::after {
+  opacity: 1;
+}
+
+/* step 5: the connector's address */
+.address {
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--well);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--press);
+  }
+  .btn.wide.full:hover {
+    background: var(--deep);
+  }
+  h2 button:hover,
+  li > label:hover {
+    background: var(--tint);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+  .arrived .tick {
+    animation: none;
+  }
+}

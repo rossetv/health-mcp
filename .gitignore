@@ -1,6 +1,8 @@
 /bin/
 /dist/
 /data/
+# Beside the example compose file, which mounts it.
+/deploy/secrets/
 /.claude/
 *.db
 *.db-*
@@ -15,3 +17,4 @@ export.xml
 export_cda.xml
 *.smart-health-card
 *.shortcut
+health-backup*.tar.gz
