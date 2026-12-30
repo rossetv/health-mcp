@@ -606,6 +606,50 @@ func TestNumbersAreReadAsThePhoneWritesThem(t *testing.T) {
 	}
 }
 
+// Shortcuts writes a value under 0.0001 with an exponent.
+func TestAValueWrittenWithAnExponentIsRead(t *testing.T) {
+	h := newHome(t)
+	take := func(kind, name, unit string, values ...string) ([]float64, string) {
+		k, _ := kinds.ByName(kind)
+		var send []reading
+		for _, v := range values {
+			send = append(send, reading{h.ago(time.Hour), v, unit})
+		}
+		rows, _, reason := read(k, h.list(name, send...), 0)
+		var got []float64
+		for _, r := range rows {
+			got = append(got, r.Value)
+		}
+		return got, reason
+	}
+	distance := func(values ...string) ([]float64, string) {
+		return take("walking_running_distance", "Walking + Running Distance", "km", values...)
+	}
+	for _, c := range []struct {
+		values []string
+		want   []float64
+	}{
+		{[]string{"5e-05", "9.000000000000001e-05", "8.7123456789012e-05", "0.0001", "1.5"},
+			[]float64{5e-05, 9.000000000000001e-05, 8.7123456789012e-05, 0.0001, 1.5}},
+		{[]string{"8,7E-05", "5e-05", "1,5"}, []float64{8.7e-05, 5e-05, 1.5}},
+	} {
+		if got, reason := distance(c.values...); !slices.Equal(got, c.want) {
+			t.Errorf("%q read as %v %q, want %v", c.values, got, reason, c.want)
+		}
+	}
+	for _, values := range [][]string{
+		{"8.7e-05", "1,5"},
+		{"e-05"}, {"5e"}, {"5e-"}, {"5e+20"}, {"5e20"}, {"5e-0005"}, {"15e-05"}, {"1.e-05"}, {"1.2.3e-05"}, {"5 e-05"},
+	} {
+		if got, reason := distance(values...); reason != wrongNumber {
+			t.Errorf("%q read as %v %q", values, got, reason)
+		}
+	}
+	if got, reason := take("active_energy", "Active Calories", "J", "2092"); !slices.Equal(got, []float64{0.5}) {
+		t.Errorf("joules read as %v %q", got, reason)
+	}
+}
+
 func TestWeightsInKilogramsAndGramsBecomeKilograms(t *testing.T) {
 	h := newHome(t)
 	r := h.start()

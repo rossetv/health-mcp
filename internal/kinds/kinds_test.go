@@ -156,6 +156,8 @@ func TestUnitsThePhoneSendsAreRead(t *testing.T) {
 		{"sodium", 2.3, "g", 2300},
 		{"blood_glucose", 5.5, "mmol<180.1558800000541>/L", 5.5},
 		{"blood_glucose", 99.0857, "mg/dL", 5.5},
+		{"active_energy", 2092, "J", 0.5},
+		{"systolic", 15998.6864898, "Pa", 120},
 	} {
 		k, _ := ByName(c.kind)
 		got, ok := Convert(c.value, c.unit, k.Unit)
