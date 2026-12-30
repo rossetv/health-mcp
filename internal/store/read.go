@@ -195,6 +195,11 @@ func (s *Store) Freshness(ctx context.Context) (model.Freshness, error) {
 			if err != nil {
 				return err
 			}
+			// Where syncs have only begun to look, nothing is covered yet. Of energy, where
+			// that was is told even so.
+			if (!k.ByHour || c.refused != "") && !c.delivered && c.emptySince.IsZero() && c.coveredTo.Equal(c.knownFrom) {
+				c.coveredTo, c.knownFrom = time.Time{}, time.Time{}
+			}
 			f.ByKind[k.Name] = model.KindState{Known: isKnown, LeftOut: c.leftOut(), CoveredTo: c.coveredTo, KnownFrom: c.knownFrom, Delivered: c.delivered, EmptySince: c.emptySince, Refused: c.refused,
 				Skipped: c.skipped, SkippedAt: c.skippedAt, MissingHours: hours, WatchesAsked: watches}
 		}

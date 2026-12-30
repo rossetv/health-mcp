@@ -862,10 +862,11 @@ func (s *Store) Refuse(ctx context.Context, runID, kind, reason string) error {
 		if err != nil {
 			return err
 		}
-		_, c, err := arrived(ctx, tx, r, kind, false)
+		rk, c, err := arrived(ctx, tx, r, kind, false)
 		if err != nil || r.seq < c.lastRun {
 			return err
 		}
+		c.begin(rk)
 		c.refused = reason
 		return writeCoverage(ctx, tx, kind, c)
 	})

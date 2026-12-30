@@ -249,6 +249,26 @@ func TestAKindTheRunDidNotAskForIsRefused(t *testing.T) {
 	}
 }
 
+func TestAKindRefusedFromItsFirstSyncIsCaughtUpButNotTakenAsCovered(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	first := h.run(proof)
+	h.ok(h.s.Refuse(ctx, first.ID, "heart_rate", "unit"))
+	h.end(first, proof)
+
+	f, err := h.s.Freshness(ctx)
+	h.ok(err)
+	if state := f.ByKind["heart_rate"]; !state.CoveredTo.IsZero() || !state.KnownFrom.IsZero() {
+		t.Errorf("nothing was read, yet covered to %v and known from %v", state.CoveredTo, state.KnownFrom)
+	}
+
+	h.pass(6 * 24 * time.Hour)
+	want := first.Ask["heart_rate"].From
+	if got := h.run(proof).Ask["heart_rate"].From; !got.Equal(want) {
+		t.Errorf("asked from %v, want %v, where the first run began", got, want)
+	}
+}
+
 func TestFreshnessSaysWhatIsRunningEmptyAndRefused(t *testing.T) {
 	h := newHarness(t)
 	ctx := context.Background()
