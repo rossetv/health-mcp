@@ -160,12 +160,13 @@ docker compose start health-mcp
 
 ## Revoke the phone's key
 
-If the phone or the Shortcut is lost or shared, delete the service token in Cloudflare, under Access controls, Service
-credentials (take it out of the `/sync` policy first if Cloudflare asks). The phone's syncs are refused from then on,
-and Claude goes on working.
+If the phone or the Shortcut is lost or shared, give the key a new secret. In Cloudflare, under Access controls, Service
+credentials, Service Tokens, open the token's three dots, choose **Rotate secret**, then *Revoke immediately*, and
+**Rotate**, and copy the new Client Secret, which is shown once. The old one stops within seconds: the phone's syncs are
+refused, and Claude goes on working. Cloudflare does not delete a token that the `/sync` policy still uses.
 
-For a new key, create a service token that never expires, as in step 1, and put it in the `/sync` policy. Run
-`sudo tee secrets/phone-key >/dev/null`, type the Client ID, a space and the Client Secret, press Enter, then Ctrl+D.
+To sync again, run `sudo tee secrets/phone-key >/dev/null`, type the Client ID, which stays the same, a space and the new
+Client Secret, press Enter, then Ctrl+D.
 Then copy the set-up code from the set-up page again, tap **Edit** on Health Sync in Shortcuts and paste the code over
 the old one in the first box, **Text**. The automations stay as they are. On a new phone, follow the set-up page instead.
 
