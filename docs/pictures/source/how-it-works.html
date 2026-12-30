@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><body><script src="kit.js"></script><script src="parts.js"></script><script>{
+title('Claude reads your Apple Health, and adds to it', 'Through a small server you run, and an iPhone Shortcut called Health Sync.')
+
+// the four parts, each drawn once
+const top = 88, low = 456
+rect(24, top, 244, low - top, 26, 'card')
+panel([324, top, 140, low - top], '', { tint: SERVER })
+panel([520, top, 102, low - top], '', { tint: SYNC })
+panel([672, top, 134, low - top], '', { tint: HEALTH })
+labels.length = 0
+tile(113, top + 14, 30, 'person', 'blue')
+tile(149, top + 14, 30, 'claude', 'orange')
+tile(379, top + 14, 30, 'database', SERVER)
+tile(556, top + 14, 30, 'phone', SYNC)
+tile(724, top + 14, 30, 'heart', HEALTH)
+for (const [x, name, what] of [[146, 'You and Claude', 'on your iPhone'], [394, 'Your server', 'keeps a copy'], [571, 'Health Sync', 'the Shortcut'], [739, 'Apple Health', 'on your iPhone']]) {
+  middle(x, top + 61, name, 'bold', 'ink')
+  middle(x, top + 77, what)
+}
+
+// asking
+const a = 186
+const ask = says('right', 254, a, 'How did I sleep last night?', { width: 216, color: 'blue' })
+const answer = says('left', 38, a + 44, '7 h 12 min, 1 h 24 min of it deep. Synced at 08:00.', { width: 196, color: 'orange' })
+const copy = cell([334, a, 120, 112])
+middle(394, a + 24, 'last night')
+middle(394, a + 47, '7 h 12 min', 'head', 'ink')
+middle(394, a + 67, '1 h 24 min deep')
+middle(394, a + 94, 'synced at 08:00', 'small', SERVER)
+const early = cell([534, a, 74, 112])
+icon(560, a + 28, 22, 'clock', SYNC)
+middle(571, a + 71, '08:00', 'bold', 'ink')
+const night = cell([682, a, 114, 112])
+// a night, by depth of sleep
+const depths = [[0, 10, 1], [10, 14, 2], [24, 16, 3], [40, 12, 2], [52, 6, 1], [58, 10, 3], [68, 14, 2], [82, 8, 1]]
+for (const [x, w, deep] of depths) put(`<rect x="${694 + x}" y="${a + 6 + deep * 13}" width="${w}" height="9" rx="3" class="solid-${deep === 3 ? 'purple' : HEALTH}"/>`)
+middle(739, a + 78, '7 h 12 min', 'bold', 'ink')
+middle(739, a + 95, 'asleep')
+
+const asks = [[268, a + 16], [324, a + 16]], tells = [[324, a + 78], [268, a + 78]]
+const reads = [[672, a + 56], [622, a + 56]], sends = [[520, a + 56], [464, a + 56]]
+arrow(asks, { label: 'asks' }); arrow(tells, { label: 'the night' })
+arrow(reads, { label: 'sleep' }); arrow(sends, { label: 'sleep' })
+
+put('<path d="M38 316H254M334 316H454M534 316H608M682 316H796" class="line dash" opacity=".45"/>')
+
+// adding
+const b = 334
+const log = says('right', 254, b, 'Log 82.4 kg', { width: 200, color: 'blue' })
+const queued = says('left', 38, b + 44, 'It goes into Health at the next sync.', { width: 196, color: 'orange' })
+const waits = cell([334, b, 120, 94], 'yellow', true)
+middle(394, b + 26, 'waiting', 'label', 'yellow')
+middle(394, b + 50, '82.4 kg', 'head', 'ink')
+middle(394, b + 70, 'for the next sync')
+const next = cell([534, b, 74, 94])
+icon(560, b + 18, 22, 'clock', SYNC)
+middle(571, b + 61, 'the next', 'bold', 'ink'); middle(571, b + 77, 'sync', 'bold', 'ink')
+const kept = cell([682, b, 114, 94], 'green')
+icon(730, b + 9, 18, 'check', 'green')
+middle(739, b + 50, '82.4 kg', 'head', 'ink')
+middle(739, b + 70, 'weight, today')
+
+const m = b + 47
+const one = [[268, m], [324, m]], two = [[464, m], [520, m]], three = [[622, m], [672, m]]
+for (const way of [one, two, three]) arrow(way, { label: '82.4 kg' })
+
+tile(24, 474, 32, 'clock', SYNC)
+note(68, 487, 'Health Sync runs when you open or close the Claude Duet or Health app, and every two hours from 08:00 to 22:00.')
+note(68, 504, 'Health cannot be read while the iPhone is locked, so Claude says how fresh its answer is.')
+
+const quick = (box) => ({ box, time: 0.4 }), go = (path) => ({ path, time: 0.26 })
+story('You ask: Claude answers from the copy.', 'blue', [quick(night), go(reads), quick(early), go(sends), quick(copy), quick(ask), go(asks), go(tells), quick(answer)])
+story('You add: it is in Health after the next sync.', 'green', [quick(log), go(one), quick(waits), go(two), quick(next), go(three), quick(kept)])
+finish(524, 'You ask Claude how you slept, and it answers from the copy on your server, which the Health Sync Shortcut filled from Apple Health. You ask it to log a weight, which waits on the server until the next sync puts it into Apple Health.')
+}</script></body>

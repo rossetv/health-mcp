@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="656" viewBox="0 0 830 656" role="img" aria-label="Every day syncs read about the last three days again, and once a week about 30 days of weight, sleep and the like. A weight typed in five days late reaches the copy with the weekly look. Steps that reach Health a week late can stay missing from it."><style>:root{--page:#ffffff;--edge:#d1d9e0;--ink:#1f2328;--quiet:#59636e;--line:#6e7781;--shade:#1f23280f;--grey-tint:#f6f8fa;--grey-edge:#d1d9e0;--grey-ink:#59636e;--grey-solid:#6e7781;--blue-tint:#ddf4ff;--blue-edge:#a5d8ff;--blue-ink:#0969da;--blue-solid:#0969da;--orange-tint:#fff1e5;--orange-edge:#ffcfa3;--orange-ink:#bc4c00;--orange-solid:#d4622a;--purple-tint:#fbefff;--purple-edge:#e2c5ff;--purple-ink:#8250df;--purple-solid:#8250df;--green-tint:#e6fbeb;--green-edge:#9fe3b0;--green-ink:#1a7f37;--green-solid:#1f883d;--yellow-tint:#fff8d6;--yellow-edge:#ecd47e;--yellow-ink:#7d4e00;--yellow-solid:#bf8700;--pink-tint:#ffeff7;--pink-edge:#ffadda;--pink-ink:#a8388c;--pink-solid:#bf3989;--teal-tint:#d9f5f1;--teal-edge:#8bd6cc;--teal-ink:#0b6660;--teal-solid:#0d857c;--red-tint:#ffebe9;--red-edge:#ffc1bc;--red-ink:#cf222e;--red-solid:#cf222e}@media (prefers-color-scheme:dark){:root{--page:#0d1117;--edge:#3d444d;--ink:#f0f6fc;--quiet:#9198a1;--line:#7d8590;--shade:#00000000;--grey-tint:#151b23;--grey-edge:#3d444d;--grey-ink:#9198a1;--grey-solid:#656c76;--blue-tint:#121d2f;--blue-edge:#25487a;--blue-ink:#79c0ff;--blue-solid:#1f6feb;--orange-tint:#241810;--orange-edge:#70401d;--orange-ink:#ffa657;--orange-solid:#bd561d;--purple-tint:#1d1530;--purple-edge:#4b3480;--purple-ink:#d2a8ff;--purple-solid:#8957e5;--green-tint:#11231a;--green-edge:#245c35;--green-ink:#56d364;--green-solid:#238636;--yellow-tint:#211b0c;--yellow-edge:#5f4a14;--yellow-ink:#e3b341;--yellow-solid:#9e6a03;--pink-tint:#2a1322;--pink-edge:#6e2d53;--pink-ink:#f778ba;--pink-solid:#bf4b8a;--teal-tint:#0b2321;--teal-edge:#1d5a54;--teal-ink:#5fd6c9;--teal-solid:#127a71;--red-tint:#2a1517;--red-edge:#6e2b2e;--red-ink:#f85149;--red-solid:#da3633}}
+.f-title{font:700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-sub{font:500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-head{font:650 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-bold{font:600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-text{font:400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-small{font:400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-label{font:600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-code{font:600 13px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}.f-file{font:500 12px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}
+.c-ink{fill:var(--ink)}.c-quiet{fill:var(--quiet)}.c-white{fill:#fff}.s-ink{stroke:var(--ink)}.s-quiet{stroke:var(--quiet)}.s-white{stroke:#fff}.page,.card{fill:var(--page);stroke:var(--edge)}.shade{fill:var(--shade)}.on-page{fill:var(--page)}
+.tint-grey{fill:var(--grey-tint);stroke:var(--grey-edge)}.c-grey{fill:var(--grey-ink)}.s-grey{stroke:var(--grey-ink)}.solid-grey{fill:var(--grey-solid)}.l-grey{stroke:var(--grey-solid)}.tint-blue{fill:var(--blue-tint);stroke:var(--blue-edge)}.c-blue{fill:var(--blue-ink)}.s-blue{stroke:var(--blue-ink)}.solid-blue{fill:var(--blue-solid)}.l-blue{stroke:var(--blue-solid)}.tint-orange{fill:var(--orange-tint);stroke:var(--orange-edge)}.c-orange{fill:var(--orange-ink)}.s-orange{stroke:var(--orange-ink)}.solid-orange{fill:var(--orange-solid)}.l-orange{stroke:var(--orange-solid)}.tint-purple{fill:var(--purple-tint);stroke:var(--purple-edge)}.c-purple{fill:var(--purple-ink)}.s-purple{stroke:var(--purple-ink)}.solid-purple{fill:var(--purple-solid)}.l-purple{stroke:var(--purple-solid)}.tint-green{fill:var(--green-tint);stroke:var(--green-edge)}.c-green{fill:var(--green-ink)}.s-green{stroke:var(--green-ink)}.solid-green{fill:var(--green-solid)}.l-green{stroke:var(--green-solid)}.tint-yellow{fill:var(--yellow-tint);stroke:var(--yellow-edge)}.c-yellow{fill:var(--yellow-ink)}.s-yellow{stroke:var(--yellow-ink)}.solid-yellow{fill:var(--yellow-solid)}.l-yellow{stroke:var(--yellow-solid)}.tint-pink{fill:var(--pink-tint);stroke:var(--pink-edge)}.c-pink{fill:var(--pink-ink)}.s-pink{stroke:var(--pink-ink)}.solid-pink{fill:var(--pink-solid)}.l-pink{stroke:var(--pink-solid)}.tint-teal{fill:var(--teal-tint);stroke:var(--teal-edge)}.c-teal{fill:var(--teal-ink)}.s-teal{stroke:var(--teal-ink)}.solid-teal{fill:var(--teal-solid)}.l-teal{stroke:var(--teal-solid)}.tint-red{fill:var(--red-tint);stroke:var(--red-edge)}.c-red{fill:var(--red-ink)}.s-red{stroke:var(--red-ink)}.solid-red{fill:var(--red-solid)}.l-red{stroke:var(--red-solid)}
+.marked{stroke:var(--blue-solid);stroke-width:1.5}.icon{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:5 4}.hot{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ring{fill:none;stroke-width:2.2}.halo{opacity:.2}.play{opacity:0;animation:7s linear infinite}
+@keyframes k0{0%,7.14%{opacity:0}10%,21.43%{opacity:1}24.29%,100%{opacity:0}}@keyframes k1{0%,20%{opacity:0;stroke-dashoffset:44}20.29%{opacity:1;stroke-dashoffset:44}30%,34.29%{opacity:1;stroke-dashoffset:0}38.57%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%,20%{transform:translate(690px,226px);opacity:0}20.43%{transform:translate(690px,226px);opacity:1}30%{transform:translate(690px,270px);opacity:1}32.86%,100%{transform:translate(690px,270px);opacity:0}}@keyframes k3{0%,30%{opacity:0}32.86%,47.14%{opacity:1}50%,100%{opacity:0}}@keyframes k4{0%,51.43%{opacity:0}54.29%,68.57%{opacity:1}71.43%,100%{opacity:0}}@keyframes k5{0%,67.14%{opacity:0}70%,90%{opacity:1}92.86%,100%{opacity:0}}@keyframes k6{0%,7.14%{opacity:0}10%,47.14%{opacity:1}50%,100%{opacity:0}}@keyframes k7{0%,51.43%{opacity:0}54.29%,90%{opacity:1}92.86%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.play{animation:none}}</style>
+<rect x=".5" y=".5" width="829" height="655" rx="14" class="page"/>
+<text x="24" y="40" textLength="264.3" class="f-title c-ink">How far back a sync looks</text>
+<text x="24" y="63" textLength="488.9" class="f-sub c-quiet">What reaches Apple Health late is copied only if a sync still reads that day.</text>
+<circle cx="29" cy="85.8" r="4" class="solid-green"/>
+<g class="play" style="animation-name:k6">
+<circle cx="29" cy="85.8" r="7.5" class="ring l-green"/>
+</g>
+<text x="43" y="90" textLength="283.5" class="f-label c-green">A weight, five days late: the weekly look finds it.</text>
+<circle cx="357.5" cy="85.8" r="4" class="solid-red"/>
+<g class="play" style="animation-name:k7">
+<circle cx="357.5" cy="85.8" r="7.5" class="ring l-red"/>
+</g>
+<text x="371.5" y="90" textLength="245.9" class="f-label c-red">Steps, a week late: they can stay missing.</text>
+<g transform="translate(0 28)">
+<text x="190" y="104" text-anchor="middle" textLength="109" class="f-label c-quiet">about 30 days ago</text>
+<text x="724" y="104" text-anchor="end" textLength="101.1" class="f-label c-quiet">about 3 days ago</text>
+<text x="806" y="104" text-anchor="end" textLength="33.4" class="f-label c-ink">today</text>
+<path d="M150 118H790" class="line"/>
+<path d="M790 112V124" class="line"/>
+<path d="M770 115V121" class="line"/>
+<path d="M750 115V121" class="line"/>
+<path d="M730 112V124" class="line"/>
+<path d="M710 115V121" class="line"/>
+<path d="M690 115V121" class="line"/>
+<path d="M670 115V121" class="line"/>
+<path d="M650 115V121" class="line"/>
+<path d="M630 115V121" class="line"/>
+<path d="M610 115V121" class="line"/>
+<path d="M590 115V121" class="line"/>
+<path d="M570 115V121" class="line"/>
+<path d="M550 115V121" class="line"/>
+<path d="M530 115V121" class="line"/>
+<path d="M510 115V121" class="line"/>
+<path d="M490 115V121" class="line"/>
+<path d="M470 115V121" class="line"/>
+<path d="M450 115V121" class="line"/>
+<path d="M430 115V121" class="line"/>
+<path d="M410 115V121" class="line"/>
+<path d="M390 115V121" class="line"/>
+<path d="M370 115V121" class="line"/>
+<path d="M350 115V121" class="line"/>
+<path d="M330 115V121" class="line"/>
+<path d="M310 115V121" class="line"/>
+<path d="M290 115V121" class="line"/>
+<path d="M270 115V121" class="line"/>
+<path d="M250 115V121" class="line"/>
+<path d="M230 115V121" class="line"/>
+<path d="M210 115V121" class="line"/>
+<path d="M190 112V124" class="line"/>
+<path d="M170 115V121" class="line"/>
+<rect x="24" y="140" width="782" height="190" rx="14" class="tint-grey"/>
+<text x="40" y="168" textLength="185.2" class="f-head c-ink">Weight, sleep and the like</text>
+<text x="246.3" y="168" textLength="212.9" class="f-small c-quiet">most kinds that are not written all day</text>
+<rect x="190" y="184" width="600" height="130" rx="8" class="tint-teal"/>
+<rect x="730" y="184" width="60" height="130" rx="8" class="solid-teal" opacity=".32"/>
+<text x="760" y="246" text-anchor="middle" textLength="32.7" class="f-label c-teal">every</text>
+<text x="760" y="261" text-anchor="middle" textLength="21.3" class="f-label c-teal">day</text>
+<rect x="40" y="200" width="26" height="26" rx="7.3" class="solid-pink"/>
+<g transform="translate(44.7 204.7) scale(0.693)" class="icon s-white"><path d="M12 20C5.6 15.4 3.4 12.4 3.4 9.2a4.5 4.5 0 0 1 8.6-1.9 4.5 4.5 0 0 1 8.6 1.9c0 3.2-2.2 6.2-8.6 10.8z"/></g>
+<text x="74" y="217" textLength="56.7" class="f-bold c-ink">In Health</text>
+<rect x="40" y="270" width="26" height="26" rx="7.3" class="solid-purple"/>
+<g transform="translate(44.7 274.7) scale(0.693)" class="icon s-white"><ellipse cx="12" cy="6.4" rx="7.6" ry="2.9"/><path d="M4.4 6.4v11.2c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9V6.4M4.4 12c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9"/></g>
+<text x="74" y="287" textLength="69.8" class="f-bold c-ink">In the copy</text>
+<rect x="655" y="200" width="70.1" height="26" rx="9" class="tint-pink"/>
+<text x="690" y="217.5" text-anchor="middle" textLength="44.8" class="f-label c-pink">82.4 kg</text>
+<rect x="655" y="270" width="70.1" height="26" rx="9" class="tint-purple"/>
+<text x="690" y="287.5" text-anchor="middle" textLength="44.8" class="f-label c-purple">82.4 kg</text>
+<text x="645" y="217" text-anchor="end" textLength="123.5" class="f-small c-ink">typed in five days late</text>
+<text x="645" y="287" text-anchor="end" textLength="150.5" class="f-small c-ink">there after the weekly look</text>
+<path d="M690 226L690 270" class="line"/>
+<path d="M686.4 265.2L690 270L693.6 265.2" class="line"/>
+<text x="206" y="252" textLength="228.5" class="f-label c-teal">Read once a week, about 30 days back</text>
+<rect x="24" y="346" width="782" height="190" rx="14" class="tint-grey"/>
+<text x="40" y="374" textLength="279" class="f-head c-ink">Steps, distance, heart rate and the like</text>
+<text x="345.7" y="374" textLength="79" class="f-small c-quiet">written all day</text>
+<rect x="730" y="390" width="60" height="130" rx="8" class="solid-teal" opacity=".32"/>
+<text x="760" y="452" text-anchor="middle" textLength="32.7" class="f-label c-teal">every</text>
+<text x="760" y="467" text-anchor="middle" textLength="21.3" class="f-label c-teal">day</text>
+<rect x="40" y="406" width="26" height="26" rx="7.3" class="solid-pink"/>
+<g transform="translate(44.7 410.7) scale(0.693)" class="icon s-white"><path d="M12 20C5.6 15.4 3.4 12.4 3.4 9.2a4.5 4.5 0 0 1 8.6-1.9 4.5 4.5 0 0 1 8.6 1.9c0 3.2-2.2 6.2-8.6 10.8z"/></g>
+<text x="74" y="423" textLength="56.7" class="f-bold c-ink">In Health</text>
+<rect x="40" y="476" width="26" height="26" rx="7.3" class="solid-purple"/>
+<g transform="translate(44.7 480.7) scale(0.693)" class="icon s-white"><ellipse cx="12" cy="6.4" rx="7.6" ry="2.9"/><path d="M4.4 6.4v11.2c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9V6.4M4.4 12c0 1.6 3.4 2.9 7.6 2.9s7.6-1.3 7.6-2.9"/></g>
+<text x="74" y="493" textLength="69.8" class="f-bold c-ink">In the copy</text>
+<rect x="621.8" y="406" width="56.5" height="26" rx="9" class="tint-pink"/>
+<text x="650" y="423.5" text-anchor="middle" textLength="32.6" class="f-label c-pink">steps</text>
+<rect x="614.5" y="476" width="71.1" height="26" rx="9" class="tint-red dash"/>
+<text x="650" y="493.5" text-anchor="middle" textLength="45.6" class="f-label c-red">missing</text>
+<text x="206" y="458" textLength="232.3" class="f-label c-teal">Read every day only, about 3 days back</text>
+<text x="611.8" y="423" text-anchor="end" textLength="152.9" class="f-small c-ink">reached Health a week late</text>
+<text x="604.5" y="493" text-anchor="end" textLength="234.8" class="f-small c-ink">can stay missing: too old to be read again</text>
+<path d="M650 432V444M650 464V476" class="line dash"/>
+<g transform="translate(641 445) scale(0.75)" class="icon s-red"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></g>
+<rect x="24" y="553.5" width="383" height="56" rx="10" class="shade"/>
+<rect x="24" y="552" width="383" height="56" rx="10" class="card"/>
+<rect x="36" y="565" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(41.4 570.4) scale(0.8)" class="icon s-white"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/></g>
+<text x="76" y="576.3" textLength="184.5" class="f-bold c-ink">Older than what is read again</text>
+<text x="76" y="592.8" textLength="259.9" class="f-small c-quiet">A change or deletion does not reach the copy.</text>
+<rect x="423" y="553.5" width="383" height="56" rx="10" class="shade"/>
+<rect x="423" y="552" width="383" height="56" rx="10" class="card"/>
+<rect x="435" y="565" width="30" height="30" rx="8.4" class="solid-teal"/>
+<g transform="translate(440.4 570.4) scale(0.8)" class="icon s-white"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="475" y="576.3" textLength="155.2" class="f-bold c-ink">Every day, for every kind</text>
+<text x="475" y="592.8" textLength="244" class="f-small c-quiet">Syncs read about the last three days again.</text>
+<g class="play" style="animation-name:k0">
+<rect x="654" y="199" width="72.1" height="28" rx="10" class="ring l-green"/>
+</g>
+<path d="M690 226L690 270" stroke-dasharray="44" class="play hot l-green" style="animation-name:k1"/>
+<g class="play" style="animation-name:k2"><circle r="9" class="solid-green halo"/><circle r="4.5" class="solid-green"/></g>
+<g class="play" style="animation-name:k3">
+<rect x="654" y="269" width="72.1" height="28" rx="10" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k4">
+<rect x="620.8" y="405" width="58.5" height="28" rx="10" class="ring l-red"/>
+</g>
+<g class="play" style="animation-name:k5">
+<rect x="613.5" y="475" width="73.1" height="28" rx="10" class="ring l-red"/>
+</g>
+</g>
+</svg>

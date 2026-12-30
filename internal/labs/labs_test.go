@@ -546,3 +546,18 @@ func TestTheSaveToolSaysToSaveAtOnceAndListTheValues(t *testing.T) {
 		}
 	}
 }
+
+func TestABloodTestMayBeDatedTodayWhereTheIPhoneIs(t *testing.T) {
+	t.Parallel()
+	h := newHome(t)
+	// 26 hours apart, so that today there is always a day to come at home.
+	h.labs.p.Settings.Zone = time.FixedZone("home", -12*3600)
+	there := time.FixedZone("", 14*3600)
+	_, err := h.store.StartRun(t.Context(), h.now.In(there).Format(time.RFC3339))
+	h.must(err)
+
+	out := h.answer("save_blood_test", test(time.Now().In(there).Format(time.DateOnly), ferritin(88)))
+	if !strings.HasSuffix(out.LinkExpires, "+14:00") {
+		t.Errorf("the link is said to expire at %q", out.LinkExpires)
+	}
+}

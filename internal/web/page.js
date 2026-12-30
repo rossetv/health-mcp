@@ -107,6 +107,8 @@ for (const box of document.querySelectorAll('input[type=checkbox]')) {
     draw();
   };
 }
+// A row added since the line was ticked is not yet switched on.
+tick('on', chips.every((chip) => chip.checked));
 
 // ---- to copy
 

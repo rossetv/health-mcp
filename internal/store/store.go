@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -27,6 +28,8 @@ type Store struct {
 	zone      *time.Location
 	offRead   map[string]bool
 	importing sync.Mutex
+	// work is the folder of an import's working tables.
+	work string
 	// piece is how many readings a walk over a span reads before syncs and other
 	// questions get their turn.
 	piece int
@@ -58,11 +61,31 @@ func Open(ctx context.Context, dir string) (*Store, error) {
 	}
 	// One connection makes callers queue, where several would poll for the lock.
 	db.SetMaxOpenConns(1)
-	s := &Store{db: db, now: time.Now, zone: time.UTC, piece: 20_000}
-	if err := s.migrate(ctx); err != nil {
+	s := &Store{db: db, now: time.Now, zone: time.UTC, piece: 20_000, work: filepath.Join(dir, "import", "work")}
+	// What an import that was broken off left behind goes first.
+	err = errors.Join(os.RemoveAll(s.work), s.migrate(ctx))
+	if err == nil {
+		err = removeSuperJournals(dir)
+	}
+	if err != nil {
 		return nil, errors.Join(fmt.Errorf("open the database: %w", err), db.Close())
 	}
 	return s, nil
+}
+
+// removeSuperJournals clears what a kill during an import's commit can leave for good.
+// Only once the database is recovered: until then one says whether the commit is undone.
+func removeSuperJournals(dir string) error {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if strings.HasPrefix(e.Name(), databaseFile+"-mj") {
+			err = errors.Join(err, os.Remove(filepath.Join(dir, e.Name())))
+		}
+	}
+	return err
 }
 
 // Close closes the database.
@@ -175,6 +198,16 @@ ALTER TABLE coverage DROP COLUMN each;
 ALTER TABLE run_kinds DROP COLUMN each;
 DROP TABLE silent;
 CREATE TABLE missing_hours (kind TEXT NOT NULL, hour INTEGER NOT NULL, PRIMARY KEY (kind, hour)) WITHOUT ROWID;
+`, `
+DROP TABLE import_samples;
+DROP TABLE import_hours;
+`, `
+CREATE TABLE places (seq INTEGER PRIMARY KEY, started INTEGER NOT NULL, proof TEXT NOT NULL);
+INSERT INTO places (started, proof) SELECT started, first_proof FROM (
+	SELECT seq, started, first_proof, away IS NOT lag(away) OVER (ORDER BY seq) AS moved FROM (
+		SELECT seq, started, first_proof, iif(first_proof LIKE '%Z', '+00:00', substr(first_proof, -6)) AS away
+		FROM runs WHERE first_proof != ''))
+	WHERE moved ORDER BY seq;
 `}
 
 func (s *Store) migrate(ctx context.Context) error {
@@ -191,21 +224,30 @@ func (s *Store) migrate(ctx context.Context) error {
 				return err
 			}
 		}
-		if _, err := tx.ExecContext(ctx, fmt.Sprintf(`PRAGMA user_version = %d`, len(schema))); err != nil {
-			return err
-		}
-		// What an import that was broken off left behind.
-		return clearImport(ctx, tx)
+		return exec(ctx, tx, fmt.Sprintf(`PRAGMA user_version = %d`, len(schema)))
 	})
 }
 
 func (s *Store) write(ctx context.Context, do func(*sql.Tx) error) error {
-	tx, err := s.db.BeginTx(ctx, nil)
+	// Asked for by itself, so that the wait for it ends with ctx.
+	conn, err := s.db.Conn(ctx)
 	if err != nil {
 		return err
 	}
+	defer func() { _ = conn.Close() }()
+	// Begun with ctx, the COMMIT could be interrupted: an interrupt that lands as it finishes
+	// stays on the connection, which is then closed, and what an import had attached with it.
+	tx, err := conn.BeginTx(context.WithoutCancel(ctx), nil)
+	if err != nil {
+		return err
+	}
+	// Also for a do that panics: conn.Close would wait for ever for its transaction.
+	defer func() { _ = tx.Rollback() }()
 	if err := do(tx); err != nil {
-		_ = tx.Rollback()
+		return err
+	}
+	// Nothing is committed for a caller who has left.
+	if err := ctx.Err(); err != nil {
 		return err
 	}
 	return tx.Commit()

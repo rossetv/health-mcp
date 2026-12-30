@@ -66,10 +66,27 @@ type service struct {
 	Parts
 	now   func() time.Time
 	sleep func(context.Context, time.Duration) error
+	// zone gives the zone the person's days are counted in now.
+	zone func(context.Context, *time.Location) (*time.Location, error)
+	// home is the home zone, where Settings.Zone of a request is the iPhone's.
+	home *time.Location
+}
+
+// here gives s as it answers one request: with Settings.Zone the zone the
+// person's days are counted in now. With an error it gives s, whose home zone
+// serves to say times and not to count days or to queue.
+func (s *service) here(ctx context.Context) (*service, error) {
+	zone, err := s.zone(ctx, s.home)
+	if err != nil {
+		return s, err
+	}
+	at := *s
+	at.Settings.Zone = zone
+	return &at, nil
 }
 
 func newService(p Parts) *service {
-	return &service{Parts: p, now: time.Now, sleep: sleep}
+	return &service{Parts: p, now: time.Now, sleep: sleep, zone: p.Store.Zone, home: p.Settings.Zone}
 }
 
 func sleep(ctx context.Context, d time.Duration) error {
@@ -108,9 +125,10 @@ func (s *service) handler() http.Handler {
 	})
 }
 
+// zoneNote names no zone that a move changes, as a client keeps it while it is connected.
 func (s *service) zoneNote() string {
-	return "- A date or time without an offset is taken as one in " + s.Settings.Zone.String() +
-		". When the person is elsewhere, give the offset, as in 2026-01-31T08:15+01:00."
+	return "- Days are counted, and a date or time without an offset is taken, where the iPhone was at its newest sync, which may have changed since you connected. " +
+		"For a time anywhere else, home (" + s.home.String() + ") included, always give the offset, as in 2026-01-31T08:15+01:00."
 }
 
 // logged writes one line for each request, with nothing the person or a source said.
@@ -145,6 +163,9 @@ type askedKey struct{}
 
 // asked collects what a tool was asked about, for the age said above its answer.
 type asked struct {
+	// at is the service as it answers this request, and err why it lacks the zone.
+	at    *service
+	err   error
 	kinds []string
 	// The answer's range is from from to before to.
 	from, to time.Time
@@ -157,13 +178,14 @@ func ask(ctx context.Context, from, to time.Time, kinds ...string) {
 }
 
 // stamped puts above every tool's answer how old the copy is and which entries
-// the person has to be told about.
+// the person has to be told about. It settles the zone of each request.
 func (s *service) stamped(next sdk.MethodHandler) sdk.MethodHandler {
 	return func(ctx context.Context, method string, req sdk.Request) (sdk.Result, error) {
 		a := &asked{}
+		a.at, a.err = s.here(ctx)
 		res, err := next(context.WithValue(ctx, askedKey{}, a), method, req)
 		if r, ok := res.(*sdk.CallToolResult); ok && r != nil && err == nil {
-			r.Content = append([]sdk.Content{&sdk.TextContent{Text: s.header(ctx, *a)}}, r.Content...)
+			r.Content = append([]sdk.Content{&sdk.TextContent{Text: a.at.header(ctx, *a)}}, r.Content...)
 		}
 		return res, err
 	}
@@ -268,6 +290,7 @@ func (s *service) when(t time.Time) string {
 	return s.local(t) + " (" + age + ")"
 }
 
-func (s *service) local(t time.Time) string {
-	return t.In(s.Settings.Zone).Format("2006-01-02T15:04Z07:00")
-}
+func (s *service) local(t time.Time) string { return stamp(t.In(s.Settings.Zone)) }
+
+// stamp writes a time in the zone it has, with its offset.
+func stamp(t time.Time) string { return t.Format("2006-01-02T15:04Z07:00") }

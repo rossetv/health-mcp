@@ -169,6 +169,32 @@ func watchNames(all []source) (names []string) {
 	return names[:min(len(names), mostWatches)]
 }
 
+// onHours puts the phone's hourly sums onto the hours of the home zone, which the
+// copy is kept in wherever the phone is. In a zone like +05:30 a phone's hour
+// lies over two of them and is shared out by time, up to now where it has not
+// ended: else the move to such a zone and back would lose energy or count it twice.
+func (s *Store) onHours(sums []model.Sample) []model.Sample {
+	now := s.now()
+	var parts []model.Sample
+	for _, sum := range sums {
+		first := totals.HourOf(sum.Start.In(s.zone))
+		next := first.Add(time.Hour)
+		share := 1.0
+		if end := earlier(sum.Start.Add(time.Hour), now); !first.Equal(sum.Start) && end.After(next) {
+			share = float64(next.Sub(sum.Start)) / float64(end.Sub(sum.Start))
+		}
+		one := sum
+		one.Start, one.End, one.Value = first, next, sum.Value*share
+		parts = append(parts, one)
+		if share < 1 {
+			one.Start, one.End, one.Value = next, next.Add(time.Hour), sum.Value*(1-share)
+			parts = append(parts, one)
+		}
+	}
+	// With no Watch beside it, this only adds up what falls in the same hour.
+	return totals.Groups(parts, nil)
+}
+
 // ApplySums takes what a run brought of a kind read by the hour: the sums of all
 // sources, and those of each source it was to read by name, in that order. In the
 // first, the iPhone and a Watch are added up. So where a Watch gave no sum at all, the
@@ -190,10 +216,15 @@ func (s *Store) ApplySums(ctx context.Context, runID, kind string, all []model.S
 		seen, given := evidence{}, map[string][]model.Sample{}
 		for i, name := range rk.watches[:min(len(rk.watches), len(named))] {
 			for _, sum := range named[i] {
-				if sum.Value > 0 && !sum.Start.Before(rk.since) && sum.Start.Before(rk.until) {
+				// One that begins before since can still reach into an hour of the stretch.
+				if sum.Value > 0 && sum.Start.Add(time.Hour).After(rk.since) && sum.Start.Before(rk.until) {
 					sum.Source = name
 					given[name] = append(given[name], sum)
-					seen.add(sum, s.zone)
+					for _, part := range s.onHours([]model.Sample{sum}) {
+						if !part.Start.Before(rk.since) && part.Start.Before(rk.until) {
+							seen.add(part, s.zone)
+						}
+					}
 				}
 			}
 		}
@@ -218,8 +249,8 @@ func (s *Store) ApplySums(ctx context.Context, runID, kind string, all []model.S
 			sums := given[one.name]
 			if one.watch {
 				watch = append(watch, sums...)
-				for _, sum := range sums {
-					has[toMicros(totals.HourOf(sum.Start.In(s.zone)))] = true
+				for _, part := range s.onHours(sums) {
+					has[toMicros(part.Start)] = true
 				}
 			} else {
 				others = append(others, sums)
@@ -237,7 +268,7 @@ func (s *Store) ApplySums(ctx context.Context, runID, kind string, all []model.S
 			}
 		}
 		var left []model.Sample
-		rows := slices.DeleteFunc(totals.Groups(all, watch, others...), func(sum model.Sample) bool {
+		rows := slices.DeleteFunc(s.onHours(totals.Groups(all, watch, others...)), func(sum model.Sample) bool {
 			hour := toMicros(sum.Start)
 			if !doubt[hour] || has[hour] || sum.Start.Before(rk.since) || !sum.Start.Before(rk.until) {
 				return false

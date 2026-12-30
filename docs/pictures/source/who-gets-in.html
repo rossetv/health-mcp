@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><body><script src="kit.js"></script><script src="parts.js"></script><script>{
+title('One address, three doors', 'Cloudflare Access checks everyone before anything reaches your server.')
+const rows = [112, 208, 304], outside = 424, tall = 80
+const who = [
+  { icon: 'person', color: 'blue', title: 'You', text: 'set-up page and blood test links' },
+  { icon: 'claude', color: 'orange', title: 'Claude', text: 'reads and adds' },
+  { icon: 'phone', color: SYNC, title: 'Health Sync', text: 'the Shortcut on your iPhone' },
+].map((what, i) => { const at = [24, rows[i] + 8, 186, 64]; node(at, { ...what, tint: true }); return at })
+const stranger = [24, outside + 8, 186, 64]
+node(stranger, { icon: 'question', color: 'red', title: 'Someone else', text: 'no sign-in, no key' })
+
+panel([252, 88, 316, 438], 'Cloudflare Access', { color: DOOR, tint: DOOR })
+const doors = [
+  ['health.example.com', 'The whole site: sign in with your e-mail address.'],
+  ['/mcp', 'You sign in once for Claude, through Managed OAuth.'],
+  ['/sync', 'Its own key, a service token, which opens nothing else.'],
+].map(([path, opens], i) => {
+  const at = cell([268, rows[i], 284, tall]), color = ['blue', 'orange', SYNC][i], y = rows[i] + 14
+  // an open door in its frame
+  put(`<rect x="284" y="${y}" width="34" height="52" rx="3" class="tint-${color}"/>`)
+  put(`<path d="M284 ${y}L306 ${y + 7}V${y + 59}L284 ${y + 52}Z" class="solid-${color}"/><circle cx="301" cy="${y + 34}" r="2" class="c-white"/>`)
+  const lines = wrap(opens, 'small', 204)
+  line(334, rows[i] + 27, path, 'code')
+  lines.forEach((l, n) => line(334, rows[i] + 46 + n * 16.5, l, 'small', 'quiet'))
+  return at
+})
+const away = cell([268, outside, 284, tall], 'red')
+tile(286, outside + 25, 30, 'cross', 'red')
+line(334, outside + 36, 'Turned away', 'bold', 'red')
+line(334, outside + 54, 'Your server never hears of it.', 'small', 'quiet')
+
+const mid = rows.map((y) => y + 40)
+const ins = mid.map((y) => [[210, y], [268, y]])
+for (const way of ins) arrow(way)
+const no = [[210, outside + 40], [268, outside + 40]]
+arrow(no)
+
+// one way on, whichever door it was
+const server = [682, 180, 124, 136]
+box(server, `tint-${SERVER}`)
+tile(728, 198, 32, 'database', SERVER)
+middle(744, 250, 'Your server', 'bold', 'ink')
+middle(744, 270, 'listens only on')
+middle(744, 290, '127.0.0.1:8080', 'file', SERVER)
+const on1 = [[552, mid[0]], [596, mid[0]], [596, mid[1]], [682, mid[1]]], on2 = [[552, mid[1]], [682, mid[1]]], on3 = [[552, mid[2]], [596, mid[2]], [596, mid[1]], [682, mid[1]]]
+for (const way of [on1, on2, on3]) arrow(way)
+note(608, 282, 'Cloudflare', {}); note(608, 298, 'Tunnel', {})
+
+const ways = [on1, on2, on3], colors = ['blue', 'orange', SYNC]
+story('Each comes in by its own door.', 'green', who.flatMap((at, i) => [{ box: at, color: colors[i], time: 0.3 }, { path: ins[i], color: colors[i], time: 0.22 }, { box: doors[i], color: colors[i], time: 0.4 }, { path: ways[i], color: colors[i], time: 0.35 }]).concat([{ box: server, time: 0.5 }]))
+story('No sign-in and no key: turned away at Cloudflare.', 'red', [stranger, no, { box: away, time: 0.9 }])
+finish(546, 'Three doors of health.example.com behind Cloudflare Access: the whole site for you with your e-mail sign-in, /mcp for Claude after you sign in once, and /sync for the Shortcut with its own key. All lead through a Cloudflare Tunnel to your server. Anyone else is turned away at Cloudflare.')
+}</script></body>

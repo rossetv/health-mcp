@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -11,6 +13,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -606,6 +609,50 @@ func TestNumbersAreReadAsThePhoneWritesThem(t *testing.T) {
 	}
 }
 
+// Shortcuts writes a value under 0.0001 with an exponent.
+func TestAValueWrittenWithAnExponentIsRead(t *testing.T) {
+	h := newHome(t)
+	take := func(kind, name, unit string, values ...string) ([]float64, string) {
+		k, _ := kinds.ByName(kind)
+		var send []reading
+		for _, v := range values {
+			send = append(send, reading{h.ago(time.Hour), v, unit})
+		}
+		rows, _, reason := read(k, h.list(name, send...), 0)
+		var got []float64
+		for _, r := range rows {
+			got = append(got, r.Value)
+		}
+		return got, reason
+	}
+	distance := func(values ...string) ([]float64, string) {
+		return take("walking_running_distance", "Walking + Running Distance", "km", values...)
+	}
+	for _, c := range []struct {
+		values []string
+		want   []float64
+	}{
+		{[]string{"5e-05", "9.000000000000001e-05", "8.7123456789012e-05", "0.0001", "1.5"},
+			[]float64{5e-05, 9.000000000000001e-05, 8.7123456789012e-05, 0.0001, 1.5}},
+		{[]string{"8,7E-05", "5e-05", "1,5"}, []float64{8.7e-05, 5e-05, 1.5}},
+	} {
+		if got, reason := distance(c.values...); !slices.Equal(got, c.want) {
+			t.Errorf("%q read as %v %q, want %v", c.values, got, reason, c.want)
+		}
+	}
+	for _, values := range [][]string{
+		{"8.7e-05", "1,5"},
+		{"e-05"}, {"5e"}, {"5e-"}, {"5e+20"}, {"5e20"}, {"5e-0005"}, {"15e-05"}, {"1.e-05"}, {"1.2.3e-05"}, {"5 e-05"},
+	} {
+		if got, reason := distance(values...); reason != wrongNumber {
+			t.Errorf("%q read as %v %q", values, got, reason)
+		}
+	}
+	if got, reason := take("active_energy", "Active Calories", "J", "2092"); !slices.Equal(got, []float64{0.5}) {
+		t.Errorf("joules read as %v %q", got, reason)
+	}
+}
+
 func TestWeightsInKilogramsAndGramsBecomeKilograms(t *testing.T) {
 	h := newHome(t)
 	r := h.start()
@@ -657,6 +704,74 @@ func TestEveryKindTheShortcutKnowsIsAnsweredAndAStrangeOneNotAsked(t *testing.T)
 	}
 	h.holds("weight")
 	h.holds("steps", 100)
+}
+
+func TestALargestBodyOfLineBreaksIsNoLongerThanItsReadingsCouldBe(t *testing.T) {
+	if n := len(lines(strings.Repeat("\n", maxBody), -1)); n > maxBody/80 {
+		t.Errorf("it is taken for %d lines", n)
+	}
+}
+
+// atLog runs do at each line that is logged.
+type atLog struct {
+	slog.Handler
+	do func()
+}
+
+func (a atLog) Handle(context.Context, slog.Record) error {
+	a.do()
+	return nil
+}
+
+func TestOneSyncRequestIsTakenInAtATimeButNoneWaitsForAnothersBody(t *testing.T) {
+	var logged atomic.Bool
+	inside, leave := make(chan struct{}), make(chan struct{})
+	h := newHome(t)
+	h.app = New(Parts{
+		Store: h.s, Settings: settings,
+		Check: access.New(settings, func() (string, error) { return keyID, nil }),
+		Log: slog.New(atLog{slog.NewTextHandler(io.Discard, nil), func() {
+			if !logged.Swap(true) {
+				close(inside)
+				<-leave
+			}
+		}}),
+	})
+	h.front = cloudflare.Front(h.app, "person@example.com")
+	send := func(body io.Reader) <-chan struct{} {
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			r := httptest.NewRequest(http.MethodPost, "/sync/start", body)
+			r.Header.Set("CF-Access-Client-Id", keyID)
+			r.Header.Set("CF-Access-Client-Secret", keySecret)
+			w := httptest.NewRecorder()
+			if h.front.ServeHTTP(w, r); w.Code != http.StatusOK {
+				t.Errorf("answered %d", w.Code)
+			}
+		}()
+		return done
+	}
+	const start = `{"v":2,"proof":"","number":"1.5"}`
+	slow, rest := io.Pipe()
+	slowDone := send(slow)
+	_, err := io.WriteString(rest, start[:5])
+	h.ok(err)
+
+	first := send(strings.NewReader(start))
+	<-inside
+	second := send(strings.NewReader(start))
+	select {
+	case <-second:
+		t.Error("a second request was taken in beside the first")
+	case <-time.After(50 * time.Millisecond):
+	}
+	close(leave)
+	<-first
+	<-second
+	_, err = io.WriteString(rest, start[5:])
+	h.ok(errors.Join(err, rest.Close()))
+	<-slowDone
 }
 
 func TestOneRequestThatFailsTakesNoOtherKindWithIt(t *testing.T) {

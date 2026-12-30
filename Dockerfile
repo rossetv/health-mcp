@@ -17,5 +17,9 @@ COPY --from=build /out/health-mcp /health-mcp
 COPY --from=build --chown=65532:65532 /out/data /data
 USER 65532:65532
 EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD ["/health-mcp", "health"]
+# The heap is a few MB: huge pages would keep about 2 MB of it that Go has given back, and
+# collecting twice as often costs nothing that shows.
+ENV GODEBUG=disablethp=1 GOGC=50
+# Each check starts a process, so once the program answers they are rare.
+HEALTHCHECK --interval=5m --timeout=5s --start-period=1m --start-interval=1s --retries=2 CMD ["/health-mcp", "health"]
 ENTRYPOINT ["/health-mcp"]

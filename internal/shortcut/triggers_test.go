@@ -7,10 +7,14 @@ import (
 	"testing"
 )
 
-func TestTheShortcutBringsItsNineAutomations(t *testing.T) {
+func TestTheShortcutBringsItsTenAutomations(t *testing.T) {
 	t.Parallel()
 	app := map[string]any{"BundleIdentifier": "com.anthropic.aibo", "Name": "Claude Duet"}
-	want := []any{[]any{"WFAppInFocusTrigger", map[string]any{"WFAppState": "both", "WFSelectedApps": app}}}
+	health := map[string]any{"BundleIdentifier": "com.apple.Health", "Name": "Health"}
+	var want []any
+	for _, selected := range []any{app, health} {
+		want = append(want, []any{"WFAppInFocusTrigger", map[string]any{"WFAppState": "both", "WFSelectedApps": selected}})
+	}
 	for _, hour := range []int{8, 10, 12, 14, 16, 18, 20, 22} {
 		want = append(want, []any{"WFTimeOfDayTrigger", map[string]any{
 			"WFTimeComponents": map[string]any{"hour": hour, "minute": 0}}})

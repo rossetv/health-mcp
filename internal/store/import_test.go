@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"math"
+	"os"
 	"reflect"
 	"slices"
 	"testing"
@@ -524,7 +525,10 @@ func TestAnEntryLoggedJustBeforeAnExportIsNotAddedToItsHourAgain(t *testing.T) {
 // SQLite gathers for such a statement is held in memory that nothing limits.
 func TestPuttingAKindsWholeHistoryInPlaceHoldsNoneOfItInMemory(t *testing.T) {
 	h := newPhone(t)
-	for _, q := range []string{deleteStretch, moveImported("import_samples"), moveImported("import_hours")} {
+	detach, err := h.s.attachWork(context.Background())
+	h.ok(err)
+	defer func() { h.ok(detach()) }()
+	for _, q := range []string{deleteStretch, moveImported("work.samples"), moveImported("work.hours")} {
 		rows, err := h.s.db.QueryContext(context.Background(), "EXPLAIN "+q, "heart_rate", 0, 1)
 		h.ok(err)
 		steps := 0
@@ -548,4 +552,34 @@ func TestPuttingAKindsWholeHistoryInPlaceHoldsNoneOfItInMemory(t *testing.T) {
 			t.Errorf("%s has no plan", q)
 		}
 	}
+}
+
+func TestAnImportLeavesNoFreeSpaceInTheDatabase(t *testing.T) {
+	h := newPhone(t)
+	var readings []model.Sample
+	for i := range 3000 {
+		readings = append(readings, sample("steps", start.Add(-time.Duration(i)*time.Hour), 1))
+	}
+	_, err := h.s.Import(context.Background(), start, feed(readings...), perHour)
+	h.ok(err)
+	var free, all int
+	h.ok(h.s.db.QueryRowContext(context.Background(), `SELECT freelist_count, page_count FROM pragma_freelist_count, pragma_page_count`).Scan(&free, &all))
+	if all < 50 || free > all/20 {
+		t.Errorf("%d of the database's %d pages are free", free, all)
+	}
+	if _, err := os.Stat(h.s.work); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("the working tables are still there: %v", err)
+	}
+}
+
+func TestWhatACrashLeavesOfAnImportGoesAtTheNextStart(t *testing.T) {
+	h := newPhone(t)
+	_, err := h.s.attachWork(context.Background())
+	h.ok(err)
+	h.reopen()
+	if _, err := os.Stat(h.s.work); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("the working tables are still there: %v", err)
+	}
+	h.export(start, 3)
+	h.holds([]float64{3})
 }

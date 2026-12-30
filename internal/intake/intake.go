@@ -202,6 +202,8 @@ func (in *Intake) put(w http.ResponseWriter, r *http.Request) {
 	// The piece is read whole before the lock is taken, so that a connection
 	// that hangs holds up neither the state nor the phone's next try.
 	var piece bytes.Buffer
+	// Grown by itself it would hold a piece about three times over.
+	piece.Grow(int(max(0, min(r.ContentLength, maxPiece))) + bytes.MinRead)
 	_, readErr := piece.ReadFrom(io.LimitReader(r.Body, maxPiece+1))
 
 	in.mu.Lock()

@@ -2,6 +2,7 @@ package phone
 
 import (
 	"errors"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -112,12 +113,13 @@ func read(k kinds.Kind, c columns, decimal byte) (rows []model.Sample, skipped [
 
 // lines splits a list, without the empty line a list may end in. Where the
 // number of lines is known to be n, an empty last one that belongs to them stays.
-// An empty text is no list.
+// An empty text is no list. What is past maxLines stays in the last line, which
+// then reads as nothing: a line is some 16 bytes however short its text.
 func lines(text string, n int) []string {
 	if text == "" {
 		return nil
 	}
-	all := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	all := strings.SplitN(strings.ReplaceAll(text, "\r\n", "\n"), "\n", maxLines)
 	if last := len(all) - 1; all[last] == "" && len(all) != n {
 		all = all[:last]
 	}
@@ -167,10 +169,20 @@ func decimalSign(written string) byte {
 
 var errNumber = errors.New("not a number that can be read")
 
+// Shortcuts writes a value under 0.0001 with an exponent, as in 5e-05.
+var exponent = regexp.MustCompile(`^[0-9]([.,][0-9]+)?[eE]-[0-9]{1,3}$`)
+
 // number reads one value. phone is the phone's decimal sign, which settles only
 // what the text itself leaves open, as in 1,234.
 func (s *signs) number(text string, phone byte) (float64, error) {
-	runes := []rune(strings.TrimSpace(text))
+	text = strings.TrimSpace(text)
+	if m := exponent.FindStringSubmatch(text); m != nil {
+		if m[1] != "" {
+			s.decimal[which(m[1][0])] = true
+		}
+		return strconv.ParseFloat(strings.Replace(text, ",", ".", 1), 64)
+	}
+	runes := []rune(text)
 	var plain []byte
 	for i, r := range runes {
 		switch {

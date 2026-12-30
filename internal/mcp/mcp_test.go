@@ -28,7 +28,7 @@ import (
 const (
 	owner   = "person@example.com"
 	phoneID = "phone.access"
-	proof   = "2026-03-10T11:00:00Z"
+	proof   = "2026-03-10T12:00:00+01:00"
 )
 
 var (
@@ -1717,5 +1717,19 @@ func TestOfMoreWeeksThanAreGivenEachCountsItsOwnDays(t *testing.T) {
 	rows := out.Series[0].Rows
 	if len(rows) != maxRows || rows[0].Days != 2 || *rows[0].Total != 300 || *rows[0].PerDay != 150 || rows[maxRows-1].At != "2026-03-02" {
 		t.Errorf("%d rows, the first %+v", len(rows), rows[0])
+	}
+}
+
+// A refused kind is caught up from its first sync, so no few days are promised.
+func TestNoFewDaysAreSaidOfAKindThatIsRefused(t *testing.T) {
+	h := newHome(t)
+	r := h.run()
+	h.ok(h.store.Refuse(t.Context(), r.ID, "weight", "the phone sent a unit this kind does not have"))
+	var out struct {
+		Say string `json:"say"`
+	}
+	h.ask("read_from_now_on", map[string]any{"kinds": []string{"weight"}}, &out)
+	if strings.Contains(out.Say, "three days") || strings.Contains(out.Say, "nothing older") {
+		t.Errorf("said of a refused kind: %s", out.Say)
 	}
 }
