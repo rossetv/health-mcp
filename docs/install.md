@@ -100,9 +100,9 @@ docker compose cp health.shortcut health-mcp:/data/health.shortcut
 On the iPhone, open `https://health.example.com`, sign in and follow the set-up page. It has every step on the phone,
 connecting Claude included.
 
-The Shortcut syncs when the Claude Duet app (Anthropic's, in the App Store) opens or closes, and every two hours from
-08:00 to 22:00. These rows arrive switched off: switch each on once. To use another app, tap its name in the first row,
-or add the Claude app with **+**.
+The Shortcut syncs when the Claude Duet app (Anthropic's, in the App Store) or the Health app opens or closes, and every
+two hours from 08:00 to 22:00. These rows arrive switched off: switch each on once. To use another app, tap its name in the
+first row, or add the Claude app with **+**.
 
 The page first offers to take an export of your Health history. It is optional, and you send it once and never again. It
 brings the years before today and tells the server which kinds of data you have. An export dated more than an hour

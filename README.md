@@ -25,8 +25,8 @@ flowchart LR
 | "Yes, that weight is in Health" | Claude records it: it names any entry Health refused or that may not have arrived |
 | "How has my ferritin changed?" | Claude compares every blood test you have sent it |
 
-The iPhone syncs when the Claude Duet app opens or closes, and every two hours from 08:00 to 22:00. You switch these on
-once and can change them in Shortcuts. A blood test link works for one hour: ask Claude for a new one.
+The iPhone syncs when the Claude Duet or Health app opens or closes, and every two hours from 08:00 to 22:00. You switch
+these on once and can change them in Shortcuts. A blood test link works for one hour: ask Claude for a new one.
 
 ## Try it
 

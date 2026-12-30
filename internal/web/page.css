@@ -544,7 +544,7 @@ dt {
   display: block;
   cursor: pointer;
 }
-/* the app's row on a line of its own, the eight times in two rows of four under it */
+/* each app's row on a line of its own, the eight times in two rows of four under them */
 .chips .whole {
   grid-column: 1 / -1;
 }
