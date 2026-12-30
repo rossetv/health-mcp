@@ -31,6 +31,8 @@ back. For weight, sleep and the like, syncs fetch the last month too, within a w
 Steps can come that late when the iPhone was off for a week while you wore the Watch. They can stay missing from the
 copy, but Health itself has them.
 
+Something you change or delete in Health stays as it was in the copy, if it is older than what syncs read again.
+
 ## Two devices
 
 What the iPhone and the Watch both recorded is counted once, as in Health.
@@ -53,6 +55,9 @@ Claude reads the test you send, saves it and gives you a link. To put the test i
 3. Open the file and tap Add to Health.
 
 Claude cannot see whether you did.
+
+If you correct or remove a test in Claude, Health does not change. Delete the old one there yourself, which removes the
+whole test, then add the corrected one.
 
 ## Readings below zero
 

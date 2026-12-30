@@ -3,6 +3,7 @@
 You need:
 
 - an iPhone with iOS 27, set to English: data under type names in another language is refused
+- Claude on that iPhone, with an account that can add custom connectors
 - a server with Docker
 - a domain on Cloudflare
 - a Mac with Go, to sign the Shortcut
@@ -128,7 +129,10 @@ docker compose cp health.shortcut health-mcp:/data/health.shortcut
 On the iPhone, open `https://health.example.com` in Safari and sign in. The page takes you through the rest in about 15
 minutes, connecting Claude included.
 
-Its first step is optional: send an export of your Health history. Only an export brings
+Syncs start with the Claude Duet app, which is Anthropic's and in the App Store. The page also shows how to choose the
+Claude app instead.
+
+The page's first step is optional: send an export of your Health history. Only an export brings
 [the years before today](data.md#how-far-back-it-goes).
 
 Next: [keep it running](running.md).

@@ -67,7 +67,7 @@ Do this if the phone is lost, or if someone else got the Shortcut or the set-up 
 3. Copy the new Client Secret. It is shown only once.
 
 The old key stops working within seconds. Claude still answers from the copy, but nothing syncs until you put the new
-key in place. On the server, run:
+key in place. On the server, in the same folder, run:
 
 ```
 sudo tee secrets/phone-key >/dev/null
@@ -116,7 +116,7 @@ Ask Claude how fresh your data is. It says when the last sync was, what is missi
 If syncs run but bring nothing, check that Shortcuts may read your data: on the iPhone, in Settings, Privacy &
 Security, Health, Shortcuts.
 
-If you see two Shortcuts, Health Sync and Health Sync 2, the old file was still in Downloads when you fetched the new
-one. Keep one with its automations on, and delete the other.
+If you see two Shortcuts, Health Sync and Health Sync 2, an old file was still in Downloads. Delete both Shortcuts and
+both files, then follow steps 2 to 4 of the set-up page.
 
 After a long gap the copy catches up over several syncs, about three days of heart rate in each.

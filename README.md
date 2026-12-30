@@ -17,7 +17,7 @@ something you added, or it may not have arrived, Claude tells you.
 - Nothing syncs while the iPhone is locked, so the copy is only as fresh as the last sync.
 - Claude cannot change or delete what is already in Health, and it neither reads nor adds workouts.
 - You add a blood test to Health yourself: download the file from Claude's link, which works for one hour, and open it.
-- Reading works on a real iPhone. Adding entries and blood tests has not been tried on one yet.
+- Reading has been tried on a real iPhone with iOS 27.3. Adding entries and blood tests has not been tried on one yet.
 - It is not medical advice.
 
 ## Try it
@@ -39,11 +39,9 @@ Shortcut. **[Install it step by step](docs/install.md).**
 
 ## More
 
-| | |
-|---|---|
-| [Your data](docs/data.md) | what is copied, how it is counted, how far back it goes |
-| [Keep it running](docs/running.md) | update, back up, a lost phone, when it does not sync |
-| [Security](SECURITY.md) | who can see your data, and how to report a problem |
-| [Contributing](CONTRIBUTING.md) | build, test, send a change |
+- [Your data](docs/data.md): what is copied, how it is counted, how far back it goes
+- [Keep it running](docs/running.md): update, back up, a lost phone, when it does not sync
+- [Security](SECURITY.md): who can see your data, and how to report a problem
+- [Contributing](CONTRIBUTING.md): build, test, send a change
 
 GPL-3.0, see [LICENSE](LICENSE).
