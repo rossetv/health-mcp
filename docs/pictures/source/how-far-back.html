@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><body><script src="kit.js"></script><script src="parts.js"></script><script>{
+title('How far back a sync looks', 'What reaches Apple Health late is copied only if a sync still reads that day.')
+const DAY = 20, now = 790, at = (daysAgo) => now - daysAgo * DAY, month = at(30), three = at(3)
+
+// the days
+middle(month, 104, 'about 30 days ago', 'label', 'quiet')
+line(three - 6, 104, 'about 3 days ago', 'label', 'quiet', 'end')
+line(806, 104, 'today', 'label', 'ink', 'end')
+put(`<path d="M150 118H${now}" class="line"/>`)
+for (let d = 0; d <= 31; d++) put(`<path d="M${at(d)} ${d === 0 || d === 3 || d === 30 ? 112 : 115}V${d === 0 || d === 3 || d === 30 ? 124 : 121}" class="line"/>`)
+
+function lane(top, name, kinds, weekly) {
+  rect(24, top, 782, 190, 14, 'tint-grey')
+  line(40, top + 28, name, 'head')
+  line(40 + measure(name, 'head') * 1.06 + 10, top + 28, kinds, 'small', 'quiet')
+  if (weekly) put(`<rect x="${month}" y="${top + 44}" width="${now - month}" height="130" rx="8" class="tint-${SYNC}"/>`)
+  put(`<rect x="${three}" y="${top + 44}" width="${now - three}" height="130" rx="8" class="solid-${SYNC}" opacity=".32"/>`)
+  middle((three + now) / 2, top + 106, 'every', 'label', SYNC); middle((three + now) / 2, top + 121, 'day', 'label', SYNC)
+  tile(40, top + 60, 26, 'heart', HEALTH); line(74, top + 77, 'In Health', 'bold')
+  tile(40, top + 130, 26, 'database', SERVER); line(74, top + 147, 'In the copy', 'bold')
+}
+function mark(x, y, words, color, dash) {
+  const w = round(measure(words, 'label') * 1.12 + 20), box = cell([round(x - w / 2), y, w, 26], color, dash)
+  middle(x, y + 17.5, words, 'label', color)
+  return box
+}
+
+const a = 140, five = at(5)
+lane(a, 'Weight, sleep and the like', 'most kinds that are not written all day', true)
+const typed = mark(five, a + 60, '82.4 kg', HEALTH)
+const brought = mark(five, a + 130, '82.4 kg', SERVER)
+line(typed[0] - 10, a + 77, 'typed in five days late', 'small', 'ink', 'end')
+line(brought[0] - 10, a + 147, 'there after the weekly look', 'small', 'ink', 'end')
+const weekly = [[five, a + 86], [five, a + 130]]
+arrow(weekly)
+line(month + 16, a + 112, 'Read once a week, about 30 days back', 'label', SYNC)
+
+const b = 346, week = at(7)
+lane(b, 'Steps, distance, heart rate and the like', 'written all day', false)
+const steps = mark(week, b + 60, 'steps', HEALTH)
+const missing = mark(week, b + 130, 'missing', 'red', true)
+line(month + 16, b + 112, 'Read every day only, about 3 days back', 'label', SYNC)
+line(steps[0] - 10, b + 77, 'reached Health a week late', 'small', 'ink', 'end')
+line(missing[0] - 10, b + 147, 'can stay missing: too old to be read again', 'small', 'ink', 'end')
+put(`<path d="M${week} ${b + 86}V${b + 98}M${week} ${b + 118}V${b + 130}" class="line dash"/>`)
+icon(week - 9, b + 99, 18, 'cross', 'red')
+
+// what both lanes share
+const older = [24, 552, 383, 56], daily = [423, 552, 383, 56]
+node(older, { icon: 'clock', color: 'grey', title: 'Older than what is read again', text: 'A change or deletion does not reach the copy.' })
+node(daily, { icon: 'phone', color: SYNC, title: 'Every day, for every kind', text: 'Syncs read about the last three days again.' })
+
+story('A weight, five days late: the weekly look finds it.', 'green', [{ box: typed, time: 0.9 }, { path: weekly, time: 0.7 }, { box: brought, time: 1.1 }])
+story('Steps, a week late: they can stay missing.', 'red', [{ box: steps, time: 1.1 }, { box: missing, time: 1.5 }])
+finish(628, 'Every day syncs read about the last three days again, and once a week about 30 days of weight, sleep and the like. A weight typed in five days late reaches the copy with the weekly look. Steps that reach Health a week late can stay missing from it.')
+}</script></body>

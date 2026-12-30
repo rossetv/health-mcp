@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="594" viewBox="0 0 830 594" role="img" aria-label="Three groups of things to say to Claude: ask about your sleep or heart rate, add a weight, a meal or a night, and send a blood test, which you check and add to Health yourself."><style>:root{--page:#ffffff;--edge:#d1d9e0;--ink:#1f2328;--quiet:#59636e;--line:#6e7781;--shade:#1f23280f;--grey-tint:#f6f8fa;--grey-edge:#d1d9e0;--grey-ink:#59636e;--grey-solid:#6e7781;--blue-tint:#ddf4ff;--blue-edge:#a5d8ff;--blue-ink:#0969da;--blue-solid:#0969da;--orange-tint:#fff1e5;--orange-edge:#ffcfa3;--orange-ink:#bc4c00;--orange-solid:#d4622a;--purple-tint:#fbefff;--purple-edge:#e2c5ff;--purple-ink:#8250df;--purple-solid:#8250df;--green-tint:#e6fbeb;--green-edge:#9fe3b0;--green-ink:#1a7f37;--green-solid:#1f883d;--yellow-tint:#fff8d6;--yellow-edge:#ecd47e;--yellow-ink:#7d4e00;--yellow-solid:#bf8700;--pink-tint:#ffeff7;--pink-edge:#ffadda;--pink-ink:#a8388c;--pink-solid:#bf3989;--teal-tint:#d9f5f1;--teal-edge:#8bd6cc;--teal-ink:#0b6660;--teal-solid:#0d857c;--red-tint:#ffebe9;--red-edge:#ffc1bc;--red-ink:#cf222e;--red-solid:#cf222e}@media (prefers-color-scheme:dark){:root{--page:#0d1117;--edge:#3d444d;--ink:#f0f6fc;--quiet:#9198a1;--line:#7d8590;--shade:#00000000;--grey-tint:#151b23;--grey-edge:#3d444d;--grey-ink:#9198a1;--grey-solid:#656c76;--blue-tint:#121d2f;--blue-edge:#25487a;--blue-ink:#79c0ff;--blue-solid:#1f6feb;--orange-tint:#241810;--orange-edge:#70401d;--orange-ink:#ffa657;--orange-solid:#bd561d;--purple-tint:#1d1530;--purple-edge:#4b3480;--purple-ink:#d2a8ff;--purple-solid:#8957e5;--green-tint:#11231a;--green-edge:#245c35;--green-ink:#56d364;--green-solid:#238636;--yellow-tint:#211b0c;--yellow-edge:#5f4a14;--yellow-ink:#e3b341;--yellow-solid:#9e6a03;--pink-tint:#2a1322;--pink-edge:#6e2d53;--pink-ink:#f778ba;--pink-solid:#bf4b8a;--teal-tint:#0b2321;--teal-edge:#1d5a54;--teal-ink:#5fd6c9;--teal-solid:#127a71;--red-tint:#2a1517;--red-edge:#6e2b2e;--red-ink:#f85149;--red-solid:#da3633}}
+.f-title{font:700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-sub{font:500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-head{font:650 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-bold{font:600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-text{font:400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-small{font:400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-label{font:600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-code{font:600 13px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}.f-file{font:500 12px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}
+.c-ink{fill:var(--ink)}.c-quiet{fill:var(--quiet)}.c-white{fill:#fff}.s-ink{stroke:var(--ink)}.s-quiet{stroke:var(--quiet)}.s-white{stroke:#fff}.page,.card{fill:var(--page);stroke:var(--edge)}.shade{fill:var(--shade)}.on-page{fill:var(--page)}
+.tint-grey{fill:var(--grey-tint);stroke:var(--grey-edge)}.c-grey{fill:var(--grey-ink)}.s-grey{stroke:var(--grey-ink)}.solid-grey{fill:var(--grey-solid)}.l-grey{stroke:var(--grey-solid)}.tint-blue{fill:var(--blue-tint);stroke:var(--blue-edge)}.c-blue{fill:var(--blue-ink)}.s-blue{stroke:var(--blue-ink)}.solid-blue{fill:var(--blue-solid)}.l-blue{stroke:var(--blue-solid)}.tint-orange{fill:var(--orange-tint);stroke:var(--orange-edge)}.c-orange{fill:var(--orange-ink)}.s-orange{stroke:var(--orange-ink)}.solid-orange{fill:var(--orange-solid)}.l-orange{stroke:var(--orange-solid)}.tint-purple{fill:var(--purple-tint);stroke:var(--purple-edge)}.c-purple{fill:var(--purple-ink)}.s-purple{stroke:var(--purple-ink)}.solid-purple{fill:var(--purple-solid)}.l-purple{stroke:var(--purple-solid)}.tint-green{fill:var(--green-tint);stroke:var(--green-edge)}.c-green{fill:var(--green-ink)}.s-green{stroke:var(--green-ink)}.solid-green{fill:var(--green-solid)}.l-green{stroke:var(--green-solid)}.tint-yellow{fill:var(--yellow-tint);stroke:var(--yellow-edge)}.c-yellow{fill:var(--yellow-ink)}.s-yellow{stroke:var(--yellow-ink)}.solid-yellow{fill:var(--yellow-solid)}.l-yellow{stroke:var(--yellow-solid)}.tint-pink{fill:var(--pink-tint);stroke:var(--pink-edge)}.c-pink{fill:var(--pink-ink)}.s-pink{stroke:var(--pink-ink)}.solid-pink{fill:var(--pink-solid)}.l-pink{stroke:var(--pink-solid)}.tint-teal{fill:var(--teal-tint);stroke:var(--teal-edge)}.c-teal{fill:var(--teal-ink)}.s-teal{stroke:var(--teal-ink)}.solid-teal{fill:var(--teal-solid)}.l-teal{stroke:var(--teal-solid)}.tint-red{fill:var(--red-tint);stroke:var(--red-edge)}.c-red{fill:var(--red-ink)}.s-red{stroke:var(--red-ink)}.solid-red{fill:var(--red-solid)}.l-red{stroke:var(--red-solid)}
+.marked{stroke:var(--blue-solid);stroke-width:1.5}.icon{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:5 4}.hot{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ring{fill:none;stroke-width:2.2}.halo{opacity:.2}.play{opacity:0;animation:7.9s linear infinite}
+@keyframes k0{0%,6.31%{opacity:0}8.84%,12.12%{opacity:1}14.65%,100%{opacity:0}}@keyframes k1{0%,10.86%{opacity:0}13.38%,16.67%{opacity:1}19.19%,100%{opacity:0}}@keyframes k2{0%,15.4%{opacity:0}17.93%,21.21%{opacity:1}23.74%,100%{opacity:0}}@keyframes k3{0%,19.95%{opacity:0}22.47%,25.76%{opacity:1}28.28%,100%{opacity:0}}@keyframes k4{0%,29.55%{opacity:0}32.07%,34.34%{opacity:1}36.87%,100%{opacity:0}}@keyframes k5{0%,33.08%{opacity:0}35.61%,37.88%{opacity:1}40.4%,100%{opacity:0}}@keyframes k6{0%,36.62%{opacity:0}39.14%,41.41%{opacity:1}43.94%,100%{opacity:0}}@keyframes k7{0%,40.15%{opacity:0}42.68%,44.95%{opacity:1}47.47%,100%{opacity:0}}@keyframes k8{0%,43.69%{opacity:0}46.21%,48.48%{opacity:1}51.01%,100%{opacity:0}}@keyframes k9{0%,47.22%{opacity:0}49.75%,52.02%{opacity:1}54.55%,100%{opacity:0}}@keyframes k10{0%,50.76%{opacity:0}53.28%,55.56%{opacity:1}58.08%,100%{opacity:0}}@keyframes k11{0%,54.29%{opacity:0}56.82%,59.09%{opacity:1}61.62%,100%{opacity:0}}@keyframes k12{0%,62.88%{opacity:0}65.4%,68.69%{opacity:1}71.21%,100%{opacity:0}}@keyframes k13{0%,67.42%{opacity:0}69.95%,73.23%{opacity:1}75.76%,100%{opacity:0}}@keyframes k14{0%,71.97%{opacity:0;stroke-dashoffset:24}72.22%{opacity:1;stroke-dashoffset:24}74.49%,78.28%{opacity:1;stroke-dashoffset:0}82.07%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k15{0%,71.97%{transform:translate(681px,294px);opacity:0}72.35%{transform:translate(681px,294px);opacity:1}74.49%{transform:translate(681px,318px);opacity:1}77.02%,100%{transform:translate(681px,318px);opacity:0}}@keyframes k16{0%,74.49%{opacity:0}77.02%,82.07%{opacity:1}84.6%,100%{opacity:0}}@keyframes k17{0%,80.81%{opacity:0}83.33%,86.62%{opacity:1}89.14%,100%{opacity:0}}@keyframes k18{0%,85.35%{opacity:0}87.88%,91.16%{opacity:1}93.69%,100%{opacity:0}}@keyframes k19{0%,6.31%{opacity:0}8.84%,25.76%{opacity:1}28.28%,100%{opacity:0}}@keyframes k20{0%,29.55%{opacity:0}32.07%,59.09%{opacity:1}61.62%,100%{opacity:0}}@keyframes k21{0%,62.88%{opacity:0}65.4%,91.16%{opacity:1}93.69%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.play{animation:none}}</style>
+<rect x=".5" y=".5" width="829" height="593" rx="14" class="page"/>
+<text x="24" y="40" textLength="313.1" class="f-title c-ink">Say it as you would to a person</text>
+<text x="24" y="63" textLength="343.1" class="f-sub c-quiet">In blue what you say, and under it what comes back.</text>
+<circle cx="29" cy="85.8" r="4" class="solid-blue"/>
+<g class="play" style="animation-name:k19">
+<circle cx="29" cy="85.8" r="7.5" class="ring l-blue"/>
+</g>
+<text x="43" y="90" textLength="163.3" class="f-label c-blue">Ask, and Claude looks it up.</text>
+<circle cx="237.3" cy="85.8" r="4" class="solid-green"/>
+<g class="play" style="animation-name:k20">
+<circle cx="237.3" cy="85.8" r="7.5" class="ring l-green"/>
+</g>
+<text x="251.3" y="90" textLength="194.2" class="f-label c-green">Add, and the next sync carries it.</text>
+<circle cx="476.4" cy="85.8" r="4" class="solid-red"/>
+<g class="play" style="animation-name:k21">
+<circle cx="476.4" cy="85.8" r="7.5" class="ring l-red"/>
+</g>
+<text x="490.4" y="90" textLength="223.3" class="f-label c-red">Send a blood test, and add it yourself.</text>
+<g transform="translate(0 28)">
+<rect x="24" y="88" width="250" height="458" rx="14" class="tint-grey"/>
+<rect x="38" y="102" width="28" height="28" rx="7.8" class="solid-blue"/>
+<g transform="translate(43 107) scale(0.747)" class="icon s-white"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4l5 5"/></g>
+<text x="76" y="121" textLength="27.2" class="f-head c-ink">Ask</text>
+<rect x="290" y="88" width="250" height="458" rx="14" class="tint-grey"/>
+<rect x="304" y="102" width="28" height="28" rx="7.8" class="solid-green"/>
+<g transform="translate(309 107) scale(0.747)" class="icon s-white"><path d="M4 20l1-4.2L16.2 4.6l3.2 3.2L8.2 19zM14 6.8l3.2 3.2"/></g>
+<text x="342" y="121" textLength="29" class="f-head c-ink">Add</text>
+<rect x="556" y="88" width="250" height="458" rx="14" class="tint-grey"/>
+<rect x="570" y="102" width="28" height="28" rx="7.8" class="solid-red"/>
+<g transform="translate(575 107) scale(0.747)" class="icon s-white"><path d="M12 3.4c4 4.8 6 7.8 6 10.6a6 6 0 0 1-12 0c0-2.8 2-5.8 6-10.6z"/></g>
+<text x="608" y="121" textLength="81.7" class="f-head c-ink">Blood tests</text>
+<rect x="59.3" y="146" width="200.7" height="32" rx="12" class="tint-blue"/>
+<text x="79.8" y="166.5" textLength="159.8" class="f-text c-ink">How did I sleep this week?</text>
+<rect x="38" y="188" width="222" height="122" rx="9" class="card"/>
+<rect x="57" y="218" width="16" height="40" rx="4" class="solid-purple"/>
+<text x="65" y="274" text-anchor="middle" textLength="10.5" class="f-small c-quiet">M</text>
+<rect x="85" y="212" width="16" height="46" rx="4" class="solid-purple"/>
+<text x="93" y="274" text-anchor="middle" textLength="7.6" class="f-small c-quiet">T</text>
+<rect x="113" y="224" width="16" height="34" rx="4" class="solid-purple"/>
+<text x="121" y="274" text-anchor="middle" textLength="11.6" class="f-small c-quiet">W</text>
+<rect x="141" y="210" width="16" height="48" rx="4" class="solid-purple"/>
+<text x="149" y="274" text-anchor="middle" textLength="7.6" class="f-small c-quiet">T</text>
+<rect x="169" y="216" width="16" height="42" rx="4" class="solid-purple"/>
+<text x="177" y="274" text-anchor="middle" textLength="6.9" class="f-small c-quiet">F</text>
+<rect x="197" y="202" width="16" height="56" rx="4" class="solid-purple"/>
+<text x="205" y="274" text-anchor="middle" textLength="7.6" class="f-small c-quiet">S</text>
+<rect x="225" y="206" width="16" height="52" rx="4" class="solid-purple"/>
+<text x="233" y="274" text-anchor="middle" textLength="7.6" class="f-small c-quiet">S</text>
+<text x="149" y="297" text-anchor="middle" textLength="157.2" class="f-small c-ink">each night, and the average</text>
+<rect x="81.2" y="332" width="178.8" height="50" rx="12" class="tint-blue"/>
+<text x="100.7" y="352.5" textLength="139.8" class="f-text c-ink">Is my resting heart rate</text>
+<text x="100.7" y="370.5" textLength="76.9" class="f-text c-ink">going down?</text>
+<rect x="38" y="392" width="222" height="110" rx="9" class="card"/>
+<path d="M65 416.9L93 422.3L121 415.55L149 431.75L177 435.8L205 433.1L233 449.3" class="hot l-pink"/>
+<circle cx="65" cy="416.9" r="3.5" class="solid-pink"/>
+<circle cx="93" cy="422.3" r="3.5" class="solid-pink"/>
+<circle cx="121" cy="415.55" r="3.5" class="solid-pink"/>
+<circle cx="149" cy="431.75" r="3.5" class="solid-pink"/>
+<circle cx="177" cy="435.8" r="3.5" class="solid-pink"/>
+<circle cx="205" cy="433.1" r="3.5" class="solid-pink"/>
+<circle cx="233" cy="449.3" r="3.5" class="solid-pink"/>
+<text x="149" y="487" text-anchor="middle" textLength="139.9" class="f-small c-ink">the trend over the weeks</text>
+<text x="38" y="526" textLength="195.7" class="f-small c-quiet">Claude says how fresh the copy is.</text>
+<rect x="422.2" y="146" width="103.8" height="32" rx="12" class="tint-blue"/>
+<text x="438.3" y="166.5" textLength="71.6" class="f-text c-ink">Log 82.4 kg</text>
+<rect x="304" y="184" width="222" height="42" rx="9" class="card"/>
+<rect x="312" y="194" width="22" height="22" rx="6.2" class="solid-green"/>
+<g transform="translate(316 198) scale(0.587)" class="icon s-white"><path d="M5.2 12.6l4.4 4.4 9.2-9.8"/></g>
+<text x="342" y="201.5" textLength="130.1" class="f-small c-ink">Goes into Health at the</text>
+<text x="342" y="217" textLength="57.6" class="f-small c-ink">next sync.</text>
+<rect x="337.4" y="248" width="188.6" height="32" rx="12" class="tint-blue"/>
+<text x="357.3" y="268.5" textLength="148.7" class="f-text c-ink">I had two eggs and toast</text>
+<rect x="304" y="286" width="222" height="42" rx="9" class="card"/>
+<rect x="312" y="296" width="22" height="22" rx="6.2" class="solid-orange"/>
+<g transform="translate(316 300) scale(0.587)" class="icon s-white"><path d="M12 3.2v5M12 15.8v5M3.2 12h5M15.8 12h5M5.8 5.8l3.5 3.5M14.7 14.7l3.5 3.5M18.2 5.8l-3.5 3.5M9.3 14.7l-3.5 3.5"/></g>
+<text x="342" y="303.5" textLength="97.7" class="f-small c-ink">Claude estimates</text>
+<text x="342" y="319" textLength="72.5" class="f-small c-ink">the nutrition.</text>
+<rect x="379.3" y="350" width="146.7" height="32" rx="12" class="tint-blue"/>
+<text x="397.3" y="370.5" textLength="110.6" class="f-text c-ink">I slept from 11 to 7</text>
+<rect x="304" y="388" width="222" height="42" rx="9" class="card"/>
+<rect x="312" y="398" width="22" height="22" rx="6.2" class="solid-green"/>
+<g transform="translate(316 402) scale(0.587)" class="icon s-white"><path d="M5.2 12.6l4.4 4.4 9.2-9.8"/></g>
+<text x="342" y="413.5" textLength="158.6" class="f-small c-ink">The night is added as sleep.</text>
+<rect x="424.9" y="452" width="101.1" height="32" rx="12" class="tint-blue"/>
+<text x="440.9" y="472.5" textLength="69.1" class="f-text c-ink">Cancel that</text>
+<rect x="304" y="490" width="222" height="42" rx="9" class="card"/>
+<rect x="312" y="500" width="22" height="22" rx="6.2" class="solid-grey"/>
+<g transform="translate(316 504) scale(0.587)" class="icon s-white"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></g>
+<text x="342" y="507.5" textLength="149.9" class="f-small c-ink">Works until the iPhone has</text>
+<text x="342" y="523" textLength="66.3" class="f-small c-ink">collected it.</text>
+<rect x="675.1" y="146" width="116.9" height="24" rx="6" class="tint-blue"/>
+<g transform="translate(687.9 150.5) scale(0.625)" class="icon s-blue"><path d="M6 3.4h8l4.4 4.4v12.8H6zM13.8 3.6V8h4.4M9 12.4h6.2M9 16h4.2"/></g>
+<text x="743.1" y="162.2" text-anchor="middle" textLength="72.2" class="f-file c-blue">blood test</text>
+<text x="665.1" y="162" text-anchor="end" textLength="79.6" class="f-small c-quiet">you send your</text>
+<rect x="570" y="182" width="222" height="112" rx="9" class="card"/>
+<text x="584" y="202" textLength="178.5" class="f-label c-orange">Claude lists it for you to check</text>
+<text x="584" y="223" textLength="40.3" class="f-small c-ink">Ferritin</text>
+<text x="778" y="223" text-anchor="end" textLength="53.9" class="f-small c-ink">88 ng/mL</text>
+<text x="584" y="241" textLength="93.5" class="f-small c-ink">Total cholesterol</text>
+<text x="778" y="241" text-anchor="end" textLength="62.9" class="f-small c-ink">4.6 mmol/L</text>
+<text x="584" y="259" textLength="54.5" class="f-small c-ink">Vitamin D</text>
+<text x="778" y="259" text-anchor="end" textLength="55.5" class="f-small c-ink">72 nmol/L</text>
+<text x="584" y="283" textLength="110.7" class="f-small c-quiet">and gives you a link</text>
+<path d="M681 294L681 318" class="line"/>
+<path d="M677.4 313.2L681 318L684.6 313.2" class="line"/>
+<rect x="570" y="318" width="222" height="58" rx="9" class="tint-blue"/>
+<rect x="580" y="332" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(585.4 337.4) scale(0.8)" class="icon s-white"><circle cx="12" cy="7.8" r="4"/><path d="M4.4 20.4a7.6 7.6 0 0 1 15.2 0"/></g>
+<text x="620" y="343" textLength="58.3" class="f-bold c-blue">Your part</text>
+<text x="620" y="361" textLength="147.2" class="f-small c-ink">Open it, tap Add to Health</text>
+<rect x="654.1" y="394" width="137.9" height="50" rx="12" class="tint-blue"/>
+<text x="671.7" y="414.5" textLength="73.4" class="f-text c-ink">How has my</text>
+<text x="671.7" y="432.5" textLength="102.6" class="f-text c-ink">ferritin changed?</text>
+<rect x="570" y="450" width="222" height="82" rx="9" class="card"/>
+<path d="M616 498L681 489L746 474" class="hot l-red"/>
+<circle cx="616" cy="498" r="4" class="solid-red"/>
+<text x="616" y="489" text-anchor="middle" textLength="16" class="f-label c-ink">38</text>
+<circle cx="681" cy="489" r="4" class="solid-red"/>
+<text x="681" y="480" text-anchor="middle" textLength="15.8" class="f-label c-ink">56</text>
+<circle cx="746" cy="474" r="4" class="solid-red"/>
+<text x="746" y="465" text-anchor="middle" textLength="16.2" class="f-label c-ink">88</text>
+<text x="681" y="522" text-anchor="middle" textLength="137.7" class="f-small c-ink">every test you have sent</text>
+<g class="play" style="animation-name:k0">
+<rect x="58.3" y="145" width="202.7" height="34" rx="13" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k1">
+<rect x="37" y="187" width="224" height="124" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k2">
+<rect x="80.2" y="331" width="180.8" height="52" rx="13" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k3">
+<rect x="37" y="391" width="224" height="112" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k4">
+<rect x="421.2" y="145" width="105.8" height="34" rx="13" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k5">
+<rect x="303" y="183" width="224" height="44" rx="10" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k6">
+<rect x="336.4" y="247" width="190.6" height="34" rx="13" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k7">
+<rect x="303" y="285" width="224" height="44" rx="10" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k8">
+<rect x="378.3" y="349" width="148.7" height="34" rx="13" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k9">
+<rect x="303" y="387" width="224" height="44" rx="10" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k10">
+<rect x="423.9" y="451" width="103.1" height="34" rx="13" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k11">
+<rect x="303" y="489" width="224" height="44" rx="10" class="ring l-green"/>
+</g>
+<g class="play" style="animation-name:k12">
+<rect x="674.1" y="145" width="118.9" height="26" rx="7" class="ring l-red"/>
+</g>
+<g class="play" style="animation-name:k13">
+<rect x="569" y="181" width="224" height="114" rx="10" class="ring l-red"/>
+</g>
+<path d="M681 294L681 318" stroke-dasharray="24" class="play hot l-red" style="animation-name:k14"/>
+<g class="play" style="animation-name:k15"><circle r="9" class="solid-red halo"/><circle r="4.5" class="solid-red"/></g>
+<g class="play" style="animation-name:k16">
+<rect x="569" y="317" width="224" height="60" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k17">
+<rect x="653.1" y="393" width="139.9" height="52" rx="13" class="ring l-red"/>
+</g>
+<g class="play" style="animation-name:k18">
+<rect x="569" y="449" width="224" height="84" rx="10" class="ring l-red"/>
+</g>
+</g>
+</svg>

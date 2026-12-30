@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><body><script src="kit.js"></script><script src="parts.js"></script><script>{
+title('Say it as you would to a person', 'In blue what you say, and under it what comes back.')
+const top = 88, tall = 458, wide = 250
+const columns = [[24, 'Ask', 'search', 'blue'], [290, 'Add', 'pen', 'green'], [556, 'Blood tests', 'drop', 'red']]
+ICONS.drop = '<path d="M12 3.4c4 4.8 6 7.8 6 10.6a6 6 0 0 1-12 0c0-2.8 2-5.8 6-10.6z"/>'
+for (const [x, name, shape, color] of columns) {
+  rect(x, top, wide, tall, 14, 'tint-grey')
+  tile(x + 14, top + 14, 28, shape, color)
+  line(x + 52, top + 33, name, 'head')
+}
+const you = (x, y, words) => says('right', x + wide - 14, y, words, { width: 214, color: 'blue' })
+
+// Ask
+const x1 = 24
+const slept = you(x1, 146, 'How did I sleep this week?')
+const week = cell([x1 + 14, 188, 222, 122])
+const nights = [40, 46, 34, 48, 42, 56, 52]
+nights.forEach((h, i) => {
+  put(`<rect x="${x1 + 33 + i * 28}" y="${258 - h}" width="16" height="${h}" rx="4" class="solid-purple"/>`)
+  middle(x1 + 41 + i * 28, 274, 'MTWTFSS'[i])
+})
+middle(x1 + 125, 297, 'each night, and the average', 'small', 'ink')
+const heart = you(x1, 332, 'Is my resting heart rate going down?')
+const trend = cell([x1 + 14, 392, 222, 110])
+const beats = [[0, 14], [28, 18], [56, 13], [84, 25], [112, 28], [140, 26], [168, 38]]
+put(`<path d="M${beats.map(([x, y]) => `${x1 + 41 + x} ${398 + y * 1.35}`).join('L')}" class="hot l-pink"/>`)
+for (const [x, y] of beats) put(`<circle cx="${x1 + 41 + x}" cy="${398 + y * 1.35}" r="3.5" class="solid-pink"/>`)
+middle(x1 + 125, 487, 'the trend over the weeks', 'small', 'ink')
+note(x1 + 14, 526, 'Claude says how fresh the copy is.')
+
+// Add
+const x2 = 290
+const adds = [
+  ['Log 82.4 kg', 'Goes into Health at the next sync.'],
+  ['I had two eggs and toast', 'Claude estimates the nutrition.'],
+  ['I slept from 11 to 7', 'The night is added as sleep.'],
+  ['Cancel that', 'Works until the iPhone has collected it.'],
+].map(([words, comes], i) => {
+  const y = 146 + i * 102, said = you(x2, y, words)
+  const at = cell([x2 + 14, y + 38, 222, 42])
+  tile(x2 + 22, y + 48, 22, i === 3 ? 'cross' : i === 1 ? 'claude' : 'check', i === 3 ? 'grey' : i === 1 ? 'orange' : 'green')
+  const lines = wrap(comes, 'small', 178)
+  lines.forEach((l, n) => line(x2 + 52, y + (lines.length > 1 ? 55.5 : 63.5) + n * 15.5, l, 'small', 'ink'))
+  return [said, at]
+})
+
+// Blood tests
+const x3 = 556, right = x3 + wide - 14
+const long = round(measure('blood test', 'file') * 1.12 + 36)
+chip(right - long, 146, 'blood test', { icon: 'page', color: 'blue' })
+const report = [right - long, 146, long, 24]
+note(right - long - 10, 162, 'you send your', { anchor: 'end' })
+const list = cell([x3 + 14, 182, 222, 112])
+line(x3 + 28, 202, 'Claude lists it for you to check', 'label', 'orange')
+;[['Ferritin', '88 ng/mL'], ['Total cholesterol', '4.6 mmol/L'], ['Vitamin D', '72 nmol/L']].forEach(([name, value], i) => {
+  line(x3 + 28, 223 + i * 18, name, 'small')
+  line(right - 14, 223 + i * 18, value, 'small', 'ink', 'end')
+})
+line(x3 + 28, 283, 'and gives you a link', 'small', 'quiet')
+const gives = [[x3 + 125, 294], [x3 + 125, 318]]
+arrow(gives)
+const part = cell([x3 + 14, 318, 222, 58], 'blue')
+corners.set(part.join(), 9)
+tile(x3 + 24, 332, 30, 'person', 'blue')
+line(x3 + 64, 343, 'Your part', 'bold', 'blue')
+line(x3 + 64, 361, 'Open it, tap Add to Health', 'small', 'ink')
+const changed = you(x3, 394, 'How has my ferritin changed?')
+const tests = cell([x3 + 14, 450, 222, 82])
+const points = [[x3 + 60, 498, '38'], [x3 + 125, 489, '56'], [x3 + 190, 474, '88']]
+put(`<path d="M${points.map(([x, y]) => `${x} ${y}`).join('L')}" class="hot l-red"/>`)
+for (const [x, y, v] of points) { put(`<circle cx="${x}" cy="${y}" r="4" class="solid-red"/>`); middle(x, y - 9, v, 'label', 'ink') }
+middle(x3 + 125, 522, 'every test you have sent', 'small', 'ink')
+
+const quick = (box) => ({ box, time: 0.36 })
+story('Ask, and Claude looks it up.', 'blue', [slept, week, heart, trend].map(quick))
+story('Add, and the next sync carries it.', 'green', adds.flat().map((box) => ({ box, time: 0.28 })))
+story('Send a blood test, and add it yourself.', 'red', [quick(report), quick(list), { path: gives, time: 0.2 }, { box: part, color: 'blue', time: 0.5 }, quick(changed), quick(tests)])
+finish(566, 'Three groups of things to say to Claude: ask about your sleep or heart rate, add a weight, a meal or a night, and send a blood test, which you check and add to Health yourself.')
+}</script></body>
