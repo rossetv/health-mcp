@@ -19,7 +19,7 @@ We aim to answer within five working days and to agree a date for disclosure wit
 
 - Cloudflare carries all the traffic between your phone, Claude and your server, and can read it on the way.
 - The Shortcut holds the phone's key, and the set-up page lets you copy it as a set-up code. Do not share the Shortcut
-  or the code. The key can only sync; [revoke it](docs/install.md#revoke-the-phones-key) if it gets out.
+  or the code. The key can only sync; [revoke it](docs/running.md#revoke-the-phones-key) if it gets out.
 - Whoever runs the server can read everything on it: the database is not encrypted.
 - What Claude reads goes to your Claude account.
 - A blood test file is signed with your server's own key, not by a laboratory. It holds what Claude read from what you
