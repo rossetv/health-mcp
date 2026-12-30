@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="796" viewBox="0 0 830 796" role="img" aria-label="Each sync tells the server the offset of the iPhone, and the server keeps a list of moves: London until 3 March, Tokyo since 4 March. In Tokyo, yesterday is Tokyo’s day, midnight to midnight. Home again, each night keeps the date and times it had where it was slept. After landing, days stay London’s until the first sync."><style>:root{--page:#ffffff;--edge:#d1d9e0;--ink:#1f2328;--quiet:#59636e;--line:#6e7781;--shade:#1f23280f;--grey-tint:#f6f8fa;--grey-edge:#d1d9e0;--grey-ink:#59636e;--grey-solid:#6e7781;--blue-tint:#ddf4ff;--blue-edge:#a5d8ff;--blue-ink:#0969da;--blue-solid:#0969da;--orange-tint:#fff1e5;--orange-edge:#ffcfa3;--orange-ink:#bc4c00;--orange-solid:#d4622a;--purple-tint:#fbefff;--purple-edge:#e2c5ff;--purple-ink:#8250df;--purple-solid:#8250df;--green-tint:#e6fbeb;--green-edge:#9fe3b0;--green-ink:#1a7f37;--green-solid:#1f883d;--yellow-tint:#fff8d6;--yellow-edge:#ecd47e;--yellow-ink:#7d4e00;--yellow-solid:#bf8700;--pink-tint:#ffeff7;--pink-edge:#ffadda;--pink-ink:#a8388c;--pink-solid:#bf3989;--teal-tint:#d9f5f1;--teal-edge:#8bd6cc;--teal-ink:#0b6660;--teal-solid:#0d857c;--red-tint:#ffebe9;--red-edge:#ffc1bc;--red-ink:#cf222e;--red-solid:#cf222e}@media (prefers-color-scheme:dark){:root{--page:#0d1117;--edge:#3d444d;--ink:#f0f6fc;--quiet:#9198a1;--line:#7d8590;--shade:#00000000;--grey-tint:#151b23;--grey-edge:#3d444d;--grey-ink:#9198a1;--grey-solid:#656c76;--blue-tint:#121d2f;--blue-edge:#25487a;--blue-ink:#79c0ff;--blue-solid:#1f6feb;--orange-tint:#241810;--orange-edge:#70401d;--orange-ink:#ffa657;--orange-solid:#bd561d;--purple-tint:#1d1530;--purple-edge:#4b3480;--purple-ink:#d2a8ff;--purple-solid:#8957e5;--green-tint:#11231a;--green-edge:#245c35;--green-ink:#56d364;--green-solid:#238636;--yellow-tint:#211b0c;--yellow-edge:#5f4a14;--yellow-ink:#e3b341;--yellow-solid:#9e6a03;--pink-tint:#2a1322;--pink-edge:#6e2d53;--pink-ink:#f778ba;--pink-solid:#bf4b8a;--teal-tint:#0b2321;--teal-edge:#1d5a54;--teal-ink:#5fd6c9;--teal-solid:#127a71;--red-tint:#2a1517;--red-edge:#6e2b2e;--red-ink:#f85149;--red-solid:#da3633}}
+.f-title{font:700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-sub{font:500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-head{font:650 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-bold{font:600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-text{font:400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-small{font:400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-label{font:600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif}.f-code{font:600 13px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}.f-file{font:500 12px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace}
+.c-ink{fill:var(--ink)}.c-quiet{fill:var(--quiet)}.c-white{fill:#fff}.s-ink{stroke:var(--ink)}.s-quiet{stroke:var(--quiet)}.s-white{stroke:#fff}.page,.card{fill:var(--page);stroke:var(--edge)}.shade{fill:var(--shade)}.on-page{fill:var(--page)}
+.tint-grey{fill:var(--grey-tint);stroke:var(--grey-edge)}.c-grey{fill:var(--grey-ink)}.s-grey{stroke:var(--grey-ink)}.solid-grey{fill:var(--grey-solid)}.l-grey{stroke:var(--grey-solid)}.tint-blue{fill:var(--blue-tint);stroke:var(--blue-edge)}.c-blue{fill:var(--blue-ink)}.s-blue{stroke:var(--blue-ink)}.solid-blue{fill:var(--blue-solid)}.l-blue{stroke:var(--blue-solid)}.tint-orange{fill:var(--orange-tint);stroke:var(--orange-edge)}.c-orange{fill:var(--orange-ink)}.s-orange{stroke:var(--orange-ink)}.solid-orange{fill:var(--orange-solid)}.l-orange{stroke:var(--orange-solid)}.tint-purple{fill:var(--purple-tint);stroke:var(--purple-edge)}.c-purple{fill:var(--purple-ink)}.s-purple{stroke:var(--purple-ink)}.solid-purple{fill:var(--purple-solid)}.l-purple{stroke:var(--purple-solid)}.tint-green{fill:var(--green-tint);stroke:var(--green-edge)}.c-green{fill:var(--green-ink)}.s-green{stroke:var(--green-ink)}.solid-green{fill:var(--green-solid)}.l-green{stroke:var(--green-solid)}.tint-yellow{fill:var(--yellow-tint);stroke:var(--yellow-edge)}.c-yellow{fill:var(--yellow-ink)}.s-yellow{stroke:var(--yellow-ink)}.solid-yellow{fill:var(--yellow-solid)}.l-yellow{stroke:var(--yellow-solid)}.tint-pink{fill:var(--pink-tint);stroke:var(--pink-edge)}.c-pink{fill:var(--pink-ink)}.s-pink{stroke:var(--pink-ink)}.solid-pink{fill:var(--pink-solid)}.l-pink{stroke:var(--pink-solid)}.tint-teal{fill:var(--teal-tint);stroke:var(--teal-edge)}.c-teal{fill:var(--teal-ink)}.s-teal{stroke:var(--teal-ink)}.solid-teal{fill:var(--teal-solid)}.l-teal{stroke:var(--teal-solid)}.tint-red{fill:var(--red-tint);stroke:var(--red-edge)}.c-red{fill:var(--red-ink)}.s-red{stroke:var(--red-ink)}.solid-red{fill:var(--red-solid)}.l-red{stroke:var(--red-solid)}
+.marked{stroke:var(--blue-solid);stroke-width:1.5}.icon{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{fill:none;stroke:var(--line);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.dash{stroke-dasharray:5 4}.hot{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ring{fill:none;stroke-width:2.2}.halo{opacity:.2}.play{opacity:0;animation:7.6s linear infinite}
+@keyframes k0{0%,6.54%{opacity:0}9.15%,11.76%{opacity:1}14.38%,100%{opacity:0}}@keyframes k1{0%,10.46%{opacity:0;stroke-dashoffset:122}10.72%{opacity:1;stroke-dashoffset:122}13.73%,17.65%{opacity:1;stroke-dashoffset:0}21.57%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%,10.46%{transform:translate(354px,182px);opacity:0}10.85%{transform:translate(354px,182px);opacity:1}13.73%{transform:translate(476px,182px);opacity:1}16.34%,100%{transform:translate(476px,182px);opacity:0}}@keyframes k3{0%,13.73%{opacity:0}16.34%,18.95%{opacity:1}21.57%,100%{opacity:0}}@keyframes k4{0%,17.65%{opacity:0}20.26%,22.88%{opacity:1}25.49%,100%{opacity:0}}@keyframes k5{0%,21.57%{opacity:0;stroke-dashoffset:403.5}21.83%{opacity:1;stroke-dashoffset:403.5}26.8%,30.72%{opacity:1;stroke-dashoffset:0}34.64%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k6{0%,21.57%{transform:translate(560px,220px);opacity:0}21.96%{transform:translate(560px,220px);opacity:1}22.24%{transform:translate(560px,243px);opacity:1}22.33%{transform:translate(557.8px,249.8px);opacity:1}22.41%{transform:translate(551px,252px);opacity:1}26.33%{transform:translate(224px,252px);opacity:1}26.42%{transform:translate(217.3px,254.3px);opacity:1}26.5%{transform:translate(215px,261px);opacity:1}26.8%{transform:translate(215px,286px);opacity:1}29.41%,100%{transform:translate(215px,286px);opacity:0}}@keyframes k7{0%,26.8%{opacity:0}29.41%,33.33%{opacity:1}35.95%,100%{opacity:0}}@keyframes k8{0%,32.03%{opacity:0}34.64%,37.25%{opacity:1}39.87%,100%{opacity:0}}@keyframes k9{0%,41.18%{opacity:0}43.79%,46.41%{opacity:1}49.02%,100%{opacity:0}}@keyframes k10{0%,45.1%{opacity:0;stroke-dashoffset:66}45.36%{opacity:1;stroke-dashoffset:66}49.02%,52.94%{opacity:1;stroke-dashoffset:0}56.86%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k11{0%,45.1%{transform:translate(700px,220px);opacity:0}45.49%{transform:translate(700px,220px);opacity:1}49.02%{transform:translate(700px,286px);opacity:1}51.63%,100%{transform:translate(700px,286px);opacity:0}}@keyframes k12{0%,49.02%{opacity:0}51.63%,52.94%{opacity:1}55.56%,100%{opacity:0}}@keyframes k13{0%,51.63%{opacity:0}54.25%,55.56%{opacity:1}58.17%,100%{opacity:0}}@keyframes k14{0%,54.25%{opacity:0}56.86%,58.17%{opacity:1}60.78%,100%{opacity:0}}@keyframes k15{0%,56.86%{opacity:0}59.48%,60.78%{opacity:1}63.4%,100%{opacity:0}}@keyframes k16{0%,59.48%{opacity:0}62.09%,64.71%{opacity:1}67.32%,100%{opacity:0}}@keyframes k17{0%,68.63%{opacity:0}71.24%,75.16%{opacity:1}77.78%,100%{opacity:0}}@keyframes k18{0%,73.86%{opacity:0;stroke-dashoffset:54}74.12%{opacity:1;stroke-dashoffset:54}77.12%,81.05%{opacity:1;stroke-dashoffset:0}84.97%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k19{0%,73.86%{transform:translate(264px,675px);opacity:0}74.25%{transform:translate(264px,675px);opacity:1}77.12%{transform:translate(318px,675px);opacity:1}79.74%,100%{transform:translate(318px,675px);opacity:0}}@keyframes k20{0%,77.12%{opacity:0}79.74%,82.35%{opacity:1}84.97%,100%{opacity:0}}@keyframes k21{0%,81.05%{opacity:0;stroke-dashoffset:54}81.31%{opacity:1;stroke-dashoffset:54}84.31%,88.24%{opacity:1;stroke-dashoffset:0}92.16%,100%{opacity:0;stroke-dashoffset:0}}@keyframes k22{0%,81.05%{transform:translate(512px,675px);opacity:0}81.44%{transform:translate(512px,675px);opacity:1}84.31%{transform:translate(566px,675px);opacity:1}86.93%,100%{transform:translate(566px,675px);opacity:0}}@keyframes k23{0%,84.31%{opacity:0}86.93%,90.85%{opacity:1}93.46%,100%{opacity:0}}@keyframes k24{0%,6.54%{opacity:0}9.15%,37.25%{opacity:1}39.87%,100%{opacity:0}}@keyframes k25{0%,41.18%{opacity:0}43.79%,64.71%{opacity:1}67.32%,100%{opacity:0}}@keyframes k26{0%,68.63%{opacity:0}71.24%,90.85%{opacity:1}93.46%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.play{animation:none}}</style>
+<rect x=".5" y=".5" width="829" height="795" rx="14" class="page"/>
+<text x="24" y="40" textLength="514.2" class="f-title c-ink">Your days and nights follow the iPhone’s time zone</text>
+<text x="24" y="63" textLength="494.1" class="f-sub c-quiet">Home is London. You fly to Tokyo, nine hours ahead, and back a week later.</text>
+<circle cx="29" cy="85.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k24">
+<circle cx="29" cy="85.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="43" y="90" textLength="203.5" class="f-label c-grey">In Tokyo: yesterday is Tokyo’s day.</text>
+<circle cx="277.5" cy="85.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k25">
+<circle cx="277.5" cy="85.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="291.5" y="90" textLength="262.3" class="f-label c-grey">Home again: nights keep the times they had.</text>
+<circle cx="29" cy="105.8" r="4" class="solid-grey"/>
+<g class="play" style="animation-name:k26">
+<circle cx="29" cy="105.8" r="7.5" class="ring l-grey"/>
+</g>
+<text x="43" y="110" textLength="274.7" class="f-label c-grey">Just landed: London’s days until the first sync.</text>
+<g transform="translate(0 48)">
+<rect x="24" y="97.5" width="330" height="124" rx="10" class="shade"/>
+<rect x="24" y="96" width="330" height="124" rx="10" class="card"/>
+<rect x="38" y="112" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(43.4 117.4) scale(0.8)" class="icon s-white"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="80" y="124" textLength="162.2" class="f-bold c-ink">The Shortcut Health Sync</text>
+<text x="80" y="141" textLength="212" class="f-small c-quiet">already sends this: nothing to change</text>
+<rect x="38" y="158" width="302" height="48" rx="9" class="tint-grey"/>
+<text x="52" y="177" textLength="120.6" class="f-small c-quiet">newest steps reading</text>
+<text x="52" y="195" textLength="90.7" class="f-text c-ink">5 March, 21:40</text>
+<text x="326" y="195" text-anchor="end" textLength="47" class="f-code c-ink">+09:00</text>
+<rect x="476" y="97.5" width="330" height="124" rx="10" class="shade"/>
+<rect x="476" y="96" width="330" height="124" rx="10" class="tint-blue marked"/>
+<rect x="490" y="112" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(495.4 117.4) scale(0.8)" class="icon s-white"><path d="M9.6 6.2H20M9.6 12H20M9.6 17.8H20M4 6.2l1.2 1.2L7.4 5M4 12l1.2 1.2 2.2-2.4M4 17.8L5.2 19l2.2-2.4"/></g>
+<text x="532" y="124" textLength="107.3" class="f-bold c-ink">The list of moves</text>
+<text x="532" y="141" textLength="81.2" class="f-small c-quiet">on your server</text>
+<rect x="490" y="154" width="302" height="24" rx="9" class="card"/>
+<rect x="490" y="184" width="302" height="24" rx="9" class="card"/>
+<text x="504" y="170.5" textLength="47" class="f-code c-ink">+00:00</text>
+<text x="778" y="170.5" text-anchor="end" textLength="131.6" class="f-text c-ink">London, until 3 March</text>
+<text x="504" y="200.5" textLength="47" class="f-code c-ink">+09:00</text>
+<text x="778" y="200.5" text-anchor="end" textLength="128.3" class="f-text c-ink">Tokyo, since 4 March</text>
+<path d="M354 182L476 182" class="line"/>
+<path d="M471.2 178.4L476 182L471.2 185.6" class="line"/>
+<text x="415" y="173" text-anchor="middle" textLength="57" class="f-small c-quiet">each sync</text>
+<text x="415" y="200" text-anchor="middle" textLength="49.8" class="f-small c-quiet">its offset</text>
+<path d="M560 220L560 243Q560 252 551 252L224 252Q215 252 215 261L215 286" class="line"/>
+<path d="M211.4 281.2L215 286L218.6 281.2" class="line"/>
+<path d="M700 220L700 286" class="line"/>
+<path d="M696.4 281.2L700 286L703.6 281.2" class="line"/>
+<text x="388" y="243" text-anchor="middle" textLength="106" class="f-small c-quiet">where you are now</text>
+<text x="690" y="256" text-anchor="end" textLength="89.4" class="f-small c-quiet">where you slept</text>
+<rect x="24" y="286" width="383" height="298" rx="14" class="tint-grey"/>
+<rect x="367" y="311" width="26" height="26" rx="7.3" class="solid-grey"/>
+<g transform="translate(371.7 315.7) scale(0.693)" class="icon s-white"><circle cx="12" cy="7.8" r="4"/><path d="M4.4 20.4a7.6 7.6 0 0 1 15.2 0"/></g>
+<rect x="141.7" y="308" width="217.3" height="32" rx="12" class="tint-grey"/>
+<text x="250.3" y="328.5" text-anchor="middle" textLength="169" class="f-text c-ink">How many steps yesterday?</text>
+<rect x="38" y="351" width="26" height="26" rx="7.3" class="solid-grey"/>
+<g transform="translate(42.7 355.7) scale(0.693)" class="icon s-white"><path d="M12 3.2v5M12 15.8v5M3.2 12h5M15.8 12h5M5.8 5.8l3.5 3.5M14.7 14.7l3.5 3.5M18.2 5.8l-3.5 3.5M9.3 14.7l-3.5 3.5"/></g>
+<rect x="72" y="348" width="195.1" height="32" rx="12" class="tint-grey"/>
+<text x="169.6" y="368.5" text-anchor="middle" textLength="149.2" class="f-text c-ink">9,214 steps, on 5 March.</text>
+<rect x="38" y="403.5" width="355" height="168" rx="10" class="shade"/>
+<rect x="38" y="402" width="355" height="168" rx="10" class="card marked"/>
+<text x="52" y="429" textLength="154.8" class="f-bold c-ink">Yesterday is Tokyo’s day</text>
+<rect x="52" y="444" width="70" height="30" rx="9" class="tint-grey"/>
+<rect x="126" y="444" width="179" height="30" rx="9" class="tint-blue"/>
+<rect x="309" y="444" width="70" height="30" rx="9" class="tint-grey"/>
+<text x="87" y="463.5" text-anchor="middle" textLength="46.4" class="f-small c-quiet">4 March</text>
+<text x="215.5" y="463.5" text-anchor="middle" textLength="112.5" class="f-label c-blue">yesterday, 5 March</text>
+<text x="344" y="463.5" text-anchor="middle" textLength="46.3" class="f-small c-quiet">6 March</text>
+<text x="124" y="491" text-anchor="middle" textLength="49.5" class="f-small c-quiet">midnight</text>
+<text x="307" y="491" text-anchor="middle" textLength="49.5" class="f-small c-quiet">midnight</text>
+<text x="52" y="519" textLength="199.9" class="f-small c-ink">Midnight to midnight on your clock.</text>
+<text x="52" y="537" textLength="223.6" class="f-small c-quiet">Before, it was cut at London’s midnight,</text>
+<text x="52" y="553" textLength="136.5" class="f-small c-quiet">which is 09:00 in Tokyo.</text>
+<rect x="423" y="286" width="383" height="298" rx="14" class="tint-grey"/>
+<rect x="766" y="311" width="26" height="26" rx="7.3" class="solid-grey"/>
+<g transform="translate(770.7 315.7) scale(0.693)" class="icon s-white"><circle cx="12" cy="7.8" r="4"/><path d="M4.4 20.4a7.6 7.6 0 0 1 15.2 0"/></g>
+<rect x="551.6" y="308" width="206.4" height="32" rx="12" class="tint-grey"/>
+<text x="654.8" y="328.5" text-anchor="middle" textLength="159.3" class="f-text c-ink">How did I sleep last week?</text>
+<rect x="437" y="351" width="26" height="26" rx="7.3" class="solid-grey"/>
+<g transform="translate(441.7 355.7) scale(0.693)" class="icon s-white"><path d="M12 3.2v5M12 15.8v5M3.2 12h5M15.8 12h5M5.8 5.8l3.5 3.5M14.7 14.7l3.5 3.5M18.2 5.8l-3.5 3.5M9.3 14.7l-3.5 3.5"/></g>
+<rect x="471" y="348" width="292.8" height="32" rx="12" class="tint-grey"/>
+<text x="617.4" y="368.5" text-anchor="middle" textLength="236.5" class="f-text c-ink">About eight hours. The last four nights:</text>
+<rect x="437" y="403.5" width="355" height="168" rx="10" class="shade"/>
+<rect x="437" y="402" width="355" height="168" rx="10" class="card marked"/>
+<text x="451" y="429" textLength="253" class="f-bold c-ink">Each night keeps its own date and times</text>
+<rect x="451" y="440" width="327" height="22" rx="9" class="tint-blue"/>
+<text x="463" y="455.5" textLength="55.5" class="f-text c-ink">10 March</text>
+<text x="560" y="455.5" textLength="35.8" class="f-text c-ink">Tokyo</text>
+<text x="766" y="455.5" text-anchor="end" textLength="94.7" class="f-bold c-ink">23:00 to 07:00</text>
+<rect x="451" y="465" width="327" height="22" rx="9" class="tint-blue"/>
+<text x="463" y="480.5" textLength="53.3" class="f-text c-ink">11 March</text>
+<text x="560" y="480.5" textLength="35.8" class="f-text c-ink">Tokyo</text>
+<text x="766" y="480.5" text-anchor="end" textLength="94.7" class="f-bold c-ink">23:00 to 07:00</text>
+<rect x="451" y="490" width="327" height="22" rx="9" class="card"/>
+<text x="463" y="505.5" textLength="55.1" class="f-text c-ink">12 March</text>
+<text x="560" y="505.5" textLength="45.1" class="f-text c-ink">London</text>
+<text x="766" y="505.5" text-anchor="end" textLength="92.3" class="f-bold c-ink">23:15 to 07:00</text>
+<rect x="451" y="515" width="327" height="22" rx="9" class="card"/>
+<text x="463" y="530.5" textLength="55.4" class="f-text c-ink">13 March</text>
+<text x="560" y="530.5" textLength="45.1" class="f-text c-ink">London</text>
+<text x="766" y="530.5" text-anchor="end" textLength="95.6" class="f-bold c-ink">22:50 to 06:45</text>
+<text x="451" y="558" textLength="260.7" class="f-small c-quiet">Home on 11 March: the list says London again.</text>
+<rect x="24" y="616" width="782" height="110" rx="14" class="tint-grey"/>
+<rect x="38" y="638" width="226" height="74" rx="10" class="card dash"/>
+<rect x="50" y="660" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(55.4 665.4) scale(0.8)" class="icon s-white"><path d="M6.8 6.8l10.4 10.4M17.2 6.8L6.8 17.2"/></g>
+<text x="90" y="663" textLength="92.3" class="f-bold c-ink">Wrong for now</text>
+<text x="90" y="679.5" textLength="138" class="f-small c-quiet">Your days are still cut by</text>
+<text x="90" y="696" textLength="88.2" class="f-small c-quiet">London’s clock.</text>
+<rect x="318" y="639.5" width="194" height="74" rx="10" class="shade"/>
+<rect x="318" y="638" width="194" height="74" rx="10" class="card"/>
+<rect x="330" y="660" width="30" height="30" rx="8.4" class="solid-grey"/>
+<g transform="translate(335.4 665.4) scale(0.8)" class="icon s-white"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="370" y="663" textLength="86.2" class="f-bold c-ink">The first sync</text>
+<text x="370" y="679.5" textLength="87.9" class="f-small c-quiet">Opening Health</text>
+<text x="370" y="696" textLength="60.3" class="f-small c-quiet">starts one.</text>
+<rect x="566" y="639.5" width="226" height="74" rx="10" class="shade"/>
+<rect x="566" y="638" width="226" height="74" rx="10" class="card marked"/>
+<rect x="578" y="660" width="30" height="30" rx="8.4" class="solid-blue"/>
+<g transform="translate(583.4 665.4) scale(0.8)" class="icon s-white"><path d="M5.2 12.6l4.4 4.4 9.2-9.8"/></g>
+<text x="618" y="663" textLength="81.3" class="f-bold c-ink">Tokyo’s days</text>
+<text x="618" y="679.5" textLength="122" class="f-small c-quiet">From then on, and for</text>
+<text x="618" y="696" textLength="90.5" class="f-small c-quiet">earlier days too.</text>
+<path d="M264 675L318 675" class="line"/>
+<path d="M313.2 671.4L318 675L313.2 678.6" class="line"/>
+<path d="M512 675L566 675" class="line"/>
+<path d="M561.2 671.4L566 675L561.2 678.6" class="line"/>
+<g class="play" style="animation-name:k0">
+<rect x="37" y="157" width="304" height="50" rx="10" class="ring l-grey"/>
+</g>
+<path d="M354 182L476 182" stroke-dasharray="122" class="play hot l-blue" style="animation-name:k1"/>
+<g class="play" style="animation-name:k2"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k3">
+<rect x="489" y="183" width="304" height="26" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k4">
+<rect x="140.7" y="307" width="219.3" height="34" rx="13" class="ring l-grey"/>
+</g>
+<path d="M560 220L560 243Q560 252 551 252L224 252Q215 252 215 261L215 286" stroke-dasharray="403.5" class="play hot l-blue" style="animation-name:k5"/>
+<g class="play" style="animation-name:k6"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k7">
+<rect x="37" y="401" width="357" height="170" rx="11" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k8">
+<rect x="71" y="347" width="197.1" height="34" rx="13" class="ring l-grey"/>
+</g>
+<g class="play" style="animation-name:k9">
+<rect x="550.6" y="307" width="208.4" height="34" rx="13" class="ring l-grey"/>
+</g>
+<path d="M700 220L700 286" stroke-dasharray="66" class="play hot l-blue" style="animation-name:k10"/>
+<g class="play" style="animation-name:k11"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k12">
+<rect x="450" y="439" width="329" height="24" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k13">
+<rect x="450" y="464" width="329" height="24" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k14">
+<rect x="450" y="489" width="329" height="24" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k15">
+<rect x="450" y="514" width="329" height="24" rx="10" class="ring l-blue"/>
+</g>
+<g class="play" style="animation-name:k16">
+<rect x="470" y="347" width="294.8" height="34" rx="13" class="ring l-grey"/>
+</g>
+<g class="play" style="animation-name:k17">
+<rect x="37" y="637" width="228" height="76" rx="11" class="ring l-grey"/>
+</g>
+<path d="M264 675L318 675" stroke-dasharray="54" class="play hot l-blue" style="animation-name:k18"/>
+<g class="play" style="animation-name:k19"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k20">
+<rect x="317" y="637" width="196" height="76" rx="11" class="ring l-grey"/>
+</g>
+<path d="M512 675L566 675" stroke-dasharray="54" class="play hot l-blue" style="animation-name:k21"/>
+<g class="play" style="animation-name:k22"><circle r="9" class="solid-blue halo"/><circle r="4.5" class="solid-blue"/></g>
+<g class="play" style="animation-name:k23">
+<rect x="565" y="637" width="228" height="76" rx="11" class="ring l-blue"/>
+</g>
+<rect x="744.9" y="85" width="47.1" height="22" rx="11" class="on-page"/>
+<text x="754.9" y="100.2" textLength="24.2" class="f-label c-blue">new</text>
+<rect x="40" y="275" width="156.7" height="22" rx="11" class="on-page"/>
+<text x="50" y="290.2" textLength="122.1" class="f-label c-grey">In Tokyo, on 6 March</text>
+<rect x="301.9" y="391" width="77.1" height="22" rx="11" class="on-page"/>
+<text x="311.9" y="406.2" textLength="51" class="f-label c-blue">changed</text>
+<rect x="439" y="275" width="186.6" height="22" rx="11" class="on-page"/>
+<text x="449" y="290.2" textLength="148.7" class="f-label c-grey">Home again, on 13 March</text>
+<rect x="700.9" y="391" width="77.1" height="22" rx="11" class="on-page"/>
+<text x="710.9" y="406.2" textLength="51" class="f-label c-blue">changed</text>
+<rect x="40" y="605" width="178.1" height="22" rx="11" class="on-page"/>
+<text x="50" y="620.2" textLength="141.1" class="f-label c-grey">Landed, but no sync yet</text>
+<rect x="700.9" y="627" width="77.1" height="22" rx="11" class="on-page"/>
+<text x="710.9" y="642.2" textLength="51" class="f-label c-blue">changed</text>
+</g>
+</svg>
