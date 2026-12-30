@@ -4,7 +4,8 @@ Run the `docker compose` commands on the server, in the folder that holds `docke
 
 ## Update
 
-First the server:
+[Back up](#back-up) first: a new version can change the database so that an older one no longer opens it. Then update
+the server:
 
 ```
 docker compose pull
@@ -85,9 +86,9 @@ On a new iPhone, follow the set-up page from the start instead.
 
 If the iPhone is lost or stolen, its Safari and its Claude app may still be signed in as you:
 
-- In Cloudflare Zero Trust, go to **Team & Resources** > **Users**, tick your user, then choose **Action** > **Revoke** >
-  **Revoke sessions**. Safari can sign in again while the phone can still get into your e-mail or whatever else you sign
-  in with, so end its access there too.
+- In Cloudflare Zero Trust, go to **Team & Resources** > **Users**, tick your user, then choose **Action** > **Revoke**.
+  Safari can sign in again while the phone can still get into your e-mail or whatever else you sign in with, so end its
+  access there too.
 - In a web browser on [claude.ai](https://claude.ai), click your initials, then **Settings** > **Account** >
   **Log out of all devices**.
 

@@ -1,5 +1,11 @@
 # Your data
 
+Claude counts days in your iPhone's time zone. After you travel, that holds from the next sync on, for earlier days too.
+A night keeps the date and times it had where you slept it; after a flight, the first one does if the iPhone syncs
+within three hours of your waking. Steps, energy and the like are kept in hours of your home zone, so where the iPhone
+is half an hour or a quarter off it, a day's total can differ a little from Health's. Nights from before the first sync,
+such as those an export brings, are dated in your home zone.
+
 ## The kinds
 
 | Area | Kinds |

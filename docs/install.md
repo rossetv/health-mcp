@@ -56,7 +56,7 @@ On the server, make a folder and copy [`docker-compose.example.yml`](../deploy/d
 | `HEALTH_AUDIENCE_MCP` | the audience tag of `/mcp` |
 | `HEALTH_AUDIENCE_SYNC` | the audience tag of `/sync` |
 | `HEALTH_OWNER` | the e-mail address you sign in with; several with commas between |
-| `HEALTH_TIME_ZONE` | a name such as `Europe/London` |
+| `HEALTH_TIME_ZONE` | your home time zone, a name such as `Europe/London` |
 
 ## 3. Add the two secrets
 
@@ -87,6 +87,10 @@ sudo chmod 400 secrets/phone-key secrets/person.json
 docker compose up -d
 docker compose logs health-mcp
 ```
+
+> [!WARNING]
+> Keep `/data` on a Docker volume, as the example does. In a folder shared from a Mac by Docker Desktop, the database
+> lost pages during a large import.
 
 The log names each setting that is missing or wrong. A wrong `phone-key` shows there once you open the set-up page, and
 a wrong `person.json` once you open a blood test link.
@@ -129,8 +133,8 @@ docker compose cp health.shortcut health-mcp:/data/health.shortcut
 On the iPhone, open `https://health.example.com` in Safari and sign in. The page takes you through the rest in about 15
 minutes, connecting Claude included.
 
-Syncs start with the Claude Duet app, which is Anthropic's and in the App Store. The page also shows how to choose the
-Claude app instead.
+Syncs start when you open or close the Health app or Claude Duet, which is Anthropic's and in the App Store. The page
+also shows how to choose the Claude app instead.
 
 The page's first step is optional: send an export of your Health history. Only an export brings
 [the years before today](data.md#how-far-back-it-goes).

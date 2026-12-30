@@ -19,7 +19,10 @@ We aim to answer within five working days and to agree a date for disclosure wit
 
 - Cloudflare carries all the traffic between your phone, Claude and your server, and can read it on the way.
 - The Shortcut holds the phone's key, and the set-up page lets you copy it as a set-up code. Do not share the Shortcut
-  or the code. The key can only sync; [revoke it](docs/running.md#revoke-the-phones-key) if it gets out.
+  or the code. The key opens nothing but `/sync`, so nobody can read your history with it. They could read or take the
+  entries that wait to go into Health, and see which kinds of data you have and what your Watches are called. They could
+  also send false readings for the days a sync covers, and a false time zone, which moves the start of your days until
+  the iPhone's next sync. If the key gets out, [revoke it](docs/running.md#revoke-the-phones-key).
 - Whoever runs the server can read everything on it: the database is not encrypted.
 - What Claude reads goes to your Claude account.
 - A blood test file is signed with your server's own key, not by a laboratory. It holds what Claude read from what you
