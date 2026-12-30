@@ -6,6 +6,8 @@ import (
 	"errors"
 	"maps"
 	"math"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -18,6 +20,10 @@ import (
 // batch is how many readings of an export go in at once, so that answers and
 // syncs go on between them.
 const batch = 5000
+
+// daysAtOnce is how many days of hourly totals go in at once, for the same reason:
+// each time costs a wait for the disk.
+const daysAtOnce = 30
 
 // longestReading is the most Health takes of a kind that is kept by the hour.
 const longestReading = 4 * day
@@ -65,13 +71,11 @@ func (s *Store) Import(ctx context.Context, date time.Time, read model.ReadFunc,
 	if forgotten {
 		return 0, errors.New("the export was made too long ago to fit what syncs have read since: make a new one")
 	}
-	clearAll := func(tx *sql.Tx) error { return clearImport(ctx, tx) }
-	if err := s.write(ctx, clearAll); err != nil {
+	detach, err := s.attachWork(ctx)
+	if err != nil {
 		return 0, err
 	}
-	defer func() {
-		err = errors.Join(err, s.write(context.WithoutCancel(ctx), clearAll))
-	}()
+	defer func() { err = errors.Join(err, detach()) }()
 
 	var held []model.Sample
 	seen, known := evidence{}, map[string]model.Device{}
@@ -79,7 +83,7 @@ func (s *Store) Import(ctx context.Context, date time.Time, read model.ReadFunc,
 	flush := func() error {
 		err := s.write(ctx, func(tx *sql.Tx) error {
 			for _, sample := range held {
-				if err := exec(ctx, tx, `INSERT INTO import_samples VALUES (?, ?, ?, ?, ?, ?)`, sample.Kind,
+				if err := exec(ctx, tx, `INSERT INTO work.samples VALUES (?, ?, ?, ?, ?, ?)`, sample.Kind,
 					toMicros(sample.Start), toMicros(sample.End), sample.Value, sample.Text, sample.Source); err != nil {
 					return err
 				}
@@ -157,8 +161,36 @@ func (s *Store) Import(ctx context.Context, date time.Time, read model.ReadFunc,
 	return readings, nil
 }
 
-func clearImport(ctx context.Context, tx *sql.Tx) error {
-	return exec(ctx, tx, `DELETE FROM import_samples; DELETE FROM import_hours`)
+// attachWork gives an import its working tables. They are in a file of their own
+// beside the upload, which backups leave out: in the database they would leave more
+// free space behind than all the readings take, and SQLite never gives that back.
+func (s *Store) attachWork(ctx context.Context) (detach func() error, err error) {
+	if err := os.RemoveAll(s.work); err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(s.work, 0o700); err != nil {
+		return nil, err
+	}
+	if _, err := s.db.ExecContext(ctx, `ATTACH ? AS work`, filepath.Join(s.work, "work.db")); err != nil {
+		return nil, errors.Join(err, os.RemoveAll(s.work))
+	}
+	detach = func() error {
+		_, err := s.db.ExecContext(context.WithoutCancel(ctx), `DETACH work`)
+		return errors.Join(err, os.RemoveAll(s.work))
+	}
+	// Without a journal and waiting for the disk it was faster, but failed far more often
+	// in a folder that Docker Desktop shares from a Mac.
+	var script string
+	for _, table := range []string{"samples", "hours"} {
+		script += `CREATE TABLE work.` + table + ` (
+			kind TEXT NOT NULL, start INTEGER NOT NULL, "end" INTEGER NOT NULL, value REAL NOT NULL,
+			text TEXT NOT NULL, source TEXT NOT NULL);
+			CREATE INDEX work.` + table + `_kind_start ON ` + table + ` (kind, start);`
+	}
+	if _, err := s.db.ExecContext(ctx, script); err != nil {
+		return nil, errors.Join(err, detach())
+	}
+	return detach, nil
 }
 
 // importHours works out the hourly totals of one kind, a day at a time. A day is
@@ -168,7 +200,7 @@ func (s *Store) importHours(ctx context.Context, kind string, hourly model.Hourl
 	err := s.write(ctx, func(tx *sql.Tx) error {
 		spans, err := list(ctx, tx, func(scan func(...any) error) (span [2]int64, err error) {
 			return span, scan(&span[0], &span[1])
-		}, `SELECT DISTINCT start / ?1, (max(start, "end" - 1) + ?2) / ?1 FROM import_samples WHERE kind = ?3`,
+		}, `SELECT DISTINCT start / ?1, (max(start, "end" - 1) + ?2) / ?1 FROM work.samples WHERE kind = ?3`,
 			day.Microseconds(), time.Hour.Microseconds(), kind)
 		for _, span := range spans {
 			for d := span[0]; d <= span[1]; d++ {
@@ -180,31 +212,40 @@ func (s *Store) importHours(ctx context.Context, kind string, hourly model.Hourl
 	if err != nil {
 		return err
 	}
-	for _, d := range slices.Sorted(maps.Keys(days)) {
-		midnight := time.UnixMicro(d * day.Microseconds()).In(s.zone)
-		from, to := totals.HourOf(midnight), totals.HourOf(midnight.Add(day))
+	for some := range slices.Chunk(slices.Sorted(maps.Keys(days)), daysAtOnce) {
 		err := s.write(ctx, func(tx *sql.Tx) error {
-			touching, err := list(ctx, tx, scanSample, `SELECT kind, start, "end", value, text, source FROM import_samples
-				WHERE kind = ? AND start >= ? AND start <= ? AND (start >= ? OR "end" > ?) ORDER BY start`,
-				kind, toMicros(from.Add(-longestReading)), toMicros(to), toMicros(from), toMicros(from))
-			if err != nil {
-				return err
-			}
-			for i := range touching {
-				touching[i].Start, touching[i].End = touching[i].Start.In(s.zone), touching[i].End.In(s.zone)
-			}
-			for _, hour := range hourly(touching, from, to, known) {
-				if hour.Start.Before(from) || !hour.Start.Before(to) {
-					continue
-				}
-				if err := exec(ctx, tx, `INSERT INTO import_hours VALUES (?, ?, ?, ?, ?, ?)`, kind,
-					toMicros(hour.Start), toMicros(hour.End), hour.Value, hour.Text, hour.Source); err != nil {
+			for _, d := range some {
+				if err := s.importDay(ctx, tx, kind, d, hourly, known); err != nil {
 					return err
 				}
 			}
 			return nil
 		})
 		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *Store) importDay(ctx context.Context, tx *sql.Tx, kind string, d int64, hourly model.HourlyFunc, known map[string]model.Device) error {
+	midnight := time.UnixMicro(d * day.Microseconds()).In(s.zone)
+	from, to := totals.HourOf(midnight), totals.HourOf(midnight.Add(day))
+	touching, err := list(ctx, tx, scanSample, `SELECT kind, start, "end", value, text, source FROM work.samples
+		WHERE kind = ? AND start >= ? AND start <= ? AND (start >= ? OR "end" > ?) ORDER BY start`,
+		kind, toMicros(from.Add(-longestReading)), toMicros(to), toMicros(from), toMicros(from))
+	if err != nil {
+		return err
+	}
+	for i := range touching {
+		touching[i].Start, touching[i].End = touching[i].Start.In(s.zone), touching[i].End.In(s.zone)
+	}
+	for _, hour := range hourly(touching, from, to, known) {
+		if hour.Start.Before(from) || !hour.Start.Before(to) {
+			continue
+		}
+		if err := exec(ctx, tx, `INSERT INTO work.hours VALUES (?, ?, ?, ?, ?, ?)`, kind,
+			toMicros(hour.Start), toMicros(hour.End), hour.Value, hour.Text, hour.Source); err != nil {
 			return err
 		}
 	}
@@ -228,7 +269,7 @@ func unread(ctx context.Context, tx *sql.Tx, kind string, date int64) (gaps [][2
 	return gaps, err
 }
 
-// moveImported puts a stretch of one kind of an import table among the readings. That
+// moveImported puts a stretch of one kind of a working table among the readings. That
 // may be years of them, so nothing may be gathered in memory: the order is the one
 // the index has, and OR ROLLBACK does without the journal that could undo this
 // statement alone, which temp_store would keep there.
@@ -248,9 +289,9 @@ func swap(ctx context.Context, tx *sql.Tx, k kinds.Kind, date time.Time, skipped
 	if err != nil {
 		return err
 	}
-	table := "import_samples"
+	table := "work.samples"
 	if k.Hourly {
-		table = "import_hours"
+		table = "work.hours"
 	}
 	for _, gap := range gaps {
 		if _, err := clearStretch(ctx, tx, k.Name, gap[0], gap[1], nil); err != nil {

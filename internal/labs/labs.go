@@ -158,7 +158,7 @@ func add[In any](l *Labs, s *sdk.Server, tool *sdk.Tool, run func(context.Contex
 func (l *Labs) save(ctx context.Context, in saveIn) (any, error) {
 	t := model.BloodTest{Lab: strings.TrimSpace(in.Lab)}
 	var err error
-	if t.Date, err = l.takenOn(in.Date); err != nil {
+	if t.Date, err = l.takenOn(ctx, in.Date); err != nil {
 		return nil, err
 	}
 	if t.Results, err = check(in.Results); err != nil {
@@ -195,7 +195,7 @@ func (l *Labs) change(ctx context.Context, in changeIn) (any, error) {
 	}
 	old := t
 	if in.Date != "" {
-		if t.Date, err = l.takenOn(in.Date); err != nil {
+		if t.Date, err = l.takenOn(ctx, in.Date); err != nil {
 			return nil, err
 		}
 	}
@@ -257,8 +257,12 @@ func (l *Labs) saved(ctx context.Context, status, note string, t model.BloodTest
 		if err != nil {
 			return nil, err
 		}
+		zone, err := l.p.Store.Zone(ctx, l.p.Settings.Zone)
+		if err != nil {
+			return nil, err
+		}
 		out.Link = l.p.Settings.Site + "/labs/" + token
-		out.LinkExpires = expires.In(l.p.Settings.Zone).Format(time.RFC3339)
+		out.LinkExpires = expires.In(zone).Format(time.RFC3339)
 	}
 	return out, nil
 }

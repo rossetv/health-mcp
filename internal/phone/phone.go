@@ -2,8 +2,10 @@
 package phone
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
+	"io"
 	"log/slog"
 	"maps"
 	"net/http"
@@ -19,7 +21,10 @@ import (
 )
 
 const (
-	maxBody = 20 << 20
+	// maxBody holds about 40,000 readings, far more than three busy days have.
+	maxBody = 4 << 20
+	// maxLines is more readings than fit a body: each takes over 80 bytes.
+	maxLines = maxBody / 80
 	// How long a run's way of writing numbers is kept: no run lasts this long.
 	keepRuns = 24 * time.Hour
 )
@@ -34,7 +39,10 @@ type Parts struct {
 
 type door struct {
 	Parts
-	mu sync.Mutex
+	// turn is held by the one request that is taken in at a time, as reading a full
+	// body takes several times its size.
+	turn sync.Mutex
+	mu   sync.Mutex
 	// runs holds what the phone of each run said of itself. After a restart it is
 	// empty: a number that needs it is refused, and what only a later Shortcut can
 	// add is left to the next run.
@@ -64,18 +72,32 @@ func New(p Parts) http.Handler {
 			http.Error(w, "forbidden", http.StatusForbidden)
 			return
 		}
-		r.Body = http.MaxBytesReader(w, r.Body, maxBody)
+		// Read before the turn is taken, so that a slow phone holds up no other.
+		var body bytes.Buffer
+		body.Grow(int(max(0, min(r.ContentLength, maxBody))) + bytes.MinRead)
+		if _, err := body.ReadFrom(http.MaxBytesReader(w, r.Body, maxBody)); err != nil {
+			d.unread(w, r, err)
+			return
+		}
+		r.Body = io.NopCloser(&body)
+		d.turn.Lock()
+		defer d.turn.Unlock()
 		mux.ServeHTTP(w, r)
 	})
 }
 
-// decode reads the body into into, and answers where it cannot. The decoder's
-// error is not logged, as it can quote the body.
+// decode reads the body into into, and answers where it cannot.
 func (d *door) decode(w http.ResponseWriter, r *http.Request, into any) bool {
 	err := json.NewDecoder(r.Body).Decode(into)
-	if err == nil {
-		return true
+	if err != nil {
+		d.unread(w, r, err)
 	}
+	return err == nil
+}
+
+// unread answers a request that could not be read. The decoder's error is not
+// logged, as it can quote the body.
+func (d *door) unread(w http.ResponseWriter, r *http.Request, err error) {
 	status := http.StatusBadRequest
 	var large *http.MaxBytesError
 	if errors.As(err, &large) {
@@ -83,7 +105,6 @@ func (d *door) decode(w http.ResponseWriter, r *http.Request, into any) bool {
 	}
 	d.Log.Warn("sync request not read", "path", r.URL.Path, "status", status)
 	http.Error(w, http.StatusText(status), status)
-	return false
 }
 
 func (d *door) fail(w http.ResponseWriter, r *http.Request, err error) {
@@ -298,6 +319,10 @@ func (d *door) samples(w http.ResponseWriter, r *http.Request) {
 			// The store drops what lies before the run's stretch.
 			var known map[string]model.Device
 			known, err = d.Store.Sources(r.Context(), rows)
+			// The copy's hours are the home zone's wherever the phone is.
+			for i := range rows {
+				rows[i].Start, rows[i].End = rows[i].Start.In(d.Settings.Zone), rows[i].End.In(d.Settings.Zone)
+			}
 			rows = totals.Hourly(rows, time.Time{}, time.Date(9999, 1, 1, 0, 0, 0, 0, time.UTC), known)
 		}
 		switch {

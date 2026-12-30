@@ -244,7 +244,13 @@ func (s *service) sleepNights(ctx context.Context, in spanIn) (any, error) {
 	}
 	// A night begins the evening before the day it is dated by.
 	ask(ctx, from.AddDate(0, 0, -1), to, "sleep")
+	// A night is dated where it was slept, which need not be where the iPhone is now.
+	zones, err := s.Store.Zones(ctx, s.home)
+	if err != nil {
+		return nil, err
+	}
 	nights := totals.NewNightly(s.Settings.Zone)
+	nights.Travelled(zones)
 	cutShort, err := s.Store.Sleep(ctx, from.AddDate(0, 0, -2), to.AddDate(0, 0, 1), func(began time.Time, parts []model.Sample) {
 		nights.Passed(began)
 		for _, part := range parts {
@@ -273,9 +279,12 @@ func (s *service) sleepNights(ctx context.Context, in spanIn) (any, error) {
 	}
 	out.Nights = []night{}
 	first, end := from.In(s.Settings.Zone).Format(time.DateOnly), to.Add(-time.Nanosecond).In(s.Settings.Zone).Format(time.DateOnly)
+	// Sleep is said, and picked by its dates, as it was where it was slept.
 	for _, a := range cutShort {
-		if a.End.After(from) && a.Start.Before(to) {
-			out.Cut = append(out.Cut, a.Text+" from "+s.local(a.Start)+" to "+s.local(a.End))
+		zone := totals.SleptIn(zones, a.End)
+		from, to := a.Start.In(zone), a.End.In(zone)
+		if to.Format(time.DateOnly) >= first && from.Format(time.DateOnly) <= end {
+			out.Cut = append(out.Cut, a.Text+" from "+stamp(from)+" to "+stamp(to))
 		}
 	}
 	minutes := func(d time.Duration) int { return int(d.Round(time.Minute) / time.Minute) }
@@ -283,7 +292,7 @@ func (s *service) sleepNights(ctx context.Context, in spanIn) (any, error) {
 		if n.Date < first || n.Date > end {
 			continue
 		}
-		out.Nights = append(out.Nights, night{n.Date, s.local(n.From), s.local(n.To), minutes(n.Asleep),
+		out.Nights = append(out.Nights, night{n.Date, stamp(n.From), stamp(n.To), minutes(n.Asleep),
 			minutes(n.Awake), minutes(n.InBed), minutes(n.Core), minutes(n.Deep), minutes(n.REM)})
 	}
 	if all := len(out.Nights); all > maxRows {

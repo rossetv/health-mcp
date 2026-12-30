@@ -113,12 +113,13 @@ func read(k kinds.Kind, c columns, decimal byte) (rows []model.Sample, skipped [
 
 // lines splits a list, without the empty line a list may end in. Where the
 // number of lines is known to be n, an empty last one that belongs to them stays.
-// An empty text is no list.
+// An empty text is no list. What is past maxLines stays in the last line, which
+// then reads as nothing: a line is some 16 bytes however short its text.
 func lines(text string, n int) []string {
 	if text == "" {
 		return nil
 	}
-	all := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	all := strings.SplitN(strings.ReplaceAll(text, "\r\n", "\n"), "\n", maxLines)
 	if last := len(all) - 1; all[last] == "" && len(all) != n {
 		all = all[:last]
 	}

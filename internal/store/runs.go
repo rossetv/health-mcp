@@ -199,6 +199,9 @@ func (s *Store) StartRun(ctx context.Context, proof string, off ...string) (Run,
 		if err := exec(ctx, tx, `DELETE FROM runs WHERE seq <= ?`, seq-keepRuns); err != nil || proof == "" {
 			return err
 		}
+		if err := s.notePlace(ctx, tx, now, proof); err != nil {
+			return err
+		}
 		var worn int64
 		if err := tx.QueryRowContext(ctx, `SELECT coalesce(max(late_to), 0) FROM coverage WHERE kind IN ('steps', 'walking_running_distance')`).Scan(&worn); err != nil {
 			return err

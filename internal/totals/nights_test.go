@@ -1,6 +1,7 @@
 package totals
 
 import (
+	"maps"
 	"slices"
 	"testing"
 	"time"
@@ -100,8 +101,8 @@ func TestANightThatIsOverIsNotHeldOn(t *testing.T) {
 		n.Add(model.Sample{Start: from, End: from.Add(8 * time.Hour), Text: "Core"})
 		from = from.AddDate(0, 0, 1)
 	}
-	if len(n.open) != 1 {
-		t.Errorf("%d nights held", len(n.open))
+	if len(n.open)+len(n.pending) != 1 {
+		t.Errorf("%d nights and %d readings held", len(n.open), len(n.pending))
 	}
 	if got := len(n.Nights()); got != 100 {
 		t.Errorf("%d nights", got)
@@ -123,4 +124,59 @@ func TestANightStaysWholeWhereTheClocksGoForwardAtMidnight(t *testing.T) {
 	}
 	to := from.Add(7 * time.Hour)
 	check(t, n.Nights(), []Night{{Date: "2026-09-06", From: from, To: to, InBed: 7 * time.Hour, Asleep: 7 * time.Hour, Core: 7 * time.Hour}})
+}
+
+// deep is a stretch of one stage, from an hour of 2026-03-10 counted on past midnight.
+func deep(from, to int, minutes ...int) model.Sample {
+	start, end := at(from, 0), at(to, 0)
+	if len(minutes) == 2 {
+		start, end = at(from, minutes[0]), at(to, minutes[1])
+	}
+	return sleep(watch, "Deep", start, end)
+}
+
+// streamed makes the nights as readings come from the copy: one by one, in the order they begin.
+func streamed(rows []model.Sample) []Night {
+	n := NewNightly(time.UTC)
+	for _, r := range rows {
+		n.Passed(r.Start)
+		n.Add(r)
+	}
+	return n.Nights()
+}
+
+func TestSleepThroughSixInTheEveningIsPartedThereWhereNobodyMoved(t *testing.T) {
+	t.Parallel()
+	for name, c := range map[string]struct {
+		rows []model.Sample
+		// minutes asleep by date
+		want map[string]int
+	}{
+		"a day sleeper who wakes now before six and now after": {
+			[]model.Sample{deep(9, 17, 50, 50), deep(34, 41, 10, 40), deep(41, 42, 40, 10), deep(57, 65, 50, 50)},
+			map[string]int{"2026-03-10": 480, "2026-03-11": 450, "2026-03-12": 510},
+		},
+		"34 hours asleep": {
+			[]model.Sample{deep(22, 42), deep(42, 56)},
+			map[string]int{"2026-03-11": 1200, "2026-03-12": 840},
+		},
+		"in bed over two nights": {
+			[]model.Sample{sleep(phone, "In Bed", at(22, 0), at(56, 0)), deep(23, 31), deep(47, 55)},
+			map[string]int{"2026-03-11": 480, "2026-03-12": 480},
+		},
+		"a nap and then sleep that begins before six": {
+			[]model.Sample{deep(8, 9), deep(13, 14), deep(14, 44), deep(44, 45)},
+			map[string]int{"2026-03-10": 120, "2026-03-12": 1860},
+		},
+	} {
+		for way, nights := range map[string][]Night{"at once": Nights(c.rows, time.UTC), "one by one": streamed(c.rows)} {
+			got := map[string]int{}
+			for _, n := range nights {
+				got[n.Date] += int(n.Asleep / time.Minute)
+			}
+			if len(nights) != len(c.want) || !maps.Equal(got, c.want) {
+				t.Errorf("%s, %s: %d nights of %v minutes, want %v", name, way, len(nights), got, c.want)
+			}
+		}
+	}
 }

@@ -112,6 +112,11 @@ func (s *Store) Daily(ctx context.Context, kind string, from, to time.Time, by s
 	if !ok {
 		return nil, model.ErrNotFound
 	}
+	// The hours of an hourly kind are kept as the home zone's, which in a zone
+	// like +05:30 do not begin where zone's do.
+	if by == "hour" && k.Hourly {
+		zone = s.zone
+	}
 	startOf := map[string]func(time.Time) time.Time{
 		// Not time.Date, which would make one of the two hours a clock change repeats.
 		"hour": totals.HourOf,
@@ -232,7 +237,9 @@ func (s *Store) stopped(ctx context.Context, tx *sql.Tx) (*model.StoppedSync, er
 // LastRun gives when the last finished sync started and ended, zero before one has.
 func (s *Store) LastRun(ctx context.Context) (started, ended time.Time, err error) {
 	var a, b int64
-	err = s.db.QueryRowContext(ctx, `SELECT started, ended FROM runs WHERE ended != 0 ORDER BY seq DESC LIMIT 1`).Scan(&a, &b)
+	err = s.write(ctx, func(tx *sql.Tx) error {
+		return tx.QueryRowContext(ctx, `SELECT started, ended FROM runs WHERE ended != 0 ORDER BY seq DESC LIMIT 1`).Scan(&a, &b)
+	})
 	if errors.Is(err, sql.ErrNoRows) {
 		return time.Time{}, time.Time{}, nil
 	}

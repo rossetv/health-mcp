@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -11,6 +13,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -701,6 +704,74 @@ func TestEveryKindTheShortcutKnowsIsAnsweredAndAStrangeOneNotAsked(t *testing.T)
 	}
 	h.holds("weight")
 	h.holds("steps", 100)
+}
+
+func TestALargestBodyOfLineBreaksIsNoLongerThanItsReadingsCouldBe(t *testing.T) {
+	if n := len(lines(strings.Repeat("\n", maxBody), -1)); n > maxBody/80 {
+		t.Errorf("it is taken for %d lines", n)
+	}
+}
+
+// atLog runs do at each line that is logged.
+type atLog struct {
+	slog.Handler
+	do func()
+}
+
+func (a atLog) Handle(context.Context, slog.Record) error {
+	a.do()
+	return nil
+}
+
+func TestOneSyncRequestIsTakenInAtATimeButNoneWaitsForAnothersBody(t *testing.T) {
+	var logged atomic.Bool
+	inside, leave := make(chan struct{}), make(chan struct{})
+	h := newHome(t)
+	h.app = New(Parts{
+		Store: h.s, Settings: settings,
+		Check: access.New(settings, func() (string, error) { return keyID, nil }),
+		Log: slog.New(atLog{slog.NewTextHandler(io.Discard, nil), func() {
+			if !logged.Swap(true) {
+				close(inside)
+				<-leave
+			}
+		}}),
+	})
+	h.front = cloudflare.Front(h.app, "person@example.com")
+	send := func(body io.Reader) <-chan struct{} {
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			r := httptest.NewRequest(http.MethodPost, "/sync/start", body)
+			r.Header.Set("CF-Access-Client-Id", keyID)
+			r.Header.Set("CF-Access-Client-Secret", keySecret)
+			w := httptest.NewRecorder()
+			if h.front.ServeHTTP(w, r); w.Code != http.StatusOK {
+				t.Errorf("answered %d", w.Code)
+			}
+		}()
+		return done
+	}
+	const start = `{"v":2,"proof":"","number":"1.5"}`
+	slow, rest := io.Pipe()
+	slowDone := send(slow)
+	_, err := io.WriteString(rest, start[:5])
+	h.ok(err)
+
+	first := send(strings.NewReader(start))
+	<-inside
+	second := send(strings.NewReader(start))
+	select {
+	case <-second:
+		t.Error("a second request was taken in beside the first")
+	case <-time.After(50 * time.Millisecond):
+	}
+	close(leave)
+	<-first
+	<-second
+	_, err = io.WriteString(rest, start[5:])
+	h.ok(errors.Join(err, rest.Close()))
+	<-slowDone
 }
 
 func TestOneRequestThatFailsTakesNoOtherKindWithIt(t *testing.T) {

@@ -43,7 +43,7 @@ func seed(ctx context.Context, s *store.Store, zone *time.Location, now time.Tim
 	if _, _, err := s.AddEntries(ctx, []model.Entry{{Kind: "weight", Value: 82.4, Unit: "kg"}}); err != nil {
 		return model.BloodTest{}, err
 	}
-	if err := sync(ctx, s, readings, then); err != nil {
+	if err := sync(ctx, s, readings, then.In(zone)); err != nil {
 		return model.BloodTest{}, err
 	}
 

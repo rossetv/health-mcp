@@ -1,6 +1,7 @@
 package labs
 
 import (
+	"context"
 	"fmt"
 	"regexp"
 	"slices"
@@ -33,12 +34,16 @@ const (
 var loincForm = regexp.MustCompile(`^[0-9]{1,7}-[0-9]$`)
 
 // takenOn checks the date of a blood test.
-func (l *Labs) takenOn(date string) (string, error) {
+func (l *Labs) takenOn(ctx context.Context, date string) (string, error) {
 	date = strings.TrimSpace(date)
 	if _, err := time.Parse(time.DateOnly, date); err != nil {
 		return "", refusal("date must be a day as YYYY-MM-DD")
 	}
-	if date > time.Now().In(l.p.Settings.Zone).Format(time.DateOnly) {
+	zone, err := l.p.Store.Zone(ctx, l.p.Settings.Zone)
+	if err != nil {
+		return "", err
+	}
+	if date > time.Now().In(zone).Format(time.DateOnly) {
 		return "", refusal("date is in the future")
 	}
 	return date, nil

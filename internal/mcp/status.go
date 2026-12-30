@@ -343,13 +343,17 @@ func (s *service) readFromNowOn(ctx context.Context, in fromNowOnIn) (any, error
 	}
 	say := "Tell the person: at the next sync the iPhone may ask once whether this can be read, and they must tap Allow."
 	for _, name := range want {
-		if to := f.ByKind[name].CoveredTo; to.IsZero() {
+		state := f.ByKind[name]
+		switch to := state.CoveredTo; {
+		case to.IsZero() && state.Refused != "":
+			// It is caught up from its first sync, however long ago that was.
+		case to.IsZero():
 			say += " " + name + ": the first read goes about three days back"
 			if k, _ := kinds.ByName(name); k.LookBack > 3*24*time.Hour {
 				say += fmt.Sprintf(", and within a week or so one goes about %d days back", k.LookBack/(24*time.Hour))
 			}
 			say += "; syncs bring nothing older."
-		} else {
+		default:
 			say += " " + name + ": the read goes on from " + s.local(to) + ", where it had got to, over several syncs if that was long ago."
 		}
 	}
