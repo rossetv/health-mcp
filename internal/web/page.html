@@ -145,41 +145,32 @@
   <section class="step" id="step-4">
     <h2><button type="button" aria-expanded="false" aria-controls="body-4">
       <span class="num"><b>4</b><svg><use href="#i-tick"/></svg></span>
-      <span class="t">Make it sync by itself<small>With Claude and Health, and every two hours from 08:00 to 22:00</small></span>
+      <span class="t">Make it sync by itself<small>When you open or close Claude, Claude Duet or Health</small></span>
       <svg class="more"><use href="#i-down"/></svg>
     </button></h2>
     <div class="body" id="body-4" hidden>
       <ol>
         <li>
-          <label><input type="checkbox" id="rows"><i class="tick"></i><span>In <b>Shortcuts</b>, tap <b>Health Sync</b>, then <b>Edit</b>. It starts with ten rows, all switched off.</span></label>
+          <label><input type="checkbox" id="rows"><i class="tick"></i><span>In <b>Shortcuts</b>, tap <b>Health Sync</b>, then <b>Edit</b>. It starts with three rows, all switched off.</span></label>
           <a class="btn" href="shortcuts://"><svg><use href="#i-out"/></svg><span>Open Shortcuts</span></a>
-          <p class="hint">No Claude Duet in the first row, or a blank icon beside it? Tap the name there and choose the app. You can add the Claude app with <b>+</b>.</p>
+          <p class="hint">Leave the row of an app you do not have switched off. A blank icon beside one you do have? Tap the name there and choose the app.</p>
         </li>
         <li>
-          <label><input type="checkbox" id="on"><i class="tick"></i><span>In each row, tap the round arrow at its end and turn on <b>Enabled</b>.</span></label>
+          <label><input type="checkbox" id="on"><i class="tick"></i><span>In the row of each app you have, tap the round arrow at its end and turn on <b>Enabled</b>.</span></label>
           <div class="chips" role="group" aria-label="Tick each row you have switched on">
-            <label class="whole"><input type="checkbox" id="duet"><span>Claude Duet</span></label>
-            <label class="whole"><input type="checkbox" id="health"><span>Health</span></label>
-            <label><input type="checkbox" id="t08"><span>08:00</span></label>
-            <label><input type="checkbox" id="t10"><span>10:00</span></label>
-            <label><input type="checkbox" id="t12"><span>12:00</span></label>
-            <label><input type="checkbox" id="t14"><span>14:00</span></label>
-            <label><input type="checkbox" id="t16"><span>16:00</span></label>
-            <label><input type="checkbox" id="t18"><span>18:00</span></label>
-            <label><input type="checkbox" id="t20"><span>20:00</span></label>
-            <label><input type="checkbox" id="t22"><span>22:00</span></label>
+            <label><input type="checkbox" id="claude"><span>Claude</span></label>
+            <label><input type="checkbox" id="duet"><span>Claude Duet</span></label>
+            <label><input type="checkbox" id="health"><span>Health</span></label>
           </div>
         </li>
       </ol>
       <figure>
         <figcaption>Health Sync then starts like this</figcaption>
+        <p>When <b>Claude</b> is <b>Opened or Closed</b></p>
+        <i>or</i>
         <p>When <b>Claude Duet</b> is <b>Opened or Closed</b></p>
         <i>or</i>
         <p>When <b>Health</b> is <b>Opened or Closed</b></p>
-        <i>or</i>
-        <p>At <b>08:00</b></p>
-        <i>or</i>
-        <p>At <b>10:00</b> <span>and so on</span></p>
       </figure>
       <button class="btn wide next" type="button">Next: connect Claude</button>
     </div>

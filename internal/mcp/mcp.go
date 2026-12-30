@@ -29,7 +29,7 @@ const (
 	// last one must be for one to be expected.
 	startLimit = 8 * time.Second
 	justSynced = 5 * time.Minute
-	// The timed syncs rest from 22:00 to 08:00, so a day without one is no night.
+	// Syncs start with the apps on the iPhone, so a night without one is usual.
 	staleAfter = 24 * time.Hour
 	// An ordinary sync ends well within this; one that has not may be at an alert.
 	longSync = 2 * time.Minute
@@ -267,7 +267,7 @@ func (s *service) trouble(ctx context.Context, f model.Freshness) []string {
 	case f.AsOf.IsZero():
 		lines = append(lines, `The set-up is not finished. Tell the person to go on with it on the set-up page, and to run "Health Sync" by hand in the Shortcuts app.`)
 	case now.Sub(f.AsOf) > staleAfter:
-		lines = append(lines, "No sync has read Health for over a day, though some are timed for each day. "+
+		lines = append(lines, "No sync has read Health for over a day. One starts when Claude, Claude Duet or Health is opened or closed on the iPhone. "+
 			`Tell the person to run "Health Sync" by hand in the Shortcuts app, and to look under its Edit that the automations at the top are Enabled.`)
 	}
 	return lines

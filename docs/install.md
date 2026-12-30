@@ -133,8 +133,8 @@ docker compose cp health.shortcut health-mcp:/data/health.shortcut
 On the iPhone, open `https://health.example.com` in Safari and sign in. The page takes you through the rest in about 15
 minutes, connecting Claude included.
 
-Syncs start when you open or close the Health app or Claude Duet, which is Anthropic's and in the App Store. The page
-also shows how to choose the Claude app instead.
+Syncs start when you open or close Claude, Claude Duet or Health. None runs at a set time, because Health cannot be read
+while the iPhone is locked.
 
 The page's first step is optional: send an export of your Health history. Only an export brings
 [the years before today](data.md#how-far-back-it-goes).

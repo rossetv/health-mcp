@@ -14,10 +14,12 @@ something you added, or it may not have arrived, Claude tells you.
 
 ## Good to know before you install
 
-- Nothing syncs while the iPhone is locked, so the copy is only as fresh as the last sync.
+- A sync starts when you open or close Claude, Claude Duet or Health on the iPhone, never while it is locked. The copy is
+  only as fresh as the last one.
 - Claude cannot change or delete what is already in Health, and it neither reads nor adds workouts.
 - You add a blood test to Health yourself: download the file from Claude's link, which works for one hour, and open it.
-- Reading has been tried on a real iPhone with iOS 27.3. Adding entries and blood tests has not been tried on one yet.
+- Reading has been tried on a real iPhone with iOS 27.3. So has adding a weight; other entries and
+  blood tests have not been tried on one yet.
 - It is not medical advice.
 
 ## Try it

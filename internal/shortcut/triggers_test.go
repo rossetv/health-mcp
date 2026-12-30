@@ -7,17 +7,14 @@ import (
 	"testing"
 )
 
-func TestTheShortcutBringsItsTenAutomations(t *testing.T) {
+func TestTheShortcutBringsAnAutomationForEachApp(t *testing.T) {
 	t.Parallel()
-	app := map[string]any{"BundleIdentifier": "com.anthropic.aibo", "Name": "Claude Duet"}
+	claude := map[string]any{"BundleIdentifier": "com.anthropic.claude", "Name": "Claude"}
+	duet := map[string]any{"BundleIdentifier": "com.anthropic.aibo", "Name": "Claude Duet"}
 	health := map[string]any{"BundleIdentifier": "com.apple.Health", "Name": "Health"}
 	var want []any
-	for _, selected := range []any{app, health} {
+	for _, selected := range []any{claude, duet, health} {
 		want = append(want, []any{"WFAppInFocusTrigger", map[string]any{"WFAppState": "both", "WFSelectedApps": selected}})
-	}
-	for _, hour := range []int{8, 10, 12, 14, 16, 18, 20, 22} {
-		want = append(want, []any{"WFTimeOfDayTrigger", map[string]any{
-			"WFTimeComponents": map[string]any{"hour": hour, "minute": 0}}})
 	}
 
 	rows, _ := get(open(t).root, "WFWorkflowTriggers").([]any)
