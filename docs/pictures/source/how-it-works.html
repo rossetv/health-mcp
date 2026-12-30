@@ -28,8 +28,8 @@ middle(394, a + 47, '7 h 12 min', 'head', 'ink')
 middle(394, a + 67, '1 h 24 min deep')
 middle(394, a + 94, 'synced at 08:00', 'small', SERVER)
 const early = cell([534, a, 74, 112])
-icon(560, a + 28, 22, 'clock', SYNC)
-middle(571, a + 71, '08:00', 'bold', 'ink')
+icon(560, a + 24, 22, 'phone', SYNC)
+middle(571, a + 67, 'you open', 'bold', 'ink'); middle(571, a + 83, 'Claude', 'bold', 'ink')
 const night = cell([682, a, 114, 112])
 // a night, by depth of sleep
 const depths = [[0, 10, 1], [10, 14, 2], [24, 16, 3], [40, 12, 2], [52, 6, 1], [58, 10, 3], [68, 14, 2], [82, 8, 1]]
@@ -64,8 +64,8 @@ const m = b + 47
 const one = [[268, m], [324, m]], two = [[464, m], [520, m]], three = [[622, m], [672, m]]
 for (const way of [one, two, three]) arrow(way, { label: '82.4 kg' })
 
-tile(24, 474, 32, 'clock', SYNC)
-note(68, 487, 'Health Sync runs when you open or close the Claude Duet or Health app, and every two hours from 08:00 to 22:00.')
+tile(24, 474, 32, 'phone', SYNC)
+note(68, 487, 'Health Sync runs when you open or close Claude, Claude Duet or Health on your iPhone.')
 note(68, 504, 'Health cannot be read while the iPhone is locked, so Claude says how fresh its answer is.')
 
 const quick = (box) => ({ box, time: 0.4 }), go = (path) => ({ path, time: 0.26 })

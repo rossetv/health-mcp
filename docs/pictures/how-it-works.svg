@@ -52,8 +52,9 @@
 <text x="394" y="253" text-anchor="middle" textLength="89.7" class="f-small c-quiet">1 h 24 min deep</text>
 <text x="394" y="280" text-anchor="middle" textLength="92.2" class="f-small c-purple">synced at 08:00</text>
 <rect x="534" y="186" width="74" height="112" rx="9" class="card"/>
-<g transform="translate(560 214) scale(0.917)" class="icon s-teal"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/></g>
-<text x="571" y="257" text-anchor="middle" textLength="38.6" class="f-bold c-ink">08:00</text>
+<g transform="translate(560 210) scale(0.917)" class="icon s-teal"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="571" y="253" text-anchor="middle" textLength="57.8" class="f-bold c-ink">you open</text>
+<text x="571" y="269" text-anchor="middle" textLength="44.2" class="f-bold c-ink">Claude</text>
 <rect x="682" y="186" width="114" height="112" rx="9" class="card"/>
 <rect x="694" y="205" width="10" height="9" rx="3" class="solid-pink"/>
 <rect x="704" y="218" width="14" height="9" rx="3" class="solid-pink"/>
@@ -105,8 +106,8 @@
 <path d="M667.2 377.4L672 381L667.2 384.6" class="line"/>
 <text x="647" y="372" text-anchor="middle" textLength="42.6" class="f-small c-quiet">82.4 kg</text>
 <rect x="24" y="474" width="32" height="32" rx="9" class="solid-teal"/>
-<g transform="translate(29.8 479.8) scale(0.853)" class="icon s-white"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.4 2"/></g>
-<text x="68" y="487" textLength="651" class="f-small c-quiet">Health Sync runs when you open or close the Claude Duet or Health app, and every two hours from 08:00 to 22:00.</text>
+<g transform="translate(29.8 479.8) scale(0.853)" class="icon s-white"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.4"/><path d="M10.8 18h2.4"/></g>
+<text x="68" y="487" textLength="499.8" class="f-small c-quiet">Health Sync runs when you open or close Claude, Claude Duet or Health on your iPhone.</text>
 <text x="68" y="504" textLength="502.1" class="f-small c-quiet">Health cannot be read while the iPhone is locked, so Claude says how fresh its answer is.</text>
 <g class="play" style="animation-name:k0">
 <rect x="681" y="185" width="116" height="114" rx="10" class="ring l-blue"/>

@@ -535,7 +535,6 @@ dt {
 /* step 4: the rows to switch on, and how Shortcuts draws them */
 .chips {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   margin: 2px 0 8px;
 }
@@ -543,10 +542,6 @@ dt {
   position: relative;
   display: block;
   cursor: pointer;
-}
-/* each app's row on a line of its own, the eight times in two rows of four under them */
-.chips .whole {
-  grid-column: 1 / -1;
 }
 .chips span {
   display: grid;
@@ -556,7 +551,6 @@ dt {
   box-shadow: inset 0 0 0 1.5px var(--edge);
   font-weight: 600;
   font-size: 16px;
-  font-variant-numeric: tabular-nums;
 }
 .chips :checked + span {
   background: var(--main);
@@ -584,10 +578,6 @@ figure p {
 }
 figure p b {
   color: var(--blue);
-}
-figure p span {
-  margin-left: 4px;
-  color: var(--mute);
 }
 figure i {
   display: block;

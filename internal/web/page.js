@@ -27,7 +27,7 @@ const linesOf = (step) => [...step.querySelectorAll('li > label > input')];
 
 let lastSync; // undefined until the server has said, null where there is none
 
-// Timed syncs rest from 22:00 to 08:00, so only a whole day without one says something is wrong.
+// Syncs start with the apps, so a night without one is usual; a whole day may mean something is wrong.
 const stale = () => !!lastSync && Date.now() - lastSync > 24 * 60 * 60 * 1000;
 
 // What the page starts with, for when nothing else is true any more.
@@ -55,8 +55,8 @@ function draw() {
   $('dots').setAttribute('aria-label', `${count} of 5 steps done`);
   $('dots').hidden = count === 5 || !!forgotten;
   if (stale()) {
-    $('headline').textContent = 'Your Health data is not syncing';
-    $('intro').textContent = `Last sync: ${when(lastSync)}. Run the Shortcut Health Sync by hand, and check that its automations are switched on.`;
+    $('headline').textContent = 'No sync for over a day';
+    $('intro').textContent = `Last sync: ${when(lastSync)}. A sync starts when you open or close Claude, Claude Duet or Health. If none does, run the Shortcut Health Sync by hand, and check that its automations are switched on.`;
   } else if (count === 5 && !lastSync) {
     if (lastSync === null) {
       $('headline').textContent = 'Waiting for the first sync';
