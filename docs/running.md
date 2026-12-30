@@ -83,6 +83,14 @@ Then, on the same iPhone:
 
 On a new iPhone, follow the set-up page from the start instead.
 
+If the iPhone is lost or stolen, its Safari and its Claude app may still be signed in as you:
+
+- In Cloudflare Zero Trust, go to **Team & Resources** > **Users**, tick your user, then choose **Action** > **Revoke** >
+  **Revoke sessions**. Safari can sign in again while the phone can still get into your e-mail or whatever else you sign
+  in with, so end its access there too.
+- In a web browser on [claude.ai](https://claude.ai), click your initials, then **Settings** > **Account** >
+  **Log out of all devices**.
+
 ## Turn kinds off
 
 Add `HEALTH_OFF` to the `environment` in `docker-compose.yml`. `read:` stops syncs reading a kind, and `log:` stops
